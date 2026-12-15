@@ -26,11 +26,21 @@ param(
 
 $ErrorActionPreference = "Stop"
 
+# The token comes from GH_TOKEN, or from a local .token file that is never committed.
+# A .token file is removed as soon as the publish run ends, whether it succeeded or not.
+$tokenFile = Join-Path $PSScriptRoot ".token"
+$tokenFromFile = $false
 $token = $env:GH_TOKEN
+if ([string]::IsNullOrWhiteSpace($token) -and (Test-Path $tokenFile)) {
+    $token = (Get-Content $tokenFile -Raw).Trim()
+    $tokenFromFile = $true
+}
 if ([string]::IsNullOrWhiteSpace($token)) {
-    Write-Error "GH_TOKEN is not set. Create a token with repo and Pages access, then set `$env:GH_TOKEN in this shell."
+    Write-Error "No token. Set `$env:GH_TOKEN, or save the token in .token beside this script (it is ignored by git and deleted after the run)."
     exit 1
 }
+
+try {
 
 $api = "https://api.github.com"
 $headers = @{
@@ -206,6 +216,13 @@ offline.
             throw ("upload rejected for ${asset}: " + (Mask ($out | Out-String)))
         }
         Write-Output "  uploaded $($json.name) ($([math]::Round($json.size / 1MB, 1)) MB)"
+    }
+}
+
+} finally {
+    if ($tokenFromFile) {
+        Remove-Item $tokenFile -Force -ErrorAction SilentlyContinue
+        Write-Output "removed .token; the token was never written to git or to a log"
     }
 }
 

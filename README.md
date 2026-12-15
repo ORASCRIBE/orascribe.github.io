@@ -48,15 +48,23 @@ chapter seeking inside the film needs a server that does (GitHub Pages does).
 
 ## Publishing
 
+The publish script needs a GitHub token that can create a repository in the ORASCRIBE
+organization and upload releases. A classic token with the `repo` scope is enough.
+
+Either set it in the environment for one session:
+
 ```powershell
-$env:GH_TOKEN = "..."   # token with repo and Pages scope for the ORASCRIBE organization
+$env:GH_TOKEN = "..."   # never committed, never echoed by the script
 powershell -ExecutionPolicy Bypass -File publish.ps1
 ```
+
+or save it in `.token` beside `publish.ps1` (that file is ignored by git and deleted by
+the script when the run ends), then run the same command without setting `GH_TOKEN`.
 
 The script creates `ORASCRIBE/orascribe.github.io` when it is missing, pushes `main`,
 enables Pages from the repository root, creates the `v1.0.0` release and uploads the
 installer, the portable zip and the checksum file from `..\cadence\release`. It never
-prints the token and never writes it to a file.
+prints the token and never writes it to a file that git can see.
 
 ## Content rules
 
