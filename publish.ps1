@@ -235,19 +235,19 @@ if ($failure) {
     Write-Output $failure
     if ($failure -match "admin access to the organization") {
         Write-Output ""
-        Write-Output "The token cannot create repositories in ORASCRIBE, even for an organization owner."
-        Write-Output "A fine-grained token needs Organization -> Administration: Read and write, and the"
-        Write-Output "organization has to approve it. The simpler fix is a classic token with the 'repo'"
-        Write-Output "scope, which covers repository creation, push, Pages and releases in one."
+        Write-Output "The token cannot create repositories in ORASCRIBE."
+        Write-Output "Creating an organization repository needs either a classic token with the"
+        Write-Output "'admin:org' scope or a fine-grained token with Organization -> Administration"
+        Write-Output "write, and the organization has to allow that token."
         Write-Output ""
-        Write-Output "Classic token:  https://github.com/settings/tokens/new?scopes=repo"
-        Write-Output "Fine-grained:   https://github.com/settings/tokens?type=beta"
-        Write-Output "Approvals:      https://github.com/organizations/ORASCRIBE/settings/personal-access-tokens"
-        Write-Output ""
-        Write-Output "Or create the empty repository by hand at"
+        Write-Output "Recommended: create the empty repository by hand, then use a fine-grained"
+        Write-Output "token restricted to it."
         Write-Output "  https://github.com/organizations/ORASCRIBE/repositories/new"
         Write-Output "Name it orascribe.github.io, make it public, and add no README."
-        Write-Output "Then run this script again with a token that can push to that repository."
+        Write-Output "Token permissions: Contents Read and write, Administration Read and write,"
+        Write-Output "Pages Read and write."
+        Write-Output "  https://github.com/settings/tokens?type=beta"
+        Write-Output "Then run this script again; it will push, enable Pages and publish the release."
     }
     exit 1
 }

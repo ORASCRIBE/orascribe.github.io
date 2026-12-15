@@ -48,23 +48,28 @@ chapter seeking inside the film needs a server that does (GitHub Pages does).
 
 ## Publishing
 
-The publish script needs a GitHub token that can create a repository in the ORASCRIBE
-organization and upload releases. A classic token with the `repo` scope is enough.
-
-Either set it in the environment for one session:
+1. Create the empty repository `ORASCRIBE/orascribe.github.io` — public, no README, no
+   .gitignore, no license — at
+   <https://github.com/organizations/ORASCRIBE/repositories/new>.
+2. Create a fine-grained token restricted to that repository with
+   **Contents: Read and write**, **Administration: Read and write** and
+   **Pages: Read and write**.
+3. Put the token in `.token` beside `publish.ps1` (ignored by git, deleted when the run
+   ends) or set `$env:GH_TOKEN`, then run:
 
 ```powershell
-$env:GH_TOKEN = "..."   # never committed, never echoed by the script
 powershell -ExecutionPolicy Bypass -File publish.ps1
 ```
 
-or save it in `.token` beside `publish.ps1` (that file is ignored by git and deleted by
-the script when the run ends), then run the same command without setting `GH_TOKEN`.
+The script pushes `main`, enables Pages from the repository root, creates the `v1.0.0`
+release and uploads the installer, the portable zip and the checksum file from
+`..\cadence\release`. It never prints the token and never writes it to a file that git
+can see.
 
-The script creates `ORASCRIBE/orascribe.github.io` when it is missing, pushes `main`,
-enables Pages from the repository root, creates the `v1.0.0` release and uploads the
-installer, the portable zip and the checksum file from `..\cadence\release`. It never
-prints the token and never writes it to a file that git can see.
+Creating an organization repository cannot be done with a classic token that only has
+`repo`; that endpoint requires `admin:org`, and the organization must allow the token.
+Creating the repository by hand avoids the question, which is why the steps above start
+there.
 
 ## Content rules
 
