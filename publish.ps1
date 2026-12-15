@@ -42,6 +42,7 @@ if ([string]::IsNullOrWhiteSpace($token)) {
 
 try {
 
+$failure = $null
 $api = "https://api.github.com"
 $headers = @{
     Authorization          = "Bearer $token"
@@ -219,11 +220,29 @@ offline.
     }
 }
 
+} catch {
+    $failure = Mask("$($_.Exception.Message)")
 } finally {
     if ($tokenFromFile) {
         Remove-Item $tokenFile -Force -ErrorAction SilentlyContinue
         Write-Output "removed .token; the token was never written to git or to a log"
     }
+}
+
+if ($failure) {
+    Write-Output ""
+    Write-Output "PUBLISH FAILED"
+    Write-Output $failure
+    if ($failure -match "admin access to the organization") {
+        Write-Output ""
+        Write-Output "The token's account cannot create repositories in ORASCRIBE."
+        Write-Output "Either sign in as an organization owner and use a classic token with the"
+        Write-Output "'repo' scope, or create the empty repository by hand at"
+        Write-Output "  https://github.com/organizations/ORASCRIBE/repositories/new"
+        Write-Output "Name it orascribe.github.io, make it public, and add no README."
+        Write-Output "Then run this script again with a token that can push to that repository."
+    }
+    exit 1
 }
 
 Write-Output ""
