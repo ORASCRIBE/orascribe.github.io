@@ -121,10 +121,24 @@ if (-not $SkipSite) {
         if ($branch -ne "main") {
             & git branch -M main
         }
-        $remote = "https://x-access-token:$token@github.com/$Org/$Repo.git"
-        $push = & git -c credential.helper= push $remote "main:main" 2>&1
-        if ($LASTEXITCODE -ne 0) {
-            throw ("git push failed: " + (Mask ($push | Out-String)))
+        # Push without putting the token in the URL or on the process command line.
+        # Git reads this one-off header from its environment-backed config.
+        $basic = [Convert]::ToBase64String([Text.Encoding]::ASCII.GetBytes("x-access-token:$token"))
+        $oldCount = $env:GIT_CONFIG_COUNT
+        $oldKey = $env:GIT_CONFIG_KEY_0
+        $oldValue = $env:GIT_CONFIG_VALUE_0
+        try {
+            $env:GIT_CONFIG_COUNT = "1"
+            $env:GIT_CONFIG_KEY_0 = "http.https://github.com/.extraheader"
+            $env:GIT_CONFIG_VALUE_0 = "Authorization: Basic $basic"
+            $push = & git -c credential.helper= push "https://github.com/$Org/$Repo.git" "main:main" 2>&1
+            if ($LASTEXITCODE -ne 0) {
+                throw ("git push failed: " + (Mask ($push | Out-String)))
+            }
+        } finally {
+            $env:GIT_CONFIG_COUNT = $oldCount
+            $env:GIT_CONFIG_KEY_0 = $oldKey
+            $env:GIT_CONFIG_VALUE_0 = $oldValue
         }
         Write-Output "pushed main"
     } finally {
@@ -203,8 +217,10 @@ offline.
         $path = Join-Path $ReleaseDir $asset
         $sizeMb = [math]::Round((Get-Item $path).Length / 1MB, 1)
         Write-Output "uploading $asset ($sizeMb MB)"
-        $out = & curl.exe -sS --retry 3 --retry-delay 5 -X POST `
-            -H "Authorization: Bearer $token" `
+        # Pass the Authorization header through stdin so the token is not in
+        # curl's command line or in any log.
+        $curlConfig = "header = `"Authorization: Bearer $token`"`r`n"
+        $out = $curlConfig | & curl.exe -sS --retry 3 --retry-delay 5 --config - -X POST `
             -H "Content-Type: application/octet-stream" `
             -H "Accept: application/vnd.github+json" `
             -H "User-Agent: orascribe-publish" `
@@ -236,9 +252,9 @@ if ($failure) {
     if ($failure -match "admin access to the organization") {
         Write-Output ""
         Write-Output "The token cannot create repositories in ORASCRIBE."
-        Write-Output "Creating an organization repository needs either a classic token with the"
-        Write-Output "'admin:org' scope or a fine-grained token with Organization -> Administration"
-        Write-Output "write, and the organization has to allow that token."
+        Write-Output "GitHub requires the token to have the organization permission"
+        Write-Output "'Repository creation: Read and write' (or 'Administration: Read and write'),"
+        Write-Output "and the organization has to approve the token."
         Write-Output ""
         Write-Output "Recommended: create the empty repository by hand, then use a fine-grained"
         Write-Output "token restricted to it."
