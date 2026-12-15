@@ -127,15 +127,21 @@ if (-not $SkipSite) {
         $oldCount = $env:GIT_CONFIG_COUNT
         $oldKey = $env:GIT_CONFIG_KEY_0
         $oldValue = $env:GIT_CONFIG_VALUE_0
+        $oldEap = $ErrorActionPreference
         try {
             $env:GIT_CONFIG_COUNT = "1"
             $env:GIT_CONFIG_KEY_0 = "http.https://github.com/.extraheader"
             $env:GIT_CONFIG_VALUE_0 = "Authorization: Basic $basic"
+            # git writes its normal progress to stderr; Stop would turn that into a failure.
+            $ErrorActionPreference = "Continue"
             $push = & git -c credential.helper= push "https://github.com/$Org/$Repo.git" "main:main" 2>&1
-            if ($LASTEXITCODE -ne 0) {
+            $pushExit = $LASTEXITCODE
+            $ErrorActionPreference = $oldEap
+            if ($pushExit -ne 0) {
                 throw ("git push failed: " + (Mask ($push | Out-String)))
             }
         } finally {
+            $ErrorActionPreference = $oldEap
             $env:GIT_CONFIG_COUNT = $oldCount
             $env:GIT_CONFIG_KEY_0 = $oldKey
             $env:GIT_CONFIG_VALUE_0 = $oldValue
