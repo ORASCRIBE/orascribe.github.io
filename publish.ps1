@@ -1,0 +1,214 @@
+# Publishes the ORASCRIBE site and release assets to GitHub.
+#
+# Usage:
+#   $env:GH_TOKEN = "<token with repo + pages scope for the ORASCRIBE org>"
+#   powershell -ExecutionPolicy Bypass -File publish.ps1
+#
+# What it does, in order:
+#   1. creates ORASCRIBE/orascribe.github.io if it does not exist
+#   2. pushes the current branch to main
+#   3. enables GitHub Pages from the repository root
+#   4. creates the release and uploads the installer, the portable zip and SHA256SUMS.txt
+#
+# The token is read from the environment only. It is never printed, never written to a
+# file, and never stored in the repository's git config.
+
+param(
+    [string]$Org = "ORASCRIBE",
+    [string]$Repo = "orascribe.github.io",
+    [string]$Tag = "v1.0.0",
+    [string]$ReleaseName = "ORASCRIBE 1.0.0",
+    [string]$ReleaseDir = (Join-Path (Split-Path -Parent $PSScriptRoot) "cadence\release"),
+    [string]$SiteUrl = "https://orascribe.github.io",
+    [switch]$SkipSite,
+    [switch]$SkipRelease
+)
+
+$ErrorActionPreference = "Stop"
+
+$token = $env:GH_TOKEN
+if ([string]::IsNullOrWhiteSpace($token)) {
+    Write-Error "GH_TOKEN is not set. Create a token with repo and Pages access, then set `$env:GH_TOKEN in this shell."
+    exit 1
+}
+
+$api = "https://api.github.com"
+$headers = @{
+    Authorization          = "Bearer $token"
+    Accept                 = "application/vnd.github+json"
+    "X-GitHub-Api-Version" = "2022-11-28"
+    "User-Agent"           = "orascribe-publish"
+}
+
+function Mask([string]$text) {
+    if (-not $text) { return $text }
+    return ($text -replace [regex]::Escape($token), "***")
+}
+
+function Invoke-Api {
+    param(
+        [string]$Method,
+        [string]$Path,
+        $Body
+    )
+    $args = @{
+        Method  = $Method
+        Uri     = "$api$Path"
+        Headers = $headers
+        TimeoutSec = 120
+    }
+    if ($null -ne $Body) {
+        $args.Body = ($Body | ConvertTo-Json -Depth 6)
+        $args.ContentType = "application/json"
+    }
+    try {
+        return Invoke-RestMethod @args
+    } catch {
+        $detail = $_.ErrorDetails.Message
+        throw ("GitHub API $Method $Path failed: " + (Mask "$($_.Exception.Message) $detail"))
+    }
+}
+
+function Test-Repo {
+    try {
+        $null = Invoke-Api -Method GET -Path "/repos/$Org/$Repo"
+        return $true
+    } catch {
+        return $false
+    }
+}
+
+# ---------------------------------------------------------------- repository
+if (-not (Test-Repo)) {
+    Write-Output "creating $Org/$Repo"
+    $null = Invoke-Api -Method POST -Path "/orgs/$Org/repos" -Body @{
+        name        = $Repo
+        description = "ORASCRIBE - a native Windows transcript studio. Local models, word-level timing, twelve export formats."
+        homepage    = $SiteUrl
+        private     = $false
+        has_issues  = $true
+        has_wiki    = $false
+        has_projects = $false
+    }
+} else {
+    Write-Output "$Org/$Repo already exists"
+}
+
+# ---------------------------------------------------------------- git push
+if (-not $SkipSite) {
+    Push-Location $PSScriptRoot
+    try {
+        if (-not (Test-Path ".git")) {
+            & git init -q -b main
+        }
+        & git add -A
+        $dirty = & git status --porcelain
+        if ($dirty) {
+            & git -c user.name="ORASCRIBE" -c user.email="orascribe@users.noreply.github.com" commit -q -m "ORASCRIBE site"
+        }
+        $branch = (& git rev-parse --abbrev-ref HEAD).Trim()
+        if ($branch -ne "main") {
+            & git branch -M main
+        }
+        $remote = "https://x-access-token:$token@github.com/$Org/$Repo.git"
+        $push = & git -c credential.helper= push $remote "main:main" 2>&1
+        if ($LASTEXITCODE -ne 0) {
+            throw ("git push failed: " + (Mask ($push | Out-String)))
+        }
+        Write-Output "pushed main"
+    } finally {
+        Pop-Location
+    }
+
+    # ------------------------------------------------------------ pages
+    try {
+        $pages = Invoke-Api -Method GET -Path "/repos/$Org/$Repo/pages"
+        if ($pages.source.branch -ne "main" -or $pages.source.path -ne "/") {
+            $null = Invoke-Api -Method PUT -Path "/repos/$Org/$Repo/pages" -Body @{
+                source = @{ branch = "main"; path = "/" }
+            }
+        }
+        Write-Output "Pages already enabled: $($pages.html_url)"
+    } catch {
+        $null = Invoke-Api -Method POST -Path "/repos/$Org/$Repo/pages" -Body @{
+            source = @{ branch = "main"; path = "/" }
+        }
+        Write-Output "Pages enabled from main:/"
+    }
+}
+
+# ---------------------------------------------------------------- release
+if (-not $SkipRelease) {
+    if (-not (Test-Path $ReleaseDir)) {
+        Write-Error "release folder not found: $ReleaseDir"
+        exit 1
+    }
+    $assets = @("Orascribe-1.0.0-Setup.exe", "orascribe-1.0.0-windows-x64.zip", "SHA256SUMS.txt")
+    foreach ($asset in $assets) {
+        if (-not (Test-Path (Join-Path $ReleaseDir $asset))) {
+            Write-Error "missing release asset: $asset"
+            exit 1
+        }
+    }
+
+    $release = $null
+    try {
+        $release = Invoke-Api -Method GET -Path "/repos/$Org/$Repo/releases/tags/$Tag"
+        Write-Output "release $Tag already exists"
+    } catch {
+        $notes = @"
+ORASCRIBE 1.0.0 for Windows x64.
+
+- Orascribe-1.0.0-Setup.exe: per-user installer, no administrator prompt.
+  Installs to %LOCALAPPDATA%\Programs\Orascribe and adds a Start menu entry.
+- orascribe-1.0.0-windows-x64.zip: portable folder. Unzip, keep models beside
+  Orascribe.exe, run it.
+- SHA256SUMS.txt: verify either download with Get-FileHash.
+
+Windows 10 or 11, 64-bit, AVX2 and FMA. CPU-only inference. The Whisper Small
+and Faster Whisper Small models are bundled, so the first transcription works
+offline.
+"@
+        $release = Invoke-Api -Method POST -Path "/repos/$Org/$Repo/releases" -Body @{
+            tag_name         = $Tag
+            target_commitish = "main"
+            name             = $ReleaseName
+            body             = $notes
+            draft            = $false
+            prerelease       = $false
+        }
+        Write-Output "created release $Tag"
+    }
+
+    $uploadBase = ($release.upload_url -replace "\{\?name,label\}", "")
+    $existing = @()
+    if ($release.assets) { $existing = $release.assets }
+    foreach ($asset in $assets) {
+        $already = $existing | Where-Object { $_.name -eq $asset } | Select-Object -First 1
+        if ($already) {
+            $null = Invoke-Api -Method DELETE -Path "/repos/$Org/$Repo/releases/assets/$($already.id)"
+            Write-Output "replacing $asset"
+        }
+        $path = Join-Path $ReleaseDir $asset
+        $sizeMb = [math]::Round((Get-Item $path).Length / 1MB, 1)
+        Write-Output "uploading $asset ($sizeMb MB)"
+        $out = & curl.exe -sS --retry 3 --retry-delay 5 -X POST `
+            -H "Authorization: Bearer $token" `
+            -H "Content-Type: application/octet-stream" `
+            -H "Accept: application/vnd.github+json" `
+            -H "User-Agent: orascribe-publish" `
+            --data-binary "@$path" "$uploadBase?name=$asset" 2>&1
+        if ($LASTEXITCODE -ne 0) {
+            throw ("upload failed for ${asset}: " + (Mask ($out | Out-String)))
+        }
+        $json = $out | ConvertFrom-Json
+        if (-not $json.id) {
+            throw ("upload rejected for ${asset}: " + (Mask ($out | Out-String)))
+        }
+        Write-Output "  uploaded $($json.name) ($([math]::Round($json.size / 1MB, 1)) MB)"
+    }
+}
+
+Write-Output ""
+Write-Output "site:     $SiteUrl"
+Write-Output "releases: https://github.com/$Org/$Repo/releases"

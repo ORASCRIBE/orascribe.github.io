@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" role="img" aria-label="CADENCE">
+  <rect width="1024" height="1024" rx="296.42" fill="#336633" />
+  <g stroke="#FFFFFF" stroke-width="49.4" stroke-linecap="round">
+    <line x1="289.68" y1="450.25" x2="289.68" y2="573.75" />
+    <line x1="378.61" y1="376.14" x2="378.61" y2="647.86" />
+    <line x1="467.54" y1="302.04" x2="467.54" y2="721.96" />
+    <line x1="556.46" y1="363.79" x2="556.46" y2="660.21" />
+    <line x1="645.39" y1="277.33" x2="645.39" y2="746.67" />
+    <line x1="734.32" y1="413.19" x2="734.32" y2="610.81" />
+  </g>
+</svg>

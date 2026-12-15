@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://orascribe.github.io/sitemap.xml

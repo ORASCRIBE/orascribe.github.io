@@ -1,0 +1,69 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ORASCRIBE — social card</title>
+<style>
+  @font-face { font-family: "Alata"; src: url("assets/fonts/Alata-Regular.ttf") format("truetype"); }
+  @font-face { font-family: "Instrument Sans"; src: url("assets/fonts/InstrumentSans.ttf") format("truetype"); }
+  @font-face { font-family: "Spline Sans Mono"; src: url("assets/fonts/SplineSansMono.ttf") format("truetype"); }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1200px; height: 630px; overflow: hidden; }
+  body {
+    background: #f8faf7; color: #172019;
+    font-family: "Instrument Sans", sans-serif;
+    position: relative;
+  }
+  .orb { position: absolute; border-radius: 50%; }
+  .orb-a { width: 620px; height: 620px; right: -150px; top: -300px;
+    background: radial-gradient(circle, rgba(184,209,184,.55), rgba(184,209,184,0) 68%); }
+  .orb-b { width: 380px; height: 380px; left: -180px; bottom: -230px;
+    background: radial-gradient(circle, rgba(204,153,204,.20), rgba(204,153,204,0) 70%); }
+  .frame { position: absolute; inset: 0; padding: 52px 64px; display: flex; flex-direction: column; }
+  .top { display: flex; align-items: center; gap: 14px; }
+  .top img { width: 40px; height: 40px; }
+  .word { font-family: "Alata", sans-serif; font-size: 24px; letter-spacing: .09em; }
+  .sub { font-family: "Spline Sans Mono", monospace; font-size: 9px; letter-spacing: .2em; text-transform: uppercase; color: #6b756c; margin-top: 5px; }
+  h1 { font-family: "Alata", sans-serif; font-weight: 400; font-size: 78px; line-height: .94; letter-spacing: -.035em; margin-top: 58px; }
+  h1 em { font-style: normal; color: #336633; }
+  .lede { margin-top: 22px; font-size: 18px; line-height: 1.5; color: #3d4a3e; max-width: 470px; }
+  .meta { margin-top: auto; display: flex; gap: 10px; align-items: center; }
+  .pill--url { color: #172019; border-color: #b8d1b8; background: #eef3ec; }
+  .pill { font-family: "Spline Sans Mono", monospace; font-size: 9px; letter-spacing: .13em; text-transform: uppercase;
+    border: 1px solid #dce3d9; background: rgba(255,255,255,.65); padding: 8px 11px; border-radius: 7px; color: #336633; }
+  .shot {
+    position: absolute; right: -90px; top: 170px; width: 640px;
+    border: 1px solid #c1c9bc; border-radius: 16px; overflow: hidden;
+    background: #fff; box-shadow: 0 40px 80px -38px rgba(23,32,25,.45);
+    transform: rotate(-2.2deg);
+  }
+  .bar { height: 30px; background: #eef3ec; border-bottom: 1px solid #dce3d9; display: flex; align-items: center; gap: 5px; padding: 0 12px; }
+  .bar i { width: 6px; height: 6px; border-radius: 50%; background: #c1c9bc; }
+  .bar i:nth-child(2) { background: #b8d1b8; }
+  .bar i:nth-child(3) { background: #cc99cc; }
+  .shot img { width: 100%; display: block; }
+</style>
+</head>
+<body>
+  <div class="orb orb-a"></div>
+  <div class="orb orb-b"></div>
+  <div class="shot">
+    <div class="bar"><i></i><i></i><i></i></div>
+    <img src="assets/img/workspace-ready.webp" alt="">
+  </div>
+  <div class="frame">
+    <div class="top">
+      <img src="assets/img/orascribe-logo.svg" alt="">
+      <div><div class="word">ORASCRIBE</div><div class="sub">Local transcription studio</div></div>
+    </div>
+    <h1>Every word,<br><em>kept.</em></h1>
+    <p class="lede">A native Windows transcript studio. Local models, word-level timing, twelve export formats &mdash; no account, no upload.</p>
+    <div class="meta">
+      <span class="pill">Windows 10 / 11</span>
+      <span class="pill">40 models ready</span>
+      <span class="pill">0 uploads</span>
+      <span class="pill pill--url">orascribe.github.io</span>
+    </div>
+  </div>
+</body>
+</html>
