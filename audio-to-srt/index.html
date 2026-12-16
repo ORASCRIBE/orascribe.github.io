@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Audio to SRT Offline — Video Subtitle Export | ORASCRIBE</title>
+<meta name="description" content="Turn audio or video into SRT or VTT subtitles offline on Windows with ORASCRIBE. Word-level timing, phrase-grouped cues and 12 local export formats.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#f8faf7">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://orascribe.github.io/audio-to-srt/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ORASCRIBE">
+<meta property="og:title" content="Audio to SRT Offline — Video Subtitle Export | ORASCRIBE">
+<meta property="og:description" content="Turn audio or video into SRT or VTT subtitles offline on Windows with ORASCRIBE. Word-level timing, phrase-grouped cues and 12 local export formats.">
+<meta property="og:url" content="https://orascribe.github.io/audio-to-srt/">
+<meta property="og:image" content="https://orascribe.github.io/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ORASCRIBE — Every word, kept.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Audio to SRT Offline — Video Subtitle Export | ORASCRIBE">
+<meta name="twitter:description" content="Turn audio or video into SRT or VTT subtitles offline on Windows with ORASCRIBE. Word-level timing, phrase-grouped cues and 12 local export formats.">
+<meta name="twitter:image" content="https://orascribe.github.io/assets/img/og.png">
+<link rel="icon" href="/assets/img/orascribe-icon-256.png" type="image/png">
+<link rel="apple-touch-icon" href="/assets/img/orascribe-icon-256.png">
+<link rel="preload" href="/assets/fonts/Alata-Regular.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="/assets/fonts/InstrumentSans.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="/assets/css/site.css">
+<link rel="stylesheet" href="/assets/css/pages.css">
+<script>document.documentElement.classList.add('js');</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://orascribe.github.io/#organization",
+      "name": "ORASCRIBE",
+      "url": "https://orascribe.github.io/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://orascribe.github.io/assets/img/orascribe-icon-256.png",
+        "width": 256,
+        "height": 256
+      },
+      "sameAs": [
+        "https://github.com/ORASCRIBE"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://orascribe.github.io/#website",
+      "url": "https://orascribe.github.io/",
+      "name": "ORASCRIBE",
+      "description": "Local transcription software for Windows 10 and 11 (64-bit).",
+      "publisher": {
+        "@id": "https://orascribe.github.io/#organization"
+      },
+      "inLanguage": "en"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://orascribe.github.io/audio-to-srt/#webpage",
+      "url": "https://orascribe.github.io/audio-to-srt/",
+      "name": "Audio to SRT Offline — Video Subtitle Export | ORASCRIBE",
+      "description": "Turn audio or video into SRT or VTT subtitles offline on Windows with ORASCRIBE. Word-level timing, phrase-grouped cues and 12 local export formats.",
+      "isPartOf": {
+        "@id": "https://orascribe.github.io/#website"
+      },
+      "about": {
+        "@id": "https://orascribe.github.io/#software"
+      },
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://orascribe.github.io/assets/img/og.png",
+        "width": 1200,
+        "height": 630
+      },
+      "breadcrumb": {
+        "@id": "https://orascribe.github.io/audio-to-srt/#breadcrumb"
+      },
+      "inLanguage": "en"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://orascribe.github.io/audio-to-srt/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://orascribe.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Audio to SRT",
+          "item": "https://orascribe.github.io/audio-to-srt/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body id="top">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header" data-header>
+  <div class="wrap header-inner">
+    <a class="brand" href="/" aria-label="ORASCRIBE home">
+      <img class="brand-mark" src="/assets/img/orascribe-logo.svg" alt="" width="34" height="34">
+      <span class="brand-type">
+        <span class="brand-name">ORASCRIBE</span>
+        <span class="brand-sub">Local transcription studio</span>
+      </span>
+    </a>
+
+    <nav class="nav" aria-label="Primary">
+      <a href="/features/">Features</a>
+      <a href="/offline-transcription-windows/">Offline</a>
+      <a href="/models/">Models</a>
+      <a href="/install/">Install</a>
+    </nav>
+
+    <div class="header-actions">
+      <a class="btn btn--forest btn--small" href="/#download">
+        <span>Download</span>
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v7.2M4.9 6.8 8 9.9l3.1-3.1M3 12.8h10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" data-menu-toggle>
+        <span class="sr-only">Menu</span>
+        <span></span><span></span>
+      </button>
+    </div>
+  </div>
+  <div class="mobile-nav" id="mobile-nav" data-mobile-nav hidden>
+    <a href="/features/">Features</a>
+    <a href="/offline-transcription-windows/">Offline transcription</a>
+    <a href="/models/">Model guide</a>
+    <a href="/audio-to-srt/">Audio to SRT</a>
+    <a href="/install/">Install</a>
+    <a href="/faq/">FAQ</a>
+    <a href="/#download">Download</a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="page-hero">
+    <div class="page-wash" aria-hidden="true"><span class="page-orb page-orb--a"></span><span class="page-orb page-orb--b"></span></div>
+    <div class="wrap">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="/">Home</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">Audio to SRT</span>
+      </nav>
+      <p class="kicker"><span class="dot"></span>Audio and video to SRT</p>
+      <h1 class="page-title">From audio or video<br><span class="accent">to SRT.</span></h1>
+      <p class="page-lede">ORASCRIBE transcribes recordings and video files on your Windows PC, then writes subtitle-ready SRT and WebVTT files alongside ten other transcript formats. No upload, no browser tab.</p>
+      <div class="page-actions">
+        <a class="btn btn--forest" href="/#download"><span>Download for Windows</span></a>
+        <a class="btn btn--ghost" href="/models/"><span>Read the model guide</span></a>
+      </div>
+      <div class="page-meta" aria-label="Page facts">
+        <span>SRT &amp; VTT</span>
+        <span>Word-level timing</span>
+        <span>Offline on Windows</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="page-body">
+    <div class="wrap">
+      <div class="page-layout">
+        <article class="prose">
+      <div class="fact-grid" aria-label="Subtitle export facts">
+        <div class="fact"><span class="fact-num">12</span><span class="fact-label">export formats</span></div>
+        <div class="fact"><span class="fact-num">2</span><span class="fact-label">subtitle formats: SRT, VTT</span></div>
+        <div class="fact"><span class="fact-num">8 h</span><span class="fact-label">maximum recording length</span></div>
+        <div class="fact"><span class="fact-num">0</span><span class="fact-label">bytes uploaded</span></div>
+      </div>
+
+      <h2 id="steps">Make an SRT file locally</h2>
+      <ol>
+        <li><strong>Install ORASCRIBE.</strong> Use the per-user installer or unzip the portable build; both include Whisper Small and Faster Whisper Small Q5_1. See the <a href="/install/">install guide</a>.</li>
+        <li><strong>Create a project and add the audio or video file.</strong> ORASCRIBE decodes it locally and leaves the original untouched.</li>
+        <li><strong>Choose a runnable model.</strong> The bundled models support word-level timing and every export format. For two-speaker English recordings, the optional TDRZ model adds Speaker 1 / Speaker 2 turns.</li>
+        <li><strong>Transcribe on the CPU.</strong> Play back the result, click any word to seek and check the passages you care about.</li>
+        <li><strong>Export SRT or VTT.</strong> Both are generated from the same transcript and stay phrase-grouped for editors even when word-level timing is enabled.</li>
+      </ol>
+      <figure class="screenshot">
+        <img src="/assets/img/workspace-ready.webp" width="1440" height="920" alt="The ORASCRIBE workspace with a loaded recording, selected model and export format panel." loading="lazy" decoding="async">
+        <figcaption>The transcript, playback and export panel share one local workspace.</figcaption>
+      </figure>
+
+      <h2 id="cues">How SRT and VTT cues are built</h2>
+      <p>Whisper produces token timestamps; ORASCRIBE merges those into per-word start and end times and builds subtitle cues from phrases. Exported SRT and VTT files are normalized for editors and players:</p>
+      <ul>
+        <li>Sequential cue numbering.</li>
+        <li>Non-overlapping, monotonic cue times with a minimum one-millisecond duration.</li>
+        <li>Timings clamped to the media duration.</li>
+        <li>CRLF line endings for SRT, collapsed whitespace and escaped VTT markup.</li>
+        <li>Word-boundary line wrapping, and no overlap when a word crosses a time-window boundary.</li>
+      </ul>
+      <p>Those rules matter when a file is opened in a subtitle editor or uploaded to a video platform: the cue sheet is clean before any manual timing pass. If you need per-word data instead of subtitle phrases, Markdown, CSV, TSV, DOCX, DOC and HTML can write one row per word.</p>
+
+      <h2 id="inputs">Input formats for subtitle work</h2>
+      <p>ORASCRIBE decodes WAV, MP3, FLAC, OGG Vorbis, M4A/AAC/ALAC, MP4, MOV, WebM, MKV, AIFF and CAF natively. Opus, WMA, AMR and APE work through FFmpeg when it is on <code>PATH</code>. That covers common video containers such as MP4, MOV, WebM and MKV for their audio track.</p>
+      <p>Recordings up to eight hours are accepted. Audio is converted to a 16 kHz mono working copy for the model; your original video or audio file is never modified.</p>
+
+      <h2 id="formats">SRT vs other exports</h2>
+      <div class="table-wrap">
+        <table class="data">
+          <thead><tr><th>Format</th><th>Best for</th><th>Shape</th></tr></thead>
+          <tbody>
+            <tr><td>SRT</td><td>Editors, players, YouTube and most subtitle tools</td><td>Phrase-grouped SubRip cues with CRLF line endings</td></tr>
+            <tr><td>VTT</td><td>HTML5 video and web players</td><td>Phrase-grouped WebVTT cues with escaped markup</td></tr>
+            <tr><td>Markdown</td><td>Review, notes and documentation</td><td>One row per word at word level: Start | Word | End</td></tr>
+            <tr><td>DOCX / DOC</td><td>Word processors and client delivery</td><td>Per-word rows or timed paragraphs; DOCX adds Speaker when available</td></tr>
+            <tr><td>CSV / TSV / JSON</td><td>Spreadsheets, scripts and structured data</td><td>Per-word timings at word level</td></tr>
+            <tr><td>TXT / HTML / LRC / RTF</td><td>Plain text, web pages, lyrics and rich text</td><td>Timed or plain transcript</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>There is no PDF export in version 1.0.0, and ORASCRIBE does not render or burn captions into video. It writes transcript and sidecar subtitle files.</p>
+
+      <h2 id="compare">How it compares with subtitle editors</h2>
+      <p>Subtitle Edit is a dedicated subtitle editor; ORASCRIBE is a transcription studio that exports SRT and VTT. If your main task is fine-tuning an existing subtitle file with a waveform timeline, a dedicated subtitle editor may be the better fit. ORASCRIBE makes sense when the first job is turning a local recording or video into timed text — and you want the result to arrive as editor-friendly cues without uploading the media. ORASCRIBE is not affiliated with Subtitle Edit.</p>
+
+      <h2 id="limits">Privacy and limits</h2>
+      <p>The transcription runs on your Windows CPU; no audio leaves the PC. The app requires Windows 10 or 11 x64 and a CPU with AVX2 and FMA, and it does not use the GPU for inference. It is not a live captioning tool or a full multi-speaker diarization tool; the TDRZ model labels two alternating English speakers only. For the complete capability list, read <a href="/features/">Features</a>.</p>
+        </article>
+        <aside class="section-toc" aria-label="On this page">
+        <p class="mono">On this page</p>
+        <ol>
+          <li><a href="#steps">Make an SRT locally</a></li>
+          <li><a href="#cues">How cues are built</a></li>
+          <li><a href="#inputs">Input formats</a></li>
+          <li><a href="#formats">SRT vs other exports</a></li>
+          <li><a href="#compare">Compared with subtitle editors</a></li>
+          <li><a href="#limits">Limits</a></li>
+        </ol>
+      </aside>
+      </div>
+      <section class="page-cta" aria-label="Download ORASCRIBE">
+      <div>
+        <h2>Turn the next recording into subtitles.</h2>
+        <p>Transcribe locally, check the timing against playback and export SRT or VTT on Windows.</p>
+      </div>
+      <div class="page-actions" style="margin-top:0">
+        <a class="btn btn--paper" href="/#download"><span>Download ORASCRIBE 1.0.0</span></a>
+        <a class="btn btn--outline" href="/features/#exports"><span>See all export formats</span></a>
+      </div>
+    </section>
+      <nav class="page-next" aria-label="Related pages">
+      <a href="/offline-transcription-windows/">
+        <span class="mono">Guide</span>
+        <strong>Offline transcription on Windows</strong>
+        <span>Supported files, local workflow and requirements.</span>
+      </a>
+      <a href="/models/">
+        <span class="mono">Guide</span>
+        <strong>Choose a local Whisper model</strong>
+        <span>Bundled models, quantization and TDRZ speaker turns.</span>
+      </a>
+      <a href="/install/">
+        <span class="mono">Install</span>
+        <strong>Install and verify</strong>
+        <span>Installer, portable build and checksum steps.</span>
+      </a>
+    </nav>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-main">
+    <div class="footer-brand">
+      <a class="brand" href="/" aria-label="ORASCRIBE home">
+        <img class="brand-mark" src="/assets/img/orascribe-logo.svg" alt="" width="34" height="34">
+        <span class="brand-type"><span class="brand-name">ORASCRIBE</span><span class="brand-sub">Local transcription studio</span></span>
+      </a>
+      <p>Every word, kept — on the machine it was spoken on.</p>
+    </div>
+    <div class="footer-cols">
+      <div class="footer-col">
+        <p class="mono">Product</p>
+        <a href="/features/">Features</a>
+        <a href="/offline-transcription-windows/">Offline transcription</a>
+        <a href="/models/">Model guide</a>
+        <a href="/audio-to-srt/">Audio to SRT</a>
+        <a href="/install/">Install &amp; download</a>
+      </div>
+      <div class="footer-col">
+        <p class="mono">Project</p>
+        <a href="/faq/">FAQ</a>
+        <a href="/privacy/">Privacy</a>
+        <a href="/about/">About</a>
+        <a href="/changelog/">Changelog</a>
+        <a href="https://github.com/ORASCRIBE" rel="noopener">GitHub organization <span aria-hidden="true">&#8599;</span></a>
+        <a href="https://github.com/ORASCRIBE/orascribe.github.io/releases/latest" rel="noopener">Releases <span aria-hidden="true">&#8599;</span></a>
+      </div>
+    </div>
+  </div>
+  <div class="wrap footer-base">
+    <span>© 2026 ORASCRIBE</span>
+    <span>Built in Rust. No cookies, no analytics, no third-party fonts.</span>
+    <a href="#top">Back to top &#8593;</a>
+  </div>
+</footer>
+
+<script src="/assets/js/config.js"></script>
+<script src="/assets/js/site.js"></script>
+</body>
+</html>

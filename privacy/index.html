@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy — Local Transcription Without Upload | ORASCRIBE</title>
+<meta name="description" content="How ORASCRIBE handles recordings and data: desktop transcription runs locally, with no account, upload or telemetry. Also what the GitHub Pages website and releases involve.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#f8faf7">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://orascribe.github.io/privacy/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ORASCRIBE">
+<meta property="og:title" content="Privacy — Local Transcription Without Upload | ORASCRIBE">
+<meta property="og:description" content="How ORASCRIBE handles recordings and data: desktop transcription runs locally, with no account, upload or telemetry. Also what the GitHub Pages website and releases involve.">
+<meta property="og:url" content="https://orascribe.github.io/privacy/">
+<meta property="og:image" content="https://orascribe.github.io/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ORASCRIBE — Every word, kept.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Privacy — Local Transcription Without Upload | ORASCRIBE">
+<meta name="twitter:description" content="How ORASCRIBE handles recordings and data: desktop transcription runs locally, with no account, upload or telemetry. Also what the GitHub Pages website and releases involve.">
+<meta name="twitter:image" content="https://orascribe.github.io/assets/img/og.png">
+<link rel="icon" href="/assets/img/orascribe-icon-256.png" type="image/png">
+<link rel="apple-touch-icon" href="/assets/img/orascribe-icon-256.png">
+<link rel="preload" href="/assets/fonts/Alata-Regular.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="/assets/fonts/InstrumentSans.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="/assets/css/site.css">
+<link rel="stylesheet" href="/assets/css/pages.css">
+<script>document.documentElement.classList.add('js');</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://orascribe.github.io/#organization",
+      "name": "ORASCRIBE",
+      "url": "https://orascribe.github.io/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://orascribe.github.io/assets/img/orascribe-icon-256.png",
+        "width": 256,
+        "height": 256
+      },
+      "sameAs": [
+        "https://github.com/ORASCRIBE"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://orascribe.github.io/#website",
+      "url": "https://orascribe.github.io/",
+      "name": "ORASCRIBE",
+      "description": "Local transcription software for Windows 10 and 11 (64-bit).",
+      "publisher": {
+        "@id": "https://orascribe.github.io/#organization"
+      },
+      "inLanguage": "en"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://orascribe.github.io/privacy/#webpage",
+      "url": "https://orascribe.github.io/privacy/",
+      "name": "Privacy — Local Transcription Without Upload | ORASCRIBE",
+      "description": "How ORASCRIBE handles recordings and data: desktop transcription runs locally, with no account, upload or telemetry. Also what the GitHub Pages website and releases involve.",
+      "isPartOf": {
+        "@id": "https://orascribe.github.io/#website"
+      },
+      "about": {
+        "@id": "https://orascribe.github.io/#software"
+      },
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://orascribe.github.io/assets/img/og.png",
+        "width": 1200,
+        "height": 630
+      },
+      "breadcrumb": {
+        "@id": "https://orascribe.github.io/privacy/#breadcrumb"
+      },
+      "inLanguage": "en"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://orascribe.github.io/privacy/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://orascribe.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Privacy",
+          "item": "https://orascribe.github.io/privacy/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body id="top">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header" data-header>
+  <div class="wrap header-inner">
+    <a class="brand" href="/" aria-label="ORASCRIBE home">
+      <img class="brand-mark" src="/assets/img/orascribe-logo.svg" alt="" width="34" height="34">
+      <span class="brand-type">
+        <span class="brand-name">ORASCRIBE</span>
+        <span class="brand-sub">Local transcription studio</span>
+      </span>
+    </a>
+
+    <nav class="nav" aria-label="Primary">
+      <a href="/features/">Features</a>
+      <a href="/offline-transcription-windows/">Offline</a>
+      <a href="/models/">Models</a>
+      <a href="/install/">Install</a>
+    </nav>
+
+    <div class="header-actions">
+      <a class="btn btn--forest btn--small" href="/#download">
+        <span>Download</span>
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v7.2M4.9 6.8 8 9.9l3.1-3.1M3 12.8h10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" data-menu-toggle>
+        <span class="sr-only">Menu</span>
+        <span></span><span></span>
+      </button>
+    </div>
+  </div>
+  <div class="mobile-nav" id="mobile-nav" data-mobile-nav hidden>
+    <a href="/features/">Features</a>
+    <a href="/offline-transcription-windows/">Offline transcription</a>
+    <a href="/models/">Model guide</a>
+    <a href="/audio-to-srt/">Audio to SRT</a>
+    <a href="/install/">Install</a>
+    <a href="/faq/">FAQ</a>
+    <a href="/#download">Download</a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="page-hero">
+    <div class="page-wash" aria-hidden="true"><span class="page-orb page-orb--a"></span><span class="page-orb page-orb--b"></span></div>
+    <div class="wrap">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="/">Home</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">Privacy</span>
+      </nav>
+      <p class="kicker"><span class="dot"></span>Privacy</p>
+      <h1 class="page-title">Your recording<br><span class="accent">stays yours.</span></h1>
+      <p class="page-lede">ORASCRIBE is built so a recording does not have to be uploaded to become a transcript. This page explains what happens on your PC, the only time the app uses the network, and what the website itself does.</p>
+      <div class="page-actions">
+        <a class="btn btn--forest" href="/faq/"><span>Read the FAQ</span></a>
+        <a class="btn btn--ghost" href="/offline-transcription-windows/#local"><span>See what stays local</span></a>
+      </div>
+      <div class="page-meta" aria-label="Page facts">
+        <span>No audio upload</span>
+        <span>No account</span>
+        <span>No website analytics</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="page-body">
+    <div class="wrap">
+      <div class="page-layout">
+        <article class="prose">
+      <h2 id="short">The short version</h2>
+      <ul class="check-list">
+        <li>No account, sign-in or API key.</li>
+        <li>No audio or video upload; transcription runs on your Windows CPU.</li>
+        <li>No telemetry or usage analytics in the desktop app.</li>
+        <li>Network use in the app is limited to model downloads you start explicitly.</li>
+        <li>No cookies, analytics, ads, third-party fonts or third-party embeds on this website.</li>
+      </ul>
+
+      <h2 id="local-data">What the desktop app stores locally</h2>
+      <div class="table-wrap">
+        <table class="data">
+          <thead><tr><th>Data</th><th>Location</th><th>Why</th></tr></thead>
+          <tbody>
+            <tr><td>Projects</td><td><code>%LOCALAPPDATA%\Orascribe\projects</code></td><td>Audio reference, model choice, transcript and export setting, so recent sessions reopen intact.</td></tr>
+            <tr><td>Downloaded models</td><td><code>%LOCALAPPDATA%\Orascribe\models</code></td><td>Models you choose to download for offline reuse.</td></tr>
+            <tr><td>Settings</td><td><code>%LOCALAPPDATA%\Orascribe\settings.json</code></td><td>Application preferences and the recent-project list.</td></tr>
+            <tr><td>Installed app</td><td><code>%LOCALAPPDATA%\Programs\Orascribe</code></td><td>Installer build only; the portable build stays in the folder you unzip.</td></tr>
+            <tr><td>Exports</td><td>Folder you choose; defaults to Downloads</td><td>Transcript files you explicitly export.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Uninstalling the app does not remove projects, downloaded models or settings. That protects your transcripts during an upgrade or reinstall, but it also means those files stay on disk until you delete <code>%LOCALAPPDATA%\Orascribe</code> yourself.</p>
+
+      <h2 id="network">When the app uses the network</h2>
+      <p>Version 1.0.0 uses the network for one purpose: downloading additional speech models from Hugging Face when you start a download in the model library. Those requests use resumable HTTP and need no token, login or account. Downloaded weights are stored locally in <code>%LOCALAPPDATA%\Orascribe\models</code>.</p>
+      <p>The bundled Whisper Small and Faster Whisper Small Q5_1 models are already in the download, so a first transcription needs no network. The desktop app does not upload audio, send analytics or telemetry, load remote fonts, or check for updates in this version.</p>
+
+      <h2 id="audio">What happens to your audio</h2>
+      <p>When you add a recording, ORASCRIBE decodes it locally and creates a 16 kHz mono working copy for the speech model. Playback, word timing and export all happen on your machine. The original audio or video file is never modified. Projects reference your local files and are stored under <code>%LOCALAPPDATA%\Orascribe\projects</code>.</p>
+
+      <h2 id="website">What this website collects</h2>
+      <p>This is a static website hosted on GitHub Pages. ORASCRIBE does not set cookies, run analytics, show ads, load third-party fonts or include third-party embeds. Fonts, styles, scripts, images and the launch film are served from this site. The site's own scripts do not track visitors.</p>
+      <p>As the hosting provider, GitHub may process standard technical request data under its own policies. See the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">GitHub General Privacy Statement</a> for details. Links to GitHub, Hugging Face or other external sites take you to services with their own privacy policies.</p>
+
+      <h2 id="downloads">Releases and downloads</h2>
+      <p>Installer and portable ZIP downloads, release notes, checksums and issue tracking are hosted on GitHub. Downloading from GitHub is subject to GitHub's terms and privacy statement. ORASCRIBE publishes SHA-256 checksums in <code>SHA256SUMS.txt</code> and in the <a href="/install/#verify">install guide</a> so you can verify each release file after download.</p>
+
+      <h2 id="remove">Removing your data</h2>
+      <ol>
+        <li>Back up any projects or exports you want to keep.</li>
+        <li>Uninstall the installer build from <strong>Settings &gt; Apps</strong> (Installed apps on Windows 11, Apps &amp; features on Windows 10), or delete the portable folder.</li>
+        <li>Delete <code>%LOCALAPPDATA%\Orascribe</code> to remove projects, downloaded models and settings.</li>
+      </ol>
+      <p>This page describes ORASCRIBE 1.0.0 and this website as of 2026-12-16. If a future version changes network or data behaviour, this page will be updated.</p>
+        </article>
+        <aside class="section-toc" aria-label="On this page">
+        <p class="mono">On this page</p>
+        <ol>
+          <li><a href="#short">The short version</a></li>
+          <li><a href="#local-data">What the app stores locally</a></li>
+          <li><a href="#network">When the app uses the network</a></li>
+          <li><a href="#audio">What happens to your audio</a></li>
+          <li><a href="#website">What this website collects</a></li>
+          <li><a href="#downloads">Releases and downloads</a></li>
+          <li><a href="#remove">Removing your data</a></li>
+        </ol>
+      </aside>
+      </div>
+      <section class="page-cta" aria-label="Download ORASCRIBE">
+      <div>
+        <h2>Local by design.</h2>
+        <p>Transcribe on your Windows PC with two bundled models and no account, upload or telemetry.</p>
+      </div>
+      <div class="page-actions" style="margin-top:0">
+        <a class="btn btn--paper" href="/#download"><span>Download ORASCRIBE 1.0.0</span></a>
+        <a class="btn btn--outline" href="/faq/"><span>Read the FAQ</span></a>
+      </div>
+    </section>
+      <nav class="page-next" aria-label="Related pages">
+      <a href="/offline-transcription-windows/">
+        <span class="mono">Guide</span>
+        <strong>Offline transcription on Windows</strong>
+        <span>What runs locally and where files live.</span>
+      </a>
+      <a href="/install/">
+        <span class="mono">Install</span>
+        <strong>Download and verify</strong>
+        <span>Release files, checksums and data locations.</span>
+      </a>
+      <a href="/about/">
+        <span class="mono">About</span>
+        <strong>About ORASCRIBE</strong>
+        <span>How the studio is built and maintained.</span>
+      </a>
+    </nav>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-main">
+    <div class="footer-brand">
+      <a class="brand" href="/" aria-label="ORASCRIBE home">
+        <img class="brand-mark" src="/assets/img/orascribe-logo.svg" alt="" width="34" height="34">
+        <span class="brand-type"><span class="brand-name">ORASCRIBE</span><span class="brand-sub">Local transcription studio</span></span>
+      </a>
+      <p>Every word, kept — on the machine it was spoken on.</p>
+    </div>
+    <div class="footer-cols">
+      <div class="footer-col">
+        <p class="mono">Product</p>
+        <a href="/features/">Features</a>
+        <a href="/offline-transcription-windows/">Offline transcription</a>
+        <a href="/models/">Model guide</a>
+        <a href="/audio-to-srt/">Audio to SRT</a>
+        <a href="/install/">Install &amp; download</a>
+      </div>
+      <div class="footer-col">
+        <p class="mono">Project</p>
+        <a href="/faq/">FAQ</a>
+        <a href="/privacy/">Privacy</a>
+        <a href="/about/">About</a>
+        <a href="/changelog/">Changelog</a>
+        <a href="https://github.com/ORASCRIBE" rel="noopener">GitHub organization <span aria-hidden="true">&#8599;</span></a>
+        <a href="https://github.com/ORASCRIBE/orascribe.github.io/releases/latest" rel="noopener">Releases <span aria-hidden="true">&#8599;</span></a>
+      </div>
+    </div>
+  </div>
+  <div class="wrap footer-base">
+    <span>© 2026 ORASCRIBE</span>
+    <span>Built in Rust. No cookies, no analytics, no third-party fonts.</span>
+    <a href="#top">Back to top &#8593;</a>
+  </div>
+</footer>
+
+<script src="/assets/js/config.js"></script>
+<script src="/assets/js/site.js"></script>
+</body>
+</html>

@@ -3,22 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ORASCRIBE — Local transcription studio for Windows</title>
-<meta name="description" content="ORASCRIBE is a native Windows transcript studio. Word-level timing, speaker turns, 144 catalogued models and twelve export formats — all on your own machine. No account, no upload.">
+<title>ORASCRIBE — Local Transcription Software for Windows</title>
+<meta name="description" content="ORASCRIBE is local transcription software for Windows. Transcribe audio and video offline with word-level timestamps, speaker turns and 12 export formats. No account or upload.">
+<meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="theme-color" content="#f8faf7">
 <meta name="color-scheme" content="light">
 <link rel="canonical" href="https://orascribe.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ORASCRIBE">
-<meta property="og:title" content="ORASCRIBE — Every word, kept.">
-<meta property="og:description" content="A native Windows transcript studio. Local models, word-level timing, twelve export formats. No account. No upload.">
+<meta property="og:title" content="ORASCRIBE — Local Transcription Software for Windows">
+<meta property="og:description" content="Transcribe audio and video offline on Windows. Word-level timestamps, speaker turns and 12 export formats. No account. No upload.">
 <meta property="og:url" content="https://orascribe.github.io/">
 <meta property="og:image" content="https://orascribe.github.io/assets/img/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ORASCRIBE — Every word, kept.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="ORASCRIBE — Every word, kept.">
-<meta name="twitter:description" content="A native Windows transcript studio. Local models, word-level timing, twelve export formats.">
+<meta name="twitter:title" content="ORASCRIBE — Local Transcription Software for Windows">
+<meta name="twitter:description" content="Transcribe audio and video offline on Windows. Word-level timestamps, speaker turns and 12 export formats.">
 <meta name="twitter:image" content="https://orascribe.github.io/assets/img/og.png">
 <link rel="icon" href="assets/img/orascribe-icon-256.png" type="image/png">
 <link rel="apple-touch-icon" href="assets/img/orascribe-icon-256.png">
@@ -26,6 +28,93 @@
 <link rel="preload" href="assets/fonts/InstrumentSans.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="assets/css/site.css">
 <script>document.documentElement.classList.add('js');</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://orascribe.github.io/#organization",
+      "name": "ORASCRIBE",
+      "url": "https://orascribe.github.io/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://orascribe.github.io/assets/img/orascribe-icon-256.png",
+        "width": 256,
+        "height": 256
+      },
+      "sameAs": [
+        "https://github.com/ORASCRIBE"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://orascribe.github.io/#website",
+      "url": "https://orascribe.github.io/",
+      "name": "ORASCRIBE",
+      "description": "Local transcription software for Windows 10 and 11 (64-bit).",
+      "publisher": { "@id": "https://orascribe.github.io/#organization" },
+      "inLanguage": "en"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://orascribe.github.io/#webpage",
+      "url": "https://orascribe.github.io/",
+      "name": "ORASCRIBE — Local Transcription Software for Windows",
+      "description": "ORASCRIBE is local transcription software for Windows. Transcribe audio and video offline with word-level timestamps, speaker turns and 12 export formats. No account or upload.",
+      "isPartOf": { "@id": "https://orascribe.github.io/#website" },
+      "about": { "@id": "https://orascribe.github.io/#software" },
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://orascribe.github.io/assets/img/workspace-ready.webp",
+        "width": 1440,
+        "height": 920
+      },
+      "inLanguage": "en"
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://orascribe.github.io/#software",
+      "name": "ORASCRIBE",
+      "alternateName": "ORASCRIBE Local Transcription Studio",
+      "description": "Native Windows desktop transcription studio that runs Whisper speech models on the local CPU. Includes word-level timestamps, two-speaker TDRZ turns, 144 catalogued models (40 runnable) and 12 export formats.",
+      "url": "https://orascribe.github.io/",
+      "applicationCategory": "MultimediaApplication",
+      "applicationSubCategory": "Audio and video transcription",
+      "operatingSystem": "Windows 10, Windows 11 (64-bit)",
+      "softwareVersion": "1.0.0",
+      "datePublished": "2026-12-16",
+      "license": "https://opensource.org/license/mit",
+      "downloadUrl": "https://github.com/ORASCRIBE/orascribe.github.io/releases/latest/download/Orascribe-1.0.0-Setup.exe",
+      "installUrl": "https://orascribe.github.io/install/",
+      "releaseNotes": "https://github.com/ORASCRIBE/orascribe.github.io/releases/tag/v1.0.0",
+      "softwareRequirements": "Windows 10 or 11, 64-bit; CPU with AVX2 and FMA (Intel Haswell 2013+ or AMD Excavator 2015+). Inference is CPU-only in this build.",
+      "memoryRequirements": "Catalogue RAM estimates: 1 GB for bundled Faster Whisper Small Q5_1 and 2 GB for bundled Whisper Small; larger models list 2-6 GB.",
+      "storageRequirements": "About 665 MB installed with the two bundled models.",
+      "processorRequirements": "x64 CPU with AVX2 and FMA.",
+      "screenshot": [
+        "https://orascribe.github.io/assets/img/workspace-ready.webp",
+        "https://orascribe.github.io/assets/img/cues.webp"
+      ],
+      "featureList": [
+        "Offline transcription on Windows with CPU-only Whisper inference",
+        "Word-level start and end timestamps with click-to-seek playback",
+        "Grouping by seconds, minutes, hours or word count",
+        "Two-speaker alternating turns with the English-only TDRZ model (not full diarization)",
+        "Smart Check hardware-aware model recommendations",
+        "144 catalogued models, 40 runnable and 104 preview-only",
+        "Resumable Hugging Face model downloads without a token or account",
+        "12 export formats: Markdown, SRT, VTT, DOCX, DOC, TXT, JSON, CSV, TSV, HTML, LRC and RTF",
+        "Saved projects under %LOCALAPPDATA%\\Orascribe",
+        "Per-user installer and portable Windows x64 ZIP"
+      ],
+      "publisher": { "@id": "https://orascribe.github.io/#organization" },
+      "author": { "@id": "https://orascribe.github.io/#organization" },
+      "inLanguage": "en"
+    }
+  ]
+}
+</script>
 <!-- [YOUTUBE_VIDEO_URL_PLACEHOLDER] — set youtubeUrl in assets/js/config.js when the demo is published. -->
 </head>
 <body>
@@ -84,7 +173,7 @@
       </h1>
 
       <div class="hero-intro">
-        <p class="lede">A native transcript studio for Windows. Drop in a recording, run a speech model on your own machine, and leave with a timed transcript your editor, spreadsheet or archive can open.</p>
+        <p class="lede">ORASCRIBE is local transcription software for Windows. Drop in a recording, run a speech model offline on your own machine, and leave with a timed transcript your editor, spreadsheet or archive can open. No account, no API key, no upload.</p>
         <div class="hero-actions">
           <a class="btn btn--forest" href="#download">
             <span>Get ORASCRIBE</span>
@@ -281,6 +370,15 @@
           </ul>
         </article>
       </div>
+
+      <div class="feature-links" data-reveal>
+        <span class="mono">Go deeper</span>
+        <a href="/features/">All features</a>
+        <a href="/offline-transcription-windows/">Offline transcription on Windows</a>
+        <a href="/models/">Whisper model guide</a>
+        <a href="/audio-to-srt/">Audio and video to SRT</a>
+        <a href="/install/">Install &amp; verify</a>
+      </div>
     </div>
   </section>
 
@@ -385,6 +483,8 @@
       <div class="download-foot" data-reveal>
         <p class="smartscreen"><strong>Unsigned build.</strong> Windows SmartScreen may show a warning. Choose <em>More info</em> → <em>Run anyway</em>, or verify the SHA-256 published with the release.</p>
         <div class="download-links">
+          <a href="/install/">Installation guide</a>
+          <a href="/faq/">Questions before installing?</a>
           <a href="https://github.com/ORASCRIBE/orascribe.github.io/releases/latest">All releases &amp; checksums <span aria-hidden="true">↗</span></a>
           <span class="mono">MIT licensed · 2026</span>
         </div>
@@ -405,16 +505,21 @@
     <div class="footer-cols">
       <div class="footer-col">
         <p class="mono">Product</p>
-        <a href="#features">Features</a>
-        <a href="#workflow">Workflow</a>
-        <a href="#demo">Launch film</a>
-        <a href="#download">Download</a>
+        <a href="/features/">Features</a>
+        <a href="/offline-transcription-windows/">Offline transcription</a>
+        <a href="/models/">Model guide</a>
+        <a href="/audio-to-srt/">Audio to SRT</a>
+        <a href="/install/">Install &amp; download</a>
       </div>
       <div class="footer-col">
         <p class="mono">Project</p>
+        <a href="/faq/">FAQ</a>
+        <a href="/privacy/">Privacy</a>
+        <a href="/about/">About</a>
+        <a href="/changelog/">Changelog</a>
         <a href="https://github.com/ORASCRIBE" rel="noopener">GitHub organization <span aria-hidden="true">↗</span></a>
-        <a href="https://github.com/ohidurORA" rel="noopener">ohidurORA <span aria-hidden="true">↗</span></a>
         <a href="https://github.com/ORASCRIBE/orascribe.github.io/releases/latest" rel="noopener">Releases <span aria-hidden="true">↗</span></a>
+        <a href="https://github.com/ohidurORA" rel="noopener">ohidurORA <span aria-hidden="true">↗</span></a>
       </div>
     </div>
   </div>

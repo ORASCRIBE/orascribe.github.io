@@ -1,0 +1,48 @@
+# ORASCRIBE
+
+> ORASCRIBE is local transcription software for Windows 10 and 11 (64-bit). It transcribes audio and video offline on the user's CPU with Whisper models, produces word-level timestamps and exports 12 transcript formats. No account, API key, audio upload or telemetry.
+
+ORASCRIBE is a native Rust desktop application (`egui`/`eframe` over `whisper.cpp`). Version 1.0.0 was released on 2026-12-16 under the MIT license. Both downloads include two single-speaker models: Whisper Small (`ggml-small.bin`, 465 MB) and Faster Whisper Small Q5_1 (`ggml-small-q5_1.bin`, 181 MB).
+
+Key facts:
+- Platform: Windows 10 or 11, x64; CPU with AVX2 and FMA (Intel Haswell 2013+ or AMD Excavator 2015+); CPU-only inference.
+- Privacy: audio is decoded and transcribed locally; the app uses the network only for model downloads the user explicitly starts from Hugging Face; no telemetry, account or API key.
+- Models: 144 catalogued, 40 runnable in this build, 104 preview-only (cannot be selected, downloaded as runnable models or used for generation).
+- Speaker labels: the English-only TDRZ model (`ggml-small.en-tdrz.bin`) marks alternating Speaker 1 / Speaker 2 turns; it is not full diarization. All other runnable models are single-speaker and say so before generation.
+- Exports: Markdown, SRT, VTT, DOCX, DOC, TXT, JSON, CSV, TSV, HTML, LRC, RTF. No PDF export.
+- Limits: no live dictation or microphone recording, no GPU inference, no translation interface, Windows x64 only.
+
+## Pages
+
+- [Home](https://orascribe.github.io/): product overview, launch film and downloads.
+- [Features](https://orascribe.github.io/features/): word-level timing, model library, speaker turns, 12 exports, projects and honest limits.
+- [Offline transcription for Windows](https://orascribe.github.io/offline-transcription-windows/): what offline means here, the four-step workflow, supported audio/video formats and Windows requirements.
+- [Model guide](https://orascribe.github.io/models/): bundled models, runnable versus preview, quantization, RAM guidance and TDRZ speaker turns.
+- [Audio and video to SRT](https://orascribe.github.io/audio-to-srt/): local SRT/VTT subtitle workflow, cue normalization, input formats and export comparison.
+- [Install and verify](https://orascribe.github.io/install/): installer and portable ZIP, requirements, SmartScreen, SHA-256 checksums and data locations.
+- [FAQ](https://orascribe.github.io/faq/): answers on offline behavior, formats, timestamps, speakers, models, exports, privacy and installation.
+- [Privacy](https://orascribe.github.io/privacy/): local storage paths, when the app uses the network and what the static website collects.
+- [About](https://orascribe.github.io/about/): why the studio exists, how it is built, what is public and who maintains it.
+- [Changelog](https://orascribe.github.io/changelog/): ORASCRIBE 1.0.0 release notes and current limitations.
+
+## Downloads
+
+- [GitHub Releases](https://github.com/ORASCRIBE/orascribe.github.io/releases/latest): latest release, notes and all assets.
+- [Windows installer](https://github.com/ORASCRIBE/orascribe.github.io/releases/latest/download/Orascribe-1.0.0-Setup.exe): per-user install to `%LOCALAPPDATA%\Programs\Orascribe`, no administrator rights.
+- [Portable ZIP](https://github.com/ORASCRIBE/orascribe.github.io/releases/latest/download/orascribe-1.0.0-windows-x64.zip): unzip and run `Orascribe.exe` with the `models` folder beside it.
+- [SHA256SUMS.txt](https://github.com/ORASCRIBE/orascribe.github.io/releases/latest/download/SHA256SUMS.txt): release checksums. Builds are unsigned, so Windows SmartScreen may warn.
+  - Installer SHA-256: `c01f899932f7e5fbf2c85f00e240478df0b4633e635ec91edd1e932ccadf5820`
+  - Portable ZIP SHA-256: `d54f34260e3dc2628543303ee83ac7047e79b5168b33ce3805b3f299c542c194`
+
+## Project
+
+- [ORASCRIBE GitHub organization](https://github.com/ORASCRIBE)
+- [Website source repository](https://github.com/ORASCRIBE/orascribe.github.io): public under the MIT license. The desktop application is distributed as Windows release binaries; its application source is not in the website repository.
+- [Maintainer profile](https://github.com/ohidurORA)
+- [Issue tracker](https://github.com/ORASCRIBE/orascribe.github.io/issues)
+
+## Optional
+
+- [llms-full.txt](https://orascribe.github.io/llms-full.txt): expanded, single-file reference with facts, storage paths, model rules, export behavior, FAQ and limitations.
+- [Sitemap](https://orascribe.github.io/sitemap.xml)
+- [Robots.txt](https://orascribe.github.io/robots.txt)

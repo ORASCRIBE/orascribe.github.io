@@ -1,0 +1,463 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ORASCRIBE FAQ — Offline Transcription on Windows</title>
+<meta name="description" content="Answers about ORASCRIBE: offline Windows transcription, supported formats, word-level timestamps, speaker turns, models, exports, privacy, requirements and the 1.0.0 release.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#f8faf7">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://orascribe.github.io/faq/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ORASCRIBE">
+<meta property="og:title" content="ORASCRIBE FAQ — Offline Transcription on Windows">
+<meta property="og:description" content="Answers about ORASCRIBE: offline Windows transcription, supported formats, word-level timestamps, speaker turns, models, exports, privacy, requirements and the 1.0.0 release.">
+<meta property="og:url" content="https://orascribe.github.io/faq/">
+<meta property="og:image" content="https://orascribe.github.io/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ORASCRIBE — Every word, kept.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ORASCRIBE FAQ — Offline Transcription on Windows">
+<meta name="twitter:description" content="Answers about ORASCRIBE: offline Windows transcription, supported formats, word-level timestamps, speaker turns, models, exports, privacy, requirements and the 1.0.0 release.">
+<meta name="twitter:image" content="https://orascribe.github.io/assets/img/og.png">
+<link rel="icon" href="/assets/img/orascribe-icon-256.png" type="image/png">
+<link rel="apple-touch-icon" href="/assets/img/orascribe-icon-256.png">
+<link rel="preload" href="/assets/fonts/Alata-Regular.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="/assets/fonts/InstrumentSans.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="/assets/css/site.css">
+<link rel="stylesheet" href="/assets/css/pages.css">
+<script>document.documentElement.classList.add('js');</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://orascribe.github.io/#organization",
+      "name": "ORASCRIBE",
+      "url": "https://orascribe.github.io/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://orascribe.github.io/assets/img/orascribe-icon-256.png",
+        "width": 256,
+        "height": 256
+      },
+      "sameAs": [
+        "https://github.com/ORASCRIBE"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://orascribe.github.io/#website",
+      "url": "https://orascribe.github.io/",
+      "name": "ORASCRIBE",
+      "description": "Local transcription software for Windows 10 and 11 (64-bit).",
+      "publisher": {
+        "@id": "https://orascribe.github.io/#organization"
+      },
+      "inLanguage": "en"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://orascribe.github.io/faq/#webpage",
+      "url": "https://orascribe.github.io/faq/",
+      "name": "ORASCRIBE FAQ — Offline Transcription on Windows",
+      "description": "Answers about ORASCRIBE: offline Windows transcription, supported formats, word-level timestamps, speaker turns, models, exports, privacy, requirements and the 1.0.0 release.",
+      "isPartOf": {
+        "@id": "https://orascribe.github.io/#website"
+      },
+      "about": {
+        "@id": "https://orascribe.github.io/#software"
+      },
+      "breadcrumb": {
+        "@id": "https://orascribe.github.io/faq/#breadcrumb"
+      },
+      "inLanguage": "en",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is ORASCRIBE?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ORASCRIBE is local transcription software for Windows 10 and 11 (64-bit). It is a native Rust desktop application that runs Whisper speech models on your own CPU, produces timed transcripts with word-level timestamps and exports them in twelve formats. It needs no account, API key or audio upload."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is ORASCRIBE really offline?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, for transcription. Both downloads include two bundled models, and once installed they transcribe without a network connection. The app uses the network only when you explicitly download an additional model from Hugging Face. It does not upload audio, call an API, send telemetry or check for updates in version 1.0.0."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does ORASCRIBE upload my audio?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Audio and video files are decoded locally, converted to a 16 kHz mono working copy for Whisper and transcribed on your CPU. The original file is never modified. Projects, models and settings are stored under %LOCALAPPDATA%\\Orascribe."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is ORASCRIBE free or open source?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ORASCRIBE is MIT licensed, and the 1.0.0 release is freely downloadable from GitHub. The website source code is public in the ORASCRIBE/orascribe.github.io repository. The desktop application is distributed as Windows release binaries; its application source is not published in the website repository."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which Windows versions and CPUs are supported?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Windows 10 or Windows 11, 64-bit, on an x64 CPU with AVX2 and FMA — Intel Haswell (2013+) or AMD Excavator (2015+). ORASCRIBE checks for those instructions before inference and explains the problem on unsupported hardware. Inference is CPU-only in this build; there is no GPU acceleration."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which audio and video formats can I transcribe?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ORASCRIBE decodes WAV, MP3, FLAC, OGG Vorbis, M4A/AAC/ALAC, MP4, MOV, WebM, MKV, AIFF and CAF natively. Opus, WMA, AMR and APE are decoded through FFmpeg when FFmpeg is on PATH. Recordings up to eight hours are accepted."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does it support live dictation or microphone recording?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. This build transcribes existing audio and video files; it does not capture a microphone, provide live dictation or generate live captions."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does ORASCRIBE have word-level timestamps?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Every runnable Whisper and TDRZ model produces token timestamps, which ORASCRIBE merges into start and end times for each word. You can click a word to seek during playback, follow along with highlighting and group the transcript by seconds, minutes, hours or word count. SRT and VTT remain phrase-grouped for editors even at word level."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can ORASCRIBE label speakers?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Only with the English-only TDRZ model (ggml-small.en-tdrz.bin), which labels alternating speakers as Speaker 1 and Speaker 2. It is two-speaker turn detection, not full diarization. Every other runnable model is single-speaker; the interface warns you before generation and writes every voice as Speaker 1."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What export formats are available?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Twelve: Markdown, SRT, VTT, DOCX, DOC, TXT, JSON, CSV, TSV, HTML, LRC and RTF. All are generated from the same transcript, so timings agree. There is no PDF export in version 1.0.0."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can ORASCRIBE export subtitles for video?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. SRT and VTT are written as sidecar subtitle files with sequential numbering, non-overlapping monotonic cue times, one-millisecond minimum duration, media-bounded timings and word-boundary wrapping. ORASCRIBE does not burn captions into video or act as a video editor."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How many models are included?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Two models ship in both downloads: Whisper Small (ggml-small.bin, 465 MB) and Faster Whisper Small Q5_1 (ggml-small-q5_1.bin, 181 MB). The library catalogues 144 models in total: 40 are runnable in this build and 104 are preview-only."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What does “preview only” mean?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Preview entries are real model repositories kept for discovery, but this build has no runtime for their architectures. The app labels them preview-only, and they cannot be selected, downloaded as runnable models or used to generate a transcript. Examples include ONNX or external-engine models such as Cohere Transcribe, Parakeet, PyAnnote, Nemotron and Qwen3-ASR."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are extra models downloaded from the internet?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Only when you choose to download one. Additional runnable GGML models come from Hugging Face through resumable HTTP and require no token, login or account. Downloaded models are saved in %LOCALAPPDATA%\\Orascribe\\models."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is a quantized model worse?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Quantized models such as Faster Whisper Small Q5_1 use smaller weights but run through the same whisper.cpp path. They keep token timestamps, word-level timing, every granularity and all twelve export formats. The documented trade-offs are file size and a small accuracy difference; no feature is removed, and the model is still single-speaker."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does ORASCRIBE use the GPU?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Inference is CPU-only in version 1.0.0. Smart Check reads CPU, RAM and GPU information to recommend suitable models, but a GPU does not accelerate transcription in this build."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How much RAM does a model need?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The catalogue lists working RAM estimates, not hard limits: 1 GB for the bundled Q5_1 model, 2 GB for bundled Whisper Small, 2–4 GB for Medium and Turbo entries, and up to 6 GB for the largest Whisper models. Smart Check recommends models based on the machine it detects."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Where are projects and exports stored?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Projects are saved in %LOCALAPPDATA%\\Orascribe\\projects, downloaded models in %LOCALAPPDATA%\\Orascribe\\models and settings in %LOCALAPPDATA%\\Orascribe\\settings.json. Exports go to the folder you choose and default to Downloads. Uninstalling the app leaves projects, models and settings in place."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does Windows SmartScreen warn about the installer?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ORASCRIBE 1.0.0 builds are unsigned, so SmartScreen may warn the first time you run setup or the executable. Choose More info → Run anyway if you trust GitHub Releases, or verify the file against SHA256SUMS.txt first. Hashes and PowerShell commands are in the install guide."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is there a macOS or Linux version?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Version 1.0.0 targets Windows 10 and 11 on 64-bit x64 only. There is no macOS, Linux, Windows ARM or 32-bit build."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is there a PDF export?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. The twelve supported formats are Markdown, SRT, VTT, DOCX, DOC, TXT, JSON, CSV, TSV, HTML, LRC and RTF. DOCX or DOC can be opened in a word processor if you need a PDF later."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I report a problem or request a feature?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Open an issue on the ORASCRIBE/orascribe.github.io issue tracker. Include the ORASCRIBE version, Windows version, CPU, input format and export format so the report can be reproduced."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://orascribe.github.io/faq/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://orascribe.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "FAQ",
+          "item": "https://orascribe.github.io/faq/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body id="top">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header" data-header>
+  <div class="wrap header-inner">
+    <a class="brand" href="/" aria-label="ORASCRIBE home">
+      <img class="brand-mark" src="/assets/img/orascribe-logo.svg" alt="" width="34" height="34">
+      <span class="brand-type">
+        <span class="brand-name">ORASCRIBE</span>
+        <span class="brand-sub">Local transcription studio</span>
+      </span>
+    </a>
+
+    <nav class="nav" aria-label="Primary">
+      <a href="/features/">Features</a>
+      <a href="/offline-transcription-windows/">Offline</a>
+      <a href="/models/">Models</a>
+      <a href="/install/">Install</a>
+    </nav>
+
+    <div class="header-actions">
+      <a class="btn btn--forest btn--small" href="/#download">
+        <span>Download</span>
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v7.2M4.9 6.8 8 9.9l3.1-3.1M3 12.8h10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" data-menu-toggle>
+        <span class="sr-only">Menu</span>
+        <span></span><span></span>
+      </button>
+    </div>
+  </div>
+  <div class="mobile-nav" id="mobile-nav" data-mobile-nav hidden>
+    <a href="/features/">Features</a>
+    <a href="/offline-transcription-windows/">Offline transcription</a>
+    <a href="/models/">Model guide</a>
+    <a href="/audio-to-srt/">Audio to SRT</a>
+    <a href="/install/">Install</a>
+    <a href="/faq/">FAQ</a>
+    <a href="/#download">Download</a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="page-hero">
+    <div class="page-wash" aria-hidden="true"><span class="page-orb page-orb--a"></span><span class="page-orb page-orb--b"></span></div>
+    <div class="wrap">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="/">Home</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">FAQ</span>
+      </nav>
+      <p class="kicker"><span class="dot"></span>FAQ</p>
+      <h1 class="page-title">Questions,<br><span class="accent">answered.</span></h1>
+      <p class="page-lede">Straight answers about what ORASCRIBE does on Windows, what it does not do yet, and where your recordings and transcripts live.</p>
+      <div class="page-actions">
+        <a class="btn btn--forest" href="/#download"><span>Download for Windows</span></a>
+        <a class="btn btn--ghost" href="/install/"><span>Installation guide</span></a>
+      </div>
+      <div class="page-meta" aria-label="Page facts">
+        <span>Version 1.0.0</span>
+        <span>Windows 10 / 11</span>
+        <span>Updated 2026-12-16</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="page-body">
+    <div class="wrap">
+      <div class="page-layout">
+        <article class="prose">
+      <p>These are the questions that come up most often about ORASCRIBE 1.0.0: what it does on Windows, which files and models it supports, how exports behave and where your data lives.</p>
+<h2 id="basics">The basics</h2>
+<div class="faq-list">
+<details><summary>What is ORASCRIBE?</summary><div class="faq-answer"><p>ORASCRIBE is local transcription software for Windows 10 and 11 (64-bit). It is a native Rust desktop application that runs Whisper speech models on your own CPU, produces timed transcripts with word-level timestamps and exports them in twelve formats. It needs no account, API key or audio upload.</p></div></details>
+<details><summary>Is ORASCRIBE really offline?</summary><div class="faq-answer"><p>Yes, for transcription. Both downloads include two bundled models, and once installed they transcribe without a network connection. The app uses the network only when you explicitly download an additional model from Hugging Face. It does not upload audio, call an API, send telemetry or check for updates in version 1.0.0.</p></div></details>
+<details><summary>Does ORASCRIBE upload my audio?</summary><div class="faq-answer"><p>No. Audio and video files are decoded locally, converted to a 16 kHz mono working copy for Whisper and transcribed on your CPU. The original file is never modified. Projects, models and settings are stored under <code>%LOCALAPPDATA%\Orascribe</code>.</p></div></details>
+<details><summary>Is ORASCRIBE free or open source?</summary><div class="faq-answer"><p>ORASCRIBE is MIT licensed, and the 1.0.0 release is freely downloadable from GitHub. The website source code is public in the <a href="https://github.com/ORASCRIBE/orascribe.github.io" rel="noopener">ORASCRIBE/orascribe.github.io</a> repository. The desktop application is distributed as Windows release binaries; its application source is not published in the website repository.</p></div></details>
+</div>
+<h2 id="files">Files, timing and exports</h2>
+<div class="faq-list">
+<details><summary>Which Windows versions and CPUs are supported?</summary><div class="faq-answer"><p>Windows 10 or Windows 11, 64-bit, on an x64 CPU with AVX2 and FMA — Intel Haswell (2013+) or AMD Excavator (2015+). ORASCRIBE checks for those instructions before inference and explains the problem on unsupported hardware. Inference is CPU-only in this build; there is no GPU acceleration.</p></div></details>
+<details><summary>Which audio and video formats can I transcribe?</summary><div class="faq-answer"><p>ORASCRIBE decodes WAV, MP3, FLAC, OGG Vorbis, M4A/AAC/ALAC, MP4, MOV, WebM, MKV, AIFF and CAF natively. Opus, WMA, AMR and APE are decoded through FFmpeg when FFmpeg is on <code>PATH</code>. Recordings up to eight hours are accepted.</p></div></details>
+<details><summary>Does it support live dictation or microphone recording?</summary><div class="faq-answer"><p>No. This build transcribes existing audio and video files; it does not capture a microphone, provide live dictation or generate live captions.</p></div></details>
+<details><summary>Does ORASCRIBE have word-level timestamps?</summary><div class="faq-answer"><p>Yes. Every runnable Whisper and TDRZ model produces token timestamps, which ORASCRIBE merges into start and end times for each word. You can click a word to seek during playback, follow along with highlighting and group the transcript by seconds, minutes, hours or word count. SRT and VTT remain phrase-grouped for editors even at word level.</p></div></details>
+<details><summary>Can ORASCRIBE label speakers?</summary><div class="faq-answer"><p>Only with the English-only TDRZ model (<code>ggml-small.en-tdrz.bin</code>), which labels alternating speakers as Speaker 1 and Speaker 2. It is two-speaker turn detection, not full diarization. Every other runnable model is single-speaker; the interface warns you before generation and writes every voice as Speaker 1.</p></div></details>
+<details><summary>What export formats are available?</summary><div class="faq-answer"><p>Twelve: Markdown, SRT, VTT, DOCX, DOC, TXT, JSON, CSV, TSV, HTML, LRC and RTF. All are generated from the same transcript, so timings agree. There is no PDF export in version 1.0.0.</p></div></details>
+<details><summary>Can ORASCRIBE export subtitles for video?</summary><div class="faq-answer"><p>Yes. SRT and VTT are written as sidecar subtitle files with sequential numbering, non-overlapping monotonic cue times, one-millisecond minimum duration, media-bounded timings and word-boundary wrapping. ORASCRIBE does not burn captions into video or act as a video editor.</p></div></details>
+</div>
+<h2 id="models">Models and performance</h2>
+<div class="faq-list">
+<details><summary>How many models are included?</summary><div class="faq-answer"><p>Two models ship in both downloads: Whisper Small (<code>ggml-small.bin</code>, 465 MB) and Faster Whisper Small Q5_1 (<code>ggml-small-q5_1.bin</code>, 181 MB). The library catalogues 144 models in total: 40 are runnable in this build and 104 are preview-only.</p></div></details>
+<details><summary>What does “preview only” mean?</summary><div class="faq-answer"><p>Preview entries are real model repositories kept for discovery, but this build has no runtime for their architectures. The app labels them preview-only, and they cannot be selected, downloaded as runnable models or used to generate a transcript. Examples include ONNX or external-engine models such as Cohere Transcribe, Parakeet, PyAnnote, Nemotron and Qwen3-ASR.</p></div></details>
+<details><summary>Are extra models downloaded from the internet?</summary><div class="faq-answer"><p>Only when you choose to download one. Additional runnable GGML models come from Hugging Face through resumable HTTP and require no token, login or account. Downloaded models are saved in <code>%LOCALAPPDATA%\Orascribe\models</code>.</p></div></details>
+<details><summary>Is a quantized model worse?</summary><div class="faq-answer"><p>Quantized models such as Faster Whisper Small Q5_1 use smaller weights but run through the same <code>whisper.cpp</code> path. They keep token timestamps, word-level timing, every granularity and all twelve export formats. The documented trade-offs are file size and a small accuracy difference; no feature is removed, and the model is still single-speaker.</p></div></details>
+<details><summary>Does ORASCRIBE use the GPU?</summary><div class="faq-answer"><p>No. Inference is CPU-only in version 1.0.0. Smart Check reads CPU, RAM and GPU information to recommend suitable models, but a GPU does not accelerate transcription in this build.</p></div></details>
+<details><summary>How much RAM does a model need?</summary><div class="faq-answer"><p>The catalogue lists working RAM estimates, not hard limits: 1 GB for the bundled Q5_1 model, 2 GB for bundled Whisper Small, 2–4 GB for Medium and Turbo entries, and up to 6 GB for the largest Whisper models. Smart Check recommends models based on the machine it detects.</p></div></details>
+</div>
+<h2 id="install">Privacy, install and project data</h2>
+<div class="faq-list">
+<details><summary>Where are projects and exports stored?</summary><div class="faq-answer"><p>Projects are saved in <code>%LOCALAPPDATA%\Orascribe\projects</code>, downloaded models in <code>%LOCALAPPDATA%\Orascribe\models</code> and settings in <code>%LOCALAPPDATA%\Orascribe\settings.json</code>. Exports go to the folder you choose and default to Downloads. Uninstalling the app leaves projects, models and settings in place.</p></div></details>
+<details><summary>Why does Windows SmartScreen warn about the installer?</summary><div class="faq-answer"><p>ORASCRIBE 1.0.0 builds are unsigned, so SmartScreen may warn the first time you run setup or the executable. Choose More info &rarr; Run anyway if you trust GitHub Releases, or verify the file against <code>SHA256SUMS.txt</code> first. Hashes and PowerShell commands are in the <a href="/install/#verify">install guide</a>.</p></div></details>
+<details><summary>Is there a macOS or Linux version?</summary><div class="faq-answer"><p>No. Version 1.0.0 targets Windows 10 and 11 on 64-bit x64 only. There is no macOS, Linux, Windows ARM or 32-bit build.</p></div></details>
+<details><summary>Is there a PDF export?</summary><div class="faq-answer"><p>No. The twelve supported formats are Markdown, SRT, VTT, DOCX, DOC, TXT, JSON, CSV, TSV, HTML, LRC and RTF. DOCX or DOC can be opened in a word processor if you need a PDF later.</p></div></details>
+<details><summary>How do I report a problem or request a feature?</summary><div class="faq-answer"><p>Open an issue on the <a href="https://github.com/ORASCRIBE/orascribe.github.io/issues" rel="noopener">ORASCRIBE/orascribe.github.io issue tracker</a>. Include the ORASCRIBE version, Windows version, CPU, input format and export format so the report can be reproduced.</p></div></details>
+</div>
+        </article>
+        <aside class="section-toc" aria-label="On this page">
+        <p class="mono">On this page</p>
+        <ol>
+          <li><a href="#basics">The basics</a></li>
+          <li><a href="#files">Files, timing and exports</a></li>
+          <li><a href="#models">Models and performance</a></li>
+          <li><a href="#install">Privacy, install and project data</a></li>
+        </ol>
+      </aside>
+      </div>
+      <section class="page-cta" aria-label="Download ORASCRIBE">
+      <div>
+        <h2>Still deciding?</h2>
+        <p>The 1.0.0 installer and portable ZIP are both on GitHub Releases, with checksums and two bundled models.</p>
+      </div>
+      <div class="page-actions" style="margin-top:0">
+        <a class="btn btn--paper" href="/#download"><span>Download ORASCRIBE 1.0.0</span></a>
+        <a class="btn btn--outline" href="/features/"><span>Compare features</span></a>
+      </div>
+    </section>
+      <nav class="page-next" aria-label="Related pages">
+      <a href="/offline-transcription-windows/">
+        <span class="mono">Guide</span>
+        <strong>Offline transcription on Windows</strong>
+        <span>How local transcription works and what files are supported.</span>
+      </a>
+      <a href="/models/">
+        <span class="mono">Guide</span>
+        <strong>Whisper models and RAM</strong>
+        <span>Runnable versus preview, bundled models and quantization.</span>
+      </a>
+      <a href="/privacy/">
+        <span class="mono">Privacy</span>
+        <strong>What stays on your PC</strong>
+        <span>Local storage, network use and website data.</span>
+      </a>
+    </nav>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-main">
+    <div class="footer-brand">
+      <a class="brand" href="/" aria-label="ORASCRIBE home">
+        <img class="brand-mark" src="/assets/img/orascribe-logo.svg" alt="" width="34" height="34">
+        <span class="brand-type"><span class="brand-name">ORASCRIBE</span><span class="brand-sub">Local transcription studio</span></span>
+      </a>
+      <p>Every word, kept — on the machine it was spoken on.</p>
+    </div>
+    <div class="footer-cols">
+      <div class="footer-col">
+        <p class="mono">Product</p>
+        <a href="/features/">Features</a>
+        <a href="/offline-transcription-windows/">Offline transcription</a>
+        <a href="/models/">Model guide</a>
+        <a href="/audio-to-srt/">Audio to SRT</a>
+        <a href="/install/">Install &amp; download</a>
+      </div>
+      <div class="footer-col">
+        <p class="mono">Project</p>
+        <a href="/faq/">FAQ</a>
+        <a href="/privacy/">Privacy</a>
+        <a href="/about/">About</a>
+        <a href="/changelog/">Changelog</a>
+        <a href="https://github.com/ORASCRIBE" rel="noopener">GitHub organization <span aria-hidden="true">&#8599;</span></a>
+        <a href="https://github.com/ORASCRIBE/orascribe.github.io/releases/latest" rel="noopener">Releases <span aria-hidden="true">&#8599;</span></a>
+      </div>
+    </div>
+  </div>
+  <div class="wrap footer-base">
+    <span>© 2026 ORASCRIBE</span>
+    <span>Built in Rust. No cookies, no analytics, no third-party fonts.</span>
+    <a href="#top">Back to top &#8593;</a>
+  </div>
+</footer>
+
+<script src="/assets/js/config.js"></script>
+<script src="/assets/js/site.js"></script>
+</body>
+</html>

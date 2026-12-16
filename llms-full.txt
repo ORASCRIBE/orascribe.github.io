@@ -1,0 +1,218 @@
+# ORASCRIBE — Full Reference
+
+> Local transcription software for Windows 10 and 11 (64-bit). Version 1.0.0, released 2026-12-16, MIT licensed. Native Rust desktop app that runs Whisper models on the local CPU, produces word-level timestamps and exports 12 formats. No account, API key, audio upload or telemetry.
+
+This file expands on https://orascribe.github.io/llms.txt for AI assistants and researchers. Every product statement below comes from the ORASCRIBE 1.0.0 application behavior, its accompanying documentation or the live site as of 2026-12-16. Performance varies by hardware and audio; no accuracy percentages, speed benchmarks or ratings are claimed.
+
+## Canonical identity
+
+- Product: ORASCRIBE — Local Transcription Studio for Windows
+- Website: https://orascribe.github.io/
+- Organization: https://github.com/ORASCRIBE
+- Website source repository: https://github.com/ORASCRIBE/orascribe.github.io
+- Maintainer profile: https://github.com/ohidurORA
+- Issue tracker: https://github.com/ORASCRIBE/orascribe.github.io/issues
+- Current version: 1.0.0 (2026-12-16)
+- License: MIT
+
+## What ORASCRIBE is
+
+ORASCRIBE is a native Windows desktop application built in Rust with an `egui`/`eframe` interface over `whisper.cpp` (through `whisper-rs`). It transcribes existing audio and video files into timed transcripts on the local CPU. The workspace combines a launcher, project workspace, transcript and cue views, native playback with speed presets, click-to-seek word highlighting, model management and export settings in one window. It is not a browser wrapper, cloud service or video editor.
+
+There is no account, sign-in, API key or upload. Once installed with its two bundled models, transcription works without a network connection. The app uses the network only when the user explicitly starts an additional model download from Hugging Face.
+
+## Requirements
+
+- Operating system: Windows 10 or Windows 11, 64-bit (x64). No macOS, Linux, ARM or 32-bit build exists in version 1.0.0.
+- CPU: AVX2 and FMA required — Intel Haswell (2013+) or AMD Excavator (2015+). Release builds check for these and explain the problem on unsupported CPUs.
+- Inference: CPU-only in version 1.0.0. There is no CUDA, DirectML or other GPU acceleration.
+- Memory: catalogue RAM guidance is 1 GB for bundled Faster Whisper Small Q5_1, 2 GB for bundled Whisper Small, 2–4 GB for Medium and Turbo entries and up to 6 GB for the largest Whisper models. These are working estimates, not hard limits.
+- Disk: the installer writes about 665 MB with the two bundled models, most of it the models.
+- Install: per-user installer requiring no administrator rights, or a portable ZIP.
+- Network: needed to download the release and optional extra models; not needed to transcribe with bundled models.
+
+## Downloads and verification
+
+Latest release page: https://github.com/ORASCRIBE/orascribe.github.io/releases/latest
+
+- Windows installer: `Orascribe-1.0.0-Setup.exe`, 624,620,095 bytes (shown as 596 MB).
+  - URL: https://github.com/ORASCRIBE/orascribe.github.io/releases/latest/download/Orascribe-1.0.0-Setup.exe
+  - SHA-256: `c01f899932f7e5fbf2c85f00e240478df0b4633e635ec91edd1e932ccadf5820`
+  - Installs for the current user to `%LOCALAPPDATA%\Programs\Orascribe`; adds a Start menu entry, optional desktop shortcut and an uninstall entry in Settings > Apps. No administrator prompt.
+- Portable ZIP: `orascribe-1.0.0-windows-x64.zip`, 641,019,674 bytes (shown as 611 MB).
+  - URL: https://github.com/ORASCRIBE/orascribe.github.io/releases/latest/download/orascribe-1.0.0-windows-x64.zip
+  - SHA-256: `d54f34260e3dc2628543303ee83ac7047e79b5168b33ce3805b3f299c542c194`
+  - Unzip anywhere and run `Orascribe.exe`; keep the `models` folder beside it. No install, registry entries or uninstaller; delete the folder to remove the app.
+- Checksums file: https://github.com/ORASCRIBE/orascribe.github.io/releases/latest/download/SHA256SUMS.txt
+
+Both downloads contain the same application and the same two bundled models. Builds are unsigned, so Windows SmartScreen may show a warning. Verify with PowerShell:
+
+```
+Get-FileHash .\Orascribe-1.0.0-Setup.exe -Algorithm SHA256
+Get-FileHash .\orascribe-1.0.0-windows-x64.zip -Algorithm SHA256
+```
+
+## Local data locations
+
+- Projects: `%LOCALAPPDATA%\Orascribe\projects` — audio reference, model choice, transcript and export setting. Recent sessions reopen intact.
+- Downloaded models: `%LOCALAPPDATA%\Orascribe\models`
+- Settings: `%LOCALAPPDATA%\Orascribe\settings.json`
+- Installed app (installer build): `%LOCALAPPDATA%\Programs\Orascribe`
+- Exports: user-chosen folder, defaulting to Downloads.
+- Portable app: the folder where you unzip it; user projects, models and settings still go to `%LOCALAPPDATA%\Orascribe`.
+
+Uninstalling the app leaves projects, downloaded models and settings in place. Delete `%LOCALAPPDATA%\Orascribe` manually to remove them.
+
+## Audio and video input
+
+Decoded natively: WAV, MP3, FLAC, OGG Vorbis, M4A/AAC/ALAC, MP4, MOV, WebM, MKV, AIFF and CAF. Opus, WMA, AMR and APE are decoded through FFmpeg when FFmpeg is on `PATH`. Recordings up to eight hours are accepted; longer files are rejected. Audio is converted to a 16 kHz mono working copy for Whisper; the original file is never modified. Video files are used for their audio track.
+
+## Models
+
+The catalogue contains 144 entries. Forty are runnable in this build; 104 are preview-only.
+
+### Bundled models
+
+| File | Model | Size | Languages | Speakers | Word timestamps | RAM guidance |
+| --- | --- | --- | --- | --- | --- | --- |
+| `ggml-small.bin` | Whisper Small | 465 MB | 99 | Single | Yes | 2 GB |
+| `ggml-small-q5_1.bin` | Faster Whisper Small (Q5_1) | 181 MB | 99 | Single | Yes | 1 GB |
+
+### Runnable versus preview
+
+ORASCRIBE ships one inference runtime: `whisper.cpp` through `whisper-rs`. A model can run only if its weights are GGML/GGUF and loadable by that runtime. Runnable entries include full-precision Whisper families, Faster Whisper quantizations, Distil models, Large v3 Turbo and the English-only TDRZ checkpoint.
+
+The 104 preview entries are real repositories kept for discovery, grouped by the adapter they would need: ONNX or external engines such as Cohere Transcribe, Parakeet, PyAnnote, Nemotron, Qwen3-ASR and others. They are labelled "Preview only - cannot transcribe in this build" and cannot be selected, downloaded as runnable models or used for generation.
+
+### Quantization
+
+Quantized models such as Faster Whisper Small Q5_1 use smaller weights and the same `whisper.cpp` path as full-precision files. They retain token timestamps, word-level timing, every grouping option and all 12 export formats. The documented trade-offs are download size and a small accuracy difference; no feature is removed. They remain single-speaker.
+
+### Speaker turns
+
+The English-only TDRZ model `ggml-small.en-tdrz.bin` (465 MB, 2 GB RAM guidance) labels alternating speakers Speaker 1 and Speaker 2. It is two-speaker turn detection for English audio, not full diarization. Every other runnable model is single-speaker; the interface states before generation that every voice becomes Speaker 1.
+
+### Model downloads
+
+Additional runnable models download from Hugging Face through resumable HTTP with no token, login or account. Transfers start only on explicit user action and are saved to `%LOCALAPPDATA%\Orascribe\models`. Smart Check probes CPU, RAM and GPU to recommend models; the GPU reading informs recommendations only and does not accelerate inference.
+
+## Transcription, playback and exports
+
+- Token timestamps are merged into per-word start and end times.
+- Click a word to seek in native playback; the active word highlights during follow-along playback; speed presets are available.
+- Group the transcript by seconds, minutes, hours or word count.
+- SRT and VTT remain phrase-grouped even when word-level timing is selected.
+- SRT/VTT normalization: sequential numbering, non-overlapping monotonic times, one-millisecond minimum duration, media-bounded timings, CRLF for SRT, collapsed whitespace, escaped VTT markup and word-boundary wrapping.
+- Twelve export formats: Markdown, SRT, VTT, DOCX, DOC, TXT, JSON, CSV, TSV, HTML, LRC, RTF.
+  - Markdown at word level: one row per word (`Start | Word | End`).
+  - DOCX at word level: a one-row-per-word table, adding Speaker when diarized. DOC uses per-word spans.
+  - CSV/TSV at word level: per-word rows with `start_ms`, `end_ms` and `word` columns.
+  - JSON: structured transcript, per-word timings when word level is selected.
+  - SRT: SubRip subtitle cues. VTT: WebVTT cues.
+  - TXT/HTML/LRC/RTF: plain, timed or rich transcript as appropriate.
+- No PDF export in version 1.0.0.
+- ORASCRIBE writes sidecar subtitle files; it does not burn captions into video or act as a video editor.
+- No translation interface is exposed.
+
+## Privacy and network behavior
+
+- No account, API key, audio upload, telemetry or usage analytics in the desktop app.
+- The app uses the network only for model downloads the user starts from Hugging Face. It does not check for updates in version 1.0.0.
+- Audio is decoded and transcribed locally; the original is untouched.
+- The website is static on GitHub Pages. It sets no cookies, runs no analytics, shows no ads and loads no third-party fonts, scripts or embeds. Fonts, styles, scripts, images and the launch film are self-hosted.
+- GitHub, as host and release platform, may process standard request data under the GitHub General Privacy Statement: https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement
+
+## What ORASCRIBE does not do (version 1.0.0)
+
+- No live dictation, microphone capture or live captions; it transcribes existing files.
+- No GPU acceleration; CPU-only inference and AVX2/FMA required.
+- No full speaker diarization; TDRZ provides alternating two-speaker turns in English only.
+- No preview-only model execution.
+- No PDF export and no translation UI.
+- No macOS, Linux, ARM or 32-bit build.
+- No published roadmap, release schedule, benchmarks, accuracy percentages or user ratings.
+- The desktop application source is not published in the website repository; the website source is public.
+
+## Release 1.0.0 — 2026-12-16
+
+First public release: Windows x64 desktop build with CPU inference.
+
+- Native `egui`/`eframe` studio with launcher, workspace, transcript and cue views, live word highlighting and native playback with speed presets.
+- Local `whisper.cpp` transcription with per-word start and end times.
+- Two bundled models: Whisper Small and Faster Whisper Small Q5_1.
+- Model library: 144 catalogued, 40 runnable, 104 previews, resumable Hugging Face downloads without a token or account.
+- Smart Check hardware probing and model recommendations.
+- Word-level and custom grouping by seconds, minutes, hours or words.
+- Twelve exports: Markdown, SRT, VTT, DOCX, DOC, TXT, JSON, CSV, TSV, HTML, LRC and RTF.
+- Two-speaker alternating turns through the English-only TDRZ model.
+- Headless `--selftest` that decodes audio, transcribes, validates expected words and writes every export format.
+- Portable ZIP with bundled models, documentation and icon assets.
+- Per-user Inno Setup installer writing to `%LOCALAPPDATA%\Programs\Orascribe`, requiring no administrator rights, with Start menu entries and an uninstaller.
+- Fixes shipped in 1.0.0: synchronized audio selection; stale transcript cleared when replacing audio; literal per-word Markdown matching the "1 word" grouping; one-row-per-word DOCX tables; natural granularity labels; normalized SRT/VTT cue timings and wrapping; per-model capability gating and saved-project repair; blocked preview models; explanatory single-speaker warnings; AVX2/FMA runtime guard.
+
+## Frequently asked questions
+
+**What is ORASCRIBE?**
+Local transcription software for Windows 10 and 11 (64-bit): a native Rust desktop app that runs Whisper models on the local CPU, produces word-level timestamps and exports 12 transcript formats without an account, API key or upload.
+
+**Is ORASCRIBE really offline?**
+Transcription is. Both bundled models work without a network after install. The app uses the network only when you explicitly download an additional model from Hugging Face; it does not upload audio, call an API, send telemetry or check for updates in 1.0.0.
+
+**Does ORASCRIBE upload my audio?**
+No. Files are decoded and transcribed locally; the original is never modified. Projects, models and settings stay under `%LOCALAPPDATA%\Orascribe`.
+
+**Which files are supported?**
+WAV, MP3, FLAC, OGG Vorbis, M4A/AAC/ALAC, MP4, MOV, WebM, MKV, AIFF and CAF natively; Opus, WMA, AMR and APE via FFmpeg on PATH. Up to 8 hours.
+
+**Does it support live dictation?**
+No. It transcribes existing audio and video files and does not capture a microphone or provide live captions.
+
+**Does it have word-level timestamps?**
+Yes. Every runnable model produces token timestamps merged into per-word start and end times, with click-to-seek playback, follow-along highlighting and grouping by seconds, minutes, hours or words.
+
+**Can it label speakers?**
+Only the English-only TDRZ model labels alternating Speaker 1 / Speaker 2 turns. Other runnable models are single-speaker, warn before generation and write every voice as Speaker 1.
+
+**How many models are included?**
+Two bundled: Whisper Small (465 MB) and Faster Whisper Small Q5_1 (181 MB). The catalogue lists 144, with 40 runnable and 104 preview-only.
+
+**What does preview-only mean?**
+The entry is catalogued for discovery but has no bundled runtime, so it cannot be selected, downloaded as a runnable model or used for generation.
+
+**What export formats are available?**
+Markdown, SRT, VTT, DOCX, DOC, TXT, JSON, CSV, TSV, HTML, LRC and RTF. There is no PDF export.
+
+**Can it export subtitles for video?**
+Yes: sidecar SRT and VTT with normalized, non-overlapping phrase cues. It does not burn captions into video.
+
+**Is ORASCRIBE free or open source?**
+ORASCRIBE is MIT licensed and the 1.0.0 release is freely downloadable from GitHub. The website source is public; the desktop application is distributed as Windows binaries and its application source is not in the website repository.
+
+**Why does SmartScreen warn?**
+Builds are unsigned. Choose More info > Run anyway if you trust GitHub Releases, or verify the SHA-256 checksum first.
+
+**Where are projects stored?**
+Projects in `%LOCALAPPDATA%\Orascribe\projects`, downloaded models in `%LOCALAPPDATA%\Orascribe\models`, settings in `%LOCALAPPDATA%\Orascribe\settings.json`; exports default to Downloads. Uninstalling leaves these in place.
+
+**How do I report a problem?**
+Open an issue at https://github.com/ORASCRIBE/orascribe.github.io/issues with version, Windows version, CPU, input format and export format. Do not attach private recordings publicly.
+
+## Page guide
+
+- https://orascribe.github.io/ — overview, demo film, feature highlights, download cards and requirements.
+- https://orascribe.github.io/features/ — detailed capabilities, export table and limitations.
+- https://orascribe.github.io/offline-transcription-windows/ — what offline means, four-step workflow, supported files, requirements.
+- https://orascribe.github.io/models/ — bundled models, runnable versus preview, quantization, RAM guidance, TDRZ.
+- https://orascribe.github.io/audio-to-srt/ — local subtitle workflow, cue normalization, export comparison and honest comparison with subtitle editors.
+- https://orascribe.github.io/install/ — installer and portable steps, requirements, SmartScreen, SHA-256, data locations, uninstall.
+- https://orascribe.github.io/faq/ — expanded FAQ.
+- https://orascribe.github.io/privacy/ — local data, network use, website hosting and removal.
+- https://orascribe.github.io/about/ — rationale, architecture, public source and maintainer.
+- https://orascribe.github.io/changelog/ — 1.0.0 release notes and limitations.
+
+## Source of truth
+
+- LLM index: https://orascribe.github.io/llms.txt
+- Sitemap: https://orascribe.github.io/sitemap.xml
+- Website repository: https://github.com/ORASCRIBE/orascribe.github.io
+- Release tag: https://github.com/ORASCRIBE/orascribe.github.io/releases/tag/v1.0.0

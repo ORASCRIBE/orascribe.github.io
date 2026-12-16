@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Changelog — ORASCRIBE 1.0.0 Release Notes</title>
+<meta name="description" content="ORASCRIBE 1.0.0 release notes: first public Windows x64 build with local Whisper transcription, word timing, 144 catalogued models, 12 exports and a per-user installer.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#f8faf7">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://orascribe.github.io/changelog/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ORASCRIBE">
+<meta property="og:title" content="Changelog — ORASCRIBE 1.0.0 Release Notes">
+<meta property="og:description" content="ORASCRIBE 1.0.0 release notes: first public Windows x64 build with local Whisper transcription, word timing, 144 catalogued models, 12 exports and a per-user installer.">
+<meta property="og:url" content="https://orascribe.github.io/changelog/">
+<meta property="og:image" content="https://orascribe.github.io/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ORASCRIBE — Every word, kept.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Changelog — ORASCRIBE 1.0.0 Release Notes">
+<meta name="twitter:description" content="ORASCRIBE 1.0.0 release notes: first public Windows x64 build with local Whisper transcription, word timing, 144 catalogued models, 12 exports and a per-user installer.">
+<meta name="twitter:image" content="https://orascribe.github.io/assets/img/og.png">
+<link rel="icon" href="/assets/img/orascribe-icon-256.png" type="image/png">
+<link rel="apple-touch-icon" href="/assets/img/orascribe-icon-256.png">
+<link rel="preload" href="/assets/fonts/Alata-Regular.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="/assets/fonts/InstrumentSans.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="/assets/css/site.css">
+<link rel="stylesheet" href="/assets/css/pages.css">
+<script>document.documentElement.classList.add('js');</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://orascribe.github.io/#organization",
+      "name": "ORASCRIBE",
+      "url": "https://orascribe.github.io/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://orascribe.github.io/assets/img/orascribe-icon-256.png",
+        "width": 256,
+        "height": 256
+      },
+      "sameAs": [
+        "https://github.com/ORASCRIBE"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://orascribe.github.io/#website",
+      "url": "https://orascribe.github.io/",
+      "name": "ORASCRIBE",
+      "description": "Local transcription software for Windows 10 and 11 (64-bit).",
+      "publisher": {
+        "@id": "https://orascribe.github.io/#organization"
+      },
+      "inLanguage": "en"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://orascribe.github.io/changelog/#webpage",
+      "url": "https://orascribe.github.io/changelog/",
+      "name": "Changelog — ORASCRIBE 1.0.0 Release Notes",
+      "description": "ORASCRIBE 1.0.0 release notes: first public Windows x64 build with local Whisper transcription, word timing, 144 catalogued models, 12 exports and a per-user installer.",
+      "isPartOf": {
+        "@id": "https://orascribe.github.io/#website"
+      },
+      "about": {
+        "@id": "https://orascribe.github.io/#software"
+      },
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://orascribe.github.io/assets/img/og.png",
+        "width": 1200,
+        "height": 630
+      },
+      "breadcrumb": {
+        "@id": "https://orascribe.github.io/changelog/#breadcrumb"
+      },
+      "inLanguage": "en"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://orascribe.github.io/changelog/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://orascribe.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Changelog",
+          "item": "https://orascribe.github.io/changelog/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body id="top">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header" data-header>
+  <div class="wrap header-inner">
+    <a class="brand" href="/" aria-label="ORASCRIBE home">
+      <img class="brand-mark" src="/assets/img/orascribe-logo.svg" alt="" width="34" height="34">
+      <span class="brand-type">
+        <span class="brand-name">ORASCRIBE</span>
+        <span class="brand-sub">Local transcription studio</span>
+      </span>
+    </a>
+
+    <nav class="nav" aria-label="Primary">
+      <a href="/features/">Features</a>
+      <a href="/offline-transcription-windows/">Offline</a>
+      <a href="/models/">Models</a>
+      <a href="/install/">Install</a>
+    </nav>
+
+    <div class="header-actions">
+      <a class="btn btn--forest btn--small" href="/#download">
+        <span>Download</span>
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v7.2M4.9 6.8 8 9.9l3.1-3.1M3 12.8h10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" data-menu-toggle>
+        <span class="sr-only">Menu</span>
+        <span></span><span></span>
+      </button>
+    </div>
+  </div>
+  <div class="mobile-nav" id="mobile-nav" data-mobile-nav hidden>
+    <a href="/features/">Features</a>
+    <a href="/offline-transcription-windows/">Offline transcription</a>
+    <a href="/models/">Model guide</a>
+    <a href="/audio-to-srt/">Audio to SRT</a>
+    <a href="/install/">Install</a>
+    <a href="/faq/">FAQ</a>
+    <a href="/#download">Download</a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="page-hero">
+    <div class="page-wash" aria-hidden="true"><span class="page-orb page-orb--a"></span><span class="page-orb page-orb--b"></span></div>
+    <div class="wrap">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="/">Home</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">Changelog</span>
+      </nav>
+      <p class="kicker"><span class="dot"></span>Changelog</p>
+      <h1 class="page-title">Release notes.<br><span class="accent">Version 1.0.0.</span></h1>
+      <p class="page-lede">The first public ORASCRIBE release was published on 16 December 2026. Here is what shipped in 1.0.0, kept in step with the desktop app's changelog.</p>
+      <div class="page-actions">
+        <a class="btn btn--forest" href="/#download"><span>Download 1.0.0</span></a>
+        <a class="btn btn--ghost" href="https://github.com/ORASCRIBE/orascribe.github.io/releases/tag/v1.0.0" rel="noopener"><span>GitHub release</span></a>
+      </div>
+      <div class="page-meta" aria-label="Page facts">
+        <span>Version 1.0.0</span>
+        <span>Released 2026-12-16</span>
+        <span>First public release</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="page-body">
+    <div class="wrap">
+      <div class="page-layout">
+        <article class="prose">
+      <h2 id="application">1.0.0 — 16 December 2026</h2>
+      <p>First public release: a Windows x64 desktop build with CPU inference, two bundled speech models and a local project workflow.</p>
+      <h3>Application</h3>
+      <ul>
+        <li><strong>Native desktop studio.</strong> An <code>egui</code>/<code>eframe</code> application with launcher, project workspace, transcript and cue views, live word highlighting and native playback with speed presets.</li>
+        <li><strong>Local Whisper transcription.</strong> <code>whisper.cpp</code> through <code>whisper-rs</code>, with the token stream merged into per-word start and end times.</li>
+        <li><strong>Two bundled models.</strong> Whisper Small (<code>ggml-small.bin</code>) and Faster Whisper Small Q5_1 (<code>ggml-small-q5_1.bin</code>).</li>
+        <li><strong>Model library.</strong> 144 catalogued repositories, 40 runnable in this build, resumable Hugging Face downloads without a token or account.</li>
+        <li><strong>Smart Check.</strong> CPU, RAM and GPU probing with hardware-aware model recommendations; inference remains CPU-only.</li>
+        <li><strong>Granularity.</strong> Word-level timing and grouping by seconds, minutes, hours or word count.</li>
+        <li><strong>Twelve exports.</strong> Markdown, SRT, VTT, DOCX, DOC, TXT, JSON, CSV, TSV, HTML, LRC and RTF.</li>
+        <li><strong>Speaker turns.</strong> Two-speaker alternating turns through the English-only TDRZ model.</li>
+        <li><strong>Headless self-test.</strong> <code>--selftest</code> decodes audio, transcribes, validates expected words and writes every export format.</li>
+        <li><strong>Branding.</strong> The Windows executable embeds the ORASCRIBE icon plus product, version and copyright metadata.</li>
+      </ul>
+
+      <h2 id="packaging">Packaging and installer</h2>
+      <ul>
+        <li><strong>Portable build.</strong> A ZIP containing the app, both bundled models, documentation and the icon assets.</li>
+        <li><strong>Per-user installer.</strong> Built with Inno Setup; writes to <code>%LOCALAPPDATA%\Programs\Orascribe</code>, needs no administrator rights, creates Start menu entries and registers an uninstaller in Settings &gt; Apps.</li>
+        <li><strong>Separate user data.</strong> Projects, downloaded models and settings live in <code>%LOCALAPPDATA%\Orascribe</code>, outside the install folder, so upgrades and uninstalls do not remove transcripts.</li>
+      </ul>
+
+      <h2 id="fixed">Fixes included in 1.0.0</h2>
+      <ul>
+        <li>Audio selection is shared between the sidebar card and main canvas, and the canvas distinguishes no audio, decoding and audio-ready states.</li>
+        <li>Replacing audio in a draft or cancelled project clears the stale transcript instead of showing old text over new audio.</li>
+        <li>Word-level Markdown writes one row per word (<code>Start | Word | End</code>) and agrees with the grouped “1 word” option; CSV, TSV, DOCX, HTML and DOC use the same per-word decision.</li>
+        <li>DOCX word-level export writes a one-row-per-word table and includes Speaker when the transcript is diarized.</li>
+        <li>Granularity labels read naturally, such as <code>Per 1 word</code>, <code>Per 5 words</code> and <code>Per 5 seconds</code>.</li>
+        <li>SRT and VTT output is normalized for editors: sequential numbering, non-overlapping monotonic times, one-millisecond minimum duration, media-bounded timings, CRLF for SRT, collapsed whitespace, escaped VTT markup and word-boundary line wrapping.</li>
+        <li>Time-window grouping prevents a word crossing a boundary from overlapping the next cue.</li>
+        <li>Model capabilities are explicit: word detail, language hints and speaker promises are gated per model, and saved projects are repaired on open with an explanation.</li>
+        <li>Preview architectures cannot be selected, downloaded as runnable models or used for generation.</li>
+        <li>Single-speaker warnings explain that every voice becomes Speaker 1.</li>
+        <li>Release builds enable AVX2 and FMA, with a runtime guard that explains unsupported CPUs instead of crashing.</li>
+      </ul>
+
+      <h2 id="limits">Current limitations</h2>
+      <ul>
+        <li>Windows 10 and 11 x64 only; no macOS, Linux or ARM build.</li>
+        <li>CPU-only inference; no GPU acceleration.</li>
+        <li>No live dictation or microphone recording.</li>
+        <li>Speaker labels are limited to the English-only TDRZ model's alternating Speaker 1 / Speaker 2 turns; not full diarization.</li>
+        <li>104 catalogue entries are preview-only and cannot run in this build.</li>
+        <li>No PDF export and no translation interface.</li>
+        <li>Builds are unsigned, so Windows SmartScreen may warn.</li>
+      </ul>
+
+      <h2 id="future">Future releases</h2>
+      <p>New versions and their release notes will be published on the <a href="https://github.com/ORASCRIBE/orascribe.github.io/releases" rel="noopener">GitHub Releases page</a>. There is no published roadmap or release schedule.</p>
+        </article>
+        <aside class="section-toc" aria-label="On this page">
+        <p class="mono">On this page</p>
+        <ol>
+          <li><a href="#application">Application</a></li>
+          <li><a href="#packaging">Packaging and installer</a></li>
+          <li><a href="#fixed">Fixes included in 1.0.0</a></li>
+          <li><a href="#limits">Current limitations</a></li>
+          <li><a href="#future">Future releases</a></li>
+        </ol>
+      </aside>
+      </div>
+      <section class="page-cta" aria-label="Download ORASCRIBE">
+      <div>
+        <h2>Install version 1.0.0.</h2>
+        <p>Windows 10 or 11, 64-bit. Both bundled models, word-level timing and twelve exports are included.</p>
+      </div>
+      <div class="page-actions" style="margin-top:0">
+        <a class="btn btn--paper" href="/#download"><span>Download ORASCRIBE 1.0.0</span></a>
+        <a class="btn btn--outline" href="/install/"><span>Installation guide</span></a>
+      </div>
+    </section>
+      <nav class="page-next" aria-label="Related pages">
+      <a href="/about/">
+        <span class="mono">About</span>
+        <strong>How ORASCRIBE is built</strong>
+        <span>Native Rust, local Whisper and what is public.</span>
+      </a>
+      <a href="/offline-transcription-windows/">
+        <span class="mono">Guide</span>
+        <strong>Offline transcription on Windows</strong>
+        <span>The workflow, file formats and requirements.</span>
+      </a>
+      <a href="/faq/">
+        <span class="mono">FAQ</span>
+        <strong>Common questions</strong>
+        <span>Answers about models, exports, privacy and installation.</span>
+      </a>
+    </nav>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-main">
+    <div class="footer-brand">
+      <a class="brand" href="/" aria-label="ORASCRIBE home">
+        <img class="brand-mark" src="/assets/img/orascribe-logo.svg" alt="" width="34" height="34">
+        <span class="brand-type"><span class="brand-name">ORASCRIBE</span><span class="brand-sub">Local transcription studio</span></span>
+      </a>
+      <p>Every word, kept — on the machine it was spoken on.</p>
+    </div>
+    <div class="footer-cols">
+      <div class="footer-col">
+        <p class="mono">Product</p>
+        <a href="/features/">Features</a>
+        <a href="/offline-transcription-windows/">Offline transcription</a>
+        <a href="/models/">Model guide</a>
+        <a href="/audio-to-srt/">Audio to SRT</a>
+        <a href="/install/">Install &amp; download</a>
+      </div>
+      <div class="footer-col">
+        <p class="mono">Project</p>
+        <a href="/faq/">FAQ</a>
+        <a href="/privacy/">Privacy</a>
+        <a href="/about/">About</a>
+        <a href="/changelog/">Changelog</a>
+        <a href="https://github.com/ORASCRIBE" rel="noopener">GitHub organization <span aria-hidden="true">&#8599;</span></a>
+        <a href="https://github.com/ORASCRIBE/orascribe.github.io/releases/latest" rel="noopener">Releases <span aria-hidden="true">&#8599;</span></a>
+      </div>
+    </div>
+  </div>
+  <div class="wrap footer-base">
+    <span>© 2026 ORASCRIBE</span>
+    <span>Built in Rust. No cookies, no analytics, no third-party fonts.</span>
+    <a href="#top">Back to top &#8593;</a>
+  </div>
+</footer>
+
+<script src="/assets/js/config.js"></script>
+<script src="/assets/js/site.js"></script>
+</body>
+</html>
