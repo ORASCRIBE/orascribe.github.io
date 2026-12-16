@@ -253,7 +253,7 @@ Highlights include strict transcript detail across the cue list and all twelve e
             -H "Content-Type: application/octet-stream" `
             -H "Accept: application/vnd.github+json" `
             -H "User-Agent: orascribe-publish" `
-            --data-binary "@$path" "$uploadBase?name=$asset" 2>&1
+            --data-binary "@$path" "$($uploadBase)?name=$asset" 2>&1
         if ($LASTEXITCODE -ne 0) {
             throw ("upload failed for ${asset}: " + (Mask ($out | Out-String)))
         }
