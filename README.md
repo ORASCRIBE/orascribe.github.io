@@ -22,22 +22,33 @@ It is a single native Windows application written in Rust, not a browser shell.
 
 ## Features
 
-- **Word-level timing** — every word gets a start and end time, aligned from Whisper
-  token timestamps. Click a word to seek to it, or group the transcript by seconds,
-  minutes, hours or word count.
+- **Strict transcript detail** — every word gets a start and end time, aligned from
+  Whisper token timestamps. Choose one word per line, exactly N words per line or all
+  words in each time window; the cue list and every export follow that choice. Click a
+  word to seek to it during playback.
 - **Playback with follow-along** — a native player highlights the active words as the
   recording plays, with seeking and speed presets.
-- **Smart Check** — reads CPU, RAM and GPU, then recommends models sized for the machine.
-  GPU detection informs the recommendation only; inference stays on the CPU.
+- **Language selection** — Auto-detect is the default, and any of 100 Whisper languages
+  can be chosen from the Language section. Choosing a language triggers Smart Check and
+  filters recommendations to models that support it. A model/language mismatch shows a
+  warning and compatible alternatives instead of silently resetting the language.
+- **Smart Check** — reads CPU, RAM and GPU, then recommends three language-compatible
+  tiers: the heaviest, most capable model the machine can run reliably, the best balance
+  of accuracy and speed, and the fastest runnable model. It runs automatically at startup
+  when no runnable model is installed and on the first model download. GPU detection
+  informs the recommendation only; inference stays on the CPU.
 - **Model library** — 144 catalogued models, 40 runnable in this build, 104 marked
-  preview-only. GGML weights download from Hugging Face without a token, and transfers
-  resume. Preview architectures cannot be selected or run.
-- **Two bundled models** — Whisper Small (`ggml-small.bin`, 465 MB) and Faster Whisper
-  Small Q5_1 (`ggml-small-q5_1.bin`, 181 MB), so the first transcription needs no
-  download. Q5_1 is the same model with quantized weights, not a reduced-feature build.
-- **Speaker turns** — the English-only TDRZ model labels alternating speakers as
-  Speaker 1 and Speaker 2. This is speaker-turn detection, not full diarization; every
-  other model writes all voices as Speaker 1, and the interface says so before you run it.
+  preview-only. Speech weights are not bundled; GGML models download on demand from
+  Hugging Face without a token, transfers resume, and preview architectures cannot be
+  selected or run.
+- **Background transcription** — switching projects or returning to the launcher does
+  not cancel a running transcript; a second job waits as Queued until the active model
+  unloads. Closing the app cancels and joins jobs, unloads model weights and releases
+  playback.
+- **Speaker turns** — the English-only TDRZ model labels alternating Speaker 1 /
+  Speaker 2 turns. This is not full diarization and does not separate overlapping voices;
+  every other model is single-speaker, writes all voices as Speaker 1, and the interface
+  says so before you run it.
 - **Projects** — the recording, model, transcript and export setting stay together and
   reopen where you left off.
 - **Twelve exports** — Markdown, SRT, VTT, DOCX, DOC, TXT, JSON, CSV, TSV, HTML, LRC and
@@ -52,8 +63,8 @@ It is a single native Windows application written in Rust, not a browser shell.
 | Operating system | Windows 10 or Windows 11, 64-bit |
 | CPU | AVX2 and FMA — Intel Haswell (2013) or newer, AMD Excavator (2015) or newer |
 | Inference | CPU only in this build |
-| Disk | ≈ 665 MB installed, including both bundled models |
-| Network | Not required after installation; used only for model downloads you start |
+| Disk | About 19 MB for the installed app, plus whichever models you download (31 MB to about 3 GB each) |
+| Network | Needed to download the release and the models you choose; transcription works offline once a model is downloaded |
 
 The 1.0.0 builds are unsigned, so Windows SmartScreen may warn on first launch. Choose
 **More info** → **Run anyway**, or verify the file against `SHA256SUMS.txt` first.
@@ -68,11 +79,17 @@ installs to `%LOCALAPPDATA%\Programs\Orascribe`.
    or the [download section](https://orascribe.github.io/#download).
 2. Run it and follow the wizard. It creates a Start menu entry, an optional desktop
    shortcut and an uninstall entry in **Settings → Apps**.
-3. Launch ORASCRIBE and create a project.
+3. Launch ORASCRIBE, create a project and pick a language and model. Smart Check scans
+   the PC at startup when no runnable model is installed; the model downloads once and
+   works offline after that.
 
-**Portable option:** `orascribe-1.0.0-windows-x64.zip` contains the same application and
-the same two models. Unzip it anywhere, keep `Orascribe.exe` and the `models` folder
-together, and run `Orascribe.exe`. To remove it, delete the folder.
+Neither build bundles speech models. The installer is about 9.5 MB and the portable ZIP
+is about 9.5 MB.
+
+**Portable option:** `orascribe-1.0.0-windows-x64.zip` contains the same application,
+docs and branding. Unzip it anywhere, including a USB drive, and run `Orascribe.exe`.
+Projects, settings and downloaded models live in `%LOCALAPPDATA%\Orascribe`. To remove
+the app, delete the folder.
 
 **Verify the download.** The release publishes `SHA256SUMS.txt` beside the binaries:
 
@@ -90,7 +107,7 @@ Compare the result with the matching line in
 - No telemetry and no analytics.
 - Network access is used only for a model download you explicitly start, from the URL
   shown in the app.
-- The application works offline after installation.
+- Transcription works offline once a model is downloaded.
 
 | What | Where |
 | --- | --- |
@@ -123,16 +140,18 @@ step. Fonts, screenshots and the launch film are served from this repository, so
 page view makes no third-party requests.
 
 ```text
-index.html            the page: hero, launch film, features, workflow and downloads
+index.html            home page: hero, launch film, features, workflow and downloads
+about/ features/ ...  section pages (models, install, FAQ, privacy, changelog and guides)
 assets/css/site.css   design tokens, layout, motion and reduced-motion fallbacks
-assets/js/config.js   release and demo video URLs
+assets/js/config.js   release URLs and optional demo video URL
 assets/js/site.js     navigation, reveals, counters and the film player
 assets/fonts/         self-hosted Alata, Instrument Sans and Spline Sans Mono
 assets/img/           screenshots, logo, icon and social card
 assets/video/         the 61-second launch film, self-hosted
 404.html              not-found page
 robots.txt            crawl rules and sitemap location
-sitemap.xml           the single public page
+sitemap.xml           sitemap for all public pages
+llms.txt llms-full.txt concise and full machine-readable site summaries
 ```
 
 ### Local preview
@@ -150,6 +169,5 @@ smoother on a server that does.
 The website source in this repository is released under the [MIT License](LICENSE).
 
 The desktop application is a separate product distributed through
-[GitHub Releases](https://github.com/ORASCRIBE/orascribe.github.io/releases). The MIT
-license above covers this repository's website source only; the application is
-distributed under its own applicable license and terms.
+[GitHub Releases](https://github.com/ORASCRIBE/orascribe.github.io/releases) under the
+MIT license. The MIT license above covers this repository's website source.

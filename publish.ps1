@@ -8,7 +8,8 @@
 #   1. creates ORASCRIBE/orascribe.github.io if it does not exist
 #   2. pushes the current branch to main
 #   3. enables GitHub Pages from the repository root
-#   4. creates the release and uploads the installer, the portable zip and SHA256SUMS.txt
+#   4. creates the release if needed, otherwise updates it in place, and uploads the
+#      installer, the portable zip and SHA256SUMS.txt (replacing same-named assets)
 #
 # The token is read from the environment only. It is never printed, never written to a
 # file, and never stored in the repository's git config.
@@ -152,19 +153,33 @@ if (-not $SkipSite) {
     }
 
     # ------------------------------------------------------------ pages
+    # A push to main triggers the existing Pages deployment. Checking or changing
+    # Pages settings needs extra token permissions, so report it without blocking
+    # the release upload when the token only has Contents access.
     try {
         $pages = Invoke-Api -Method GET -Path "/repos/$Org/$Repo/pages"
         if ($pages.source.branch -ne "main" -or $pages.source.path -ne "/") {
             $null = Invoke-Api -Method PUT -Path "/repos/$Org/$Repo/pages" -Body @{
                 source = @{ branch = "main"; path = "/" }
             }
+            Write-Output "Pages source set to main:/"
+        } else {
+            Write-Output "Pages already enabled: $($pages.html_url)"
         }
-        Write-Output "Pages already enabled: $($pages.html_url)"
     } catch {
-        $null = Invoke-Api -Method POST -Path "/repos/$Org/$Repo/pages" -Body @{
-            source = @{ branch = "main"; path = "/" }
+        $pagesError = "$($_.Exception.Message)"
+        if ($pagesError -match "404|Not Found") {
+            try {
+                $null = Invoke-Api -Method POST -Path "/repos/$Org/$Repo/pages" -Body @{
+                    source = @{ branch = "main"; path = "/" }
+                }
+                Write-Output "Pages enabled from main:/"
+            } catch {
+                Write-Output "Pages not enabled automatically: $($_.Exception.Message)"
+            }
+        } else {
+            Write-Output "Pages settings not checked with this token; the push still triggers the existing deployment."
         }
-        Write-Output "Pages enabled from main:/"
     }
 }
 
@@ -182,24 +197,32 @@ if (-not $SkipRelease) {
         }
     }
 
-    $release = $null
-    try {
-        $release = Invoke-Api -Method GET -Path "/repos/$Org/$Repo/releases/tags/$Tag"
-        Write-Output "release $Tag already exists"
-    } catch {
-        $notes = @"
-ORASCRIBE 1.0.0 for Windows x64.
+    $notes = @"
+ORASCRIBE 1.0.0 for Windows x64 - the first public release.
 
-- Orascribe-1.0.0-Setup.exe: per-user installer, no administrator prompt.
-  Installs to %LOCALAPPDATA%\Programs\Orascribe and adds a Start menu entry.
-- orascribe-1.0.0-windows-x64.zip: portable folder. Unzip, keep models beside
-  Orascribe.exe, run it.
+- Orascribe-1.0.0-Setup.exe (about 9.5 MB): per-user installer with no administrator prompt. Installs to %LOCALAPPDATA%\Programs\Orascribe and adds a Start menu entry, optional desktop shortcut and an uninstall entry in Settings > Apps.
+- orascribe-1.0.0-windows-x64.zip (about 9.5 MB): portable folder. Unzip and run Orascribe.exe. No install, no registry entries and no uninstaller.
 - SHA256SUMS.txt: verify either download with Get-FileHash.
 
-Windows 10 or 11, 64-bit, AVX2 and FMA. CPU-only inference. The Whisper Small
-and Faster Whisper Small models are bundled, so the first transcription works
-offline.
+Requirements: Windows 10 or 11, 64-bit, x64 CPU with AVX2 and FMA. Inference is CPU-only.
+
+Speech models are not bundled, which keeps both downloads small. On first launch without a runnable model, Smart Check scans CPU, RAM and GPU and recommends three language-compatible tiers: the heaviest, most capable model the PC can run reliably, the best balance of accuracy and speed, and the fastest runnable model. Choose any of 100 Whisper languages or leave Auto-detect; models download once from Hugging Face (no token or account) into %LOCALAPPDATA%\Orascribe\models and work offline after that.
+
+Highlights include strict transcript detail across the cue list and all twelve exports, background transcription that keeps running while you switch projects, and honest language and speaker support labels (TDRZ is English-only alternating Speaker 1 / Speaker 2 turns, not full diarization). Builds are unsigned, so Windows SmartScreen may warn on first launch.
 "@
+    $existingRelease = $null
+    try {
+        $existingRelease = Invoke-Api -Method GET -Path "/repos/$Org/$Repo/releases/tags/$Tag"
+    } catch {
+        $existingRelease = $null
+    }
+    if ($existingRelease) {
+        Write-Output "release $Tag already exists; updating notes and assets in place"
+        $release = Invoke-Api -Method PATCH -Path "/repos/$Org/$Repo/releases/$($existingRelease.id)" -Body @{
+            name = $ReleaseName
+            body = $notes
+        }
+    } else {
         $release = Invoke-Api -Method POST -Path "/repos/$Org/$Repo/releases" -Body @{
             tag_name         = $Tag
             target_commitish = "main"

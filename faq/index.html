@@ -89,7 +89,7 @@
           "name": "Is ORASCRIBE really offline?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes, for transcription. Both downloads include two bundled models, and once installed they transcribe without a network connection. The app uses the network only when you explicitly download an additional model from Hugging Face. It does not upload audio, call an API, send telemetry or check for updates in version 1.0.0."
+            "text": "Yes, for transcription once a model is downloaded. Speech models are not bundled; Smart Check scans the PC when the app starts without a runnable model and recommends three language-compatible tiers. The model downloads once from Hugging Face, then transcription works without a network connection. The app does not upload audio, call an API, send telemetry or check for updates in version 1.0.0."
           }
         },
         {
@@ -105,7 +105,7 @@
           "name": "Is ORASCRIBE free or open source?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "ORASCRIBE is MIT licensed, and the 1.0.0 release is freely downloadable from GitHub. The website source code is public in the ORASCRIBE/orascribe.github.io repository. The desktop application is distributed as Windows release binaries; its application source is not published in the website repository."
+            "text": "ORASCRIBE is MIT licensed, and the 1.0.0 release is free to download from GitHub. The desktop app is distributed as Windows release binaries through GitHub Releases, while the website source is public in the ORASCRIBE/orascribe.github.io repository."
           }
         },
         {
@@ -137,7 +137,7 @@
           "name": "Does ORASCRIBE have word-level timestamps?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. Every runnable Whisper and TDRZ model produces token timestamps, which ORASCRIBE merges into start and end times for each word. You can click a word to seek during playback, follow along with highlighting and group the transcript by seconds, minutes, hours or word count. SRT and VTT remain phrase-grouped for editors even at word level."
+            "text": "Yes. Every runnable Whisper and TDRZ model produces token timestamps, which ORASCRIBE merges into start and end times for each word. You can click a word to seek during playback and follow along with highlighting. Transcript detail is strict: Word-level keeps one word per cue and line, per N words keeps exactly N words per line (with a shorter final group), and per time window keeps every word that starts in each window. SRT, VTT and all twelve exports follow that choice."
           }
         },
         {
@@ -145,7 +145,23 @@
           "name": "Can ORASCRIBE label speakers?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Only with the English-only TDRZ model (ggml-small.en-tdrz.bin), which labels alternating speakers as Speaker 1 and Speaker 2. It is two-speaker turn detection, not full diarization. Every other runnable model is single-speaker; the interface warns you before generation and writes every voice as Speaker 1."
+            "text": "Only with the English-only TDRZ model (ggml-small.en-tdrz.bin), which labels alternating speakers as Speaker 1 and Speaker 2. It is two-speaker turn detection, not full diarization, and it does not separate overlapping voices. Every other runnable model is single-speaker; the interface warns you before generation and writes every voice as Speaker 1. Non-English language selections exclude TDRZ and therefore have no speaker-turn option."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which languages are supported?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Auto-detect is the default, and the Language section lets you choose any of 100 Whisper languages. English-only .en, Distil-Whisper and TDRZ models support English only; Whisper Tiny through Medium, Large v1/v2 and their Faster Whisper builds support 99 languages; Whisper Large v3, Large v3 Turbo and their Faster Whisper builds support 100 languages including Cantonese (yue). Choosing a language filters Smart Check and the side callout to compatible models. If the current model cannot transcribe the chosen language, the app warns and suggests compatible models instead of silently resetting the language, and generation waits until the project is set to Auto or a compatible model is selected."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How does Smart Check choose a model?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "When ORASCRIBE starts with no runnable model installed, and again on the first model download, it scans CPU, RAM and GPU and recommends three tiers filtered to the selected language (or all runnable models when set to Auto-detect): the heaviest, most capable model the system can run reliably, the best-balanced model and the fastest runnable model. The user picks one of the three or the model they opened. The GPU reading only informs recommendations; inference is CPU-only."
           }
         },
         {
@@ -166,10 +182,10 @@
         },
         {
           "@type": "Question",
-          "name": "How many models are included?",
+          "name": "How many models are available?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Two models ship in both downloads: Whisper Small (ggml-small.bin, 465 MB) and Faster Whisper Small Q5_1 (ggml-small-q5_1.bin, 181 MB). The library catalogues 144 models in total: 40 are runnable in this build and 104 are preview-only."
+            "text": "No speech weights ship in the download. The library catalogues 144 models in total: 40 are runnable in this build and 104 are preview-only. Runnable models download on demand from Hugging Face, and Smart Check scans the PC when the app starts without a runnable model and on the first download to recommend three language-compatible tiers: highest tier, best balance and fastest."
           }
         },
         {
@@ -182,10 +198,10 @@
         },
         {
           "@type": "Question",
-          "name": "Are extra models downloaded from the internet?",
+          "name": "Are models downloaded from the internet?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Only when you choose to download one. Additional runnable GGML models come from Hugging Face through resumable HTTP and require no token, login or account. Downloaded models are saved in %LOCALAPPDATA%\\Orascribe\\models."
+            "text": "Only when you choose to download one. Runnable GGML models come from Hugging Face through resumable HTTP and require no token, login or account. Smart Check runs automatically at startup when no runnable model is installed and on the first download. Downloaded models are saved in %LOCALAPPDATA%\\Orascribe\\models."
           }
         },
         {
@@ -209,7 +225,7 @@
           "name": "How much RAM does a model need?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "The catalogue lists working RAM estimates, not hard limits: 1 GB for the bundled Q5_1 model, 2 GB for bundled Whisper Small, 2–4 GB for Medium and Turbo entries, and up to 6 GB for the largest Whisper models. Smart Check recommends models based on the machine it detects."
+            "text": "The catalogue lists working RAM estimates, not hard limits: 1 GB for the smallest models such as Faster Whisper Small Q5_1, 2 GB for Whisper Small, 2-4 GB for Medium and Turbo entries, and up to 6 GB for the largest Whisper models. Smart Check recommends three language-compatible tiers based on the machine it detects."
           }
         },
         {
@@ -348,28 +364,30 @@
 <h2 id="basics">The basics</h2>
 <div class="faq-list">
 <details><summary>What is ORASCRIBE?</summary><div class="faq-answer"><p>ORASCRIBE is local transcription software for Windows 10 and 11 (64-bit). It is a native Rust desktop application that runs Whisper speech models on your own CPU, produces timed transcripts with word-level timestamps and exports them in twelve formats. It needs no account, API key or audio upload.</p></div></details>
-<details><summary>Is ORASCRIBE really offline?</summary><div class="faq-answer"><p>Yes, for transcription. Both downloads include two bundled models, and once installed they transcribe without a network connection. The app uses the network only when you explicitly download an additional model from Hugging Face. It does not upload audio, call an API, send telemetry or check for updates in version 1.0.0.</p></div></details>
+<details><summary>Is ORASCRIBE really offline?</summary><div class="faq-answer"><p>Yes, for transcription once a model is downloaded. Speech models are not bundled; Smart Check scans the PC when the app starts without a runnable model and recommends three language-compatible tiers. The model downloads once from Hugging Face, then transcription works without a network connection. The app does not upload audio, call an API, send telemetry or check for updates in version 1.0.0.</p></div></details>
 <details><summary>Does ORASCRIBE upload my audio?</summary><div class="faq-answer"><p>No. Audio and video files are decoded locally, converted to a 16 kHz mono working copy for Whisper and transcribed on your CPU. The original file is never modified. Projects, models and settings are stored under <code>%LOCALAPPDATA%\Orascribe</code>.</p></div></details>
-<details><summary>Is ORASCRIBE free or open source?</summary><div class="faq-answer"><p>ORASCRIBE is MIT licensed, and the 1.0.0 release is freely downloadable from GitHub. The website source code is public in the <a href="https://github.com/ORASCRIBE/orascribe.github.io" rel="noopener">ORASCRIBE/orascribe.github.io</a> repository. The desktop application is distributed as Windows release binaries; its application source is not published in the website repository.</p></div></details>
+<details><summary>Is ORASCRIBE free or open source?</summary><div class="faq-answer"><p>ORASCRIBE is MIT licensed, and the 1.0.0 release is free to download from GitHub. The desktop app is distributed as Windows release binaries through <a href="https://github.com/ORASCRIBE/orascribe.github.io/releases" rel="noopener">GitHub Releases</a>, while the website source is public in the <a href="https://github.com/ORASCRIBE/orascribe.github.io" rel="noopener">ORASCRIBE/orascribe.github.io</a> repository.</p></div></details>
 </div>
 <h2 id="files">Files, timing and exports</h2>
 <div class="faq-list">
 <details><summary>Which Windows versions and CPUs are supported?</summary><div class="faq-answer"><p>Windows 10 or Windows 11, 64-bit, on an x64 CPU with AVX2 and FMA — Intel Haswell (2013+) or AMD Excavator (2015+). ORASCRIBE checks for those instructions before inference and explains the problem on unsupported hardware. Inference is CPU-only in this build; there is no GPU acceleration.</p></div></details>
 <details><summary>Which audio and video formats can I transcribe?</summary><div class="faq-answer"><p>ORASCRIBE decodes WAV, MP3, FLAC, OGG Vorbis, M4A/AAC/ALAC, MP4, MOV, WebM, MKV, AIFF and CAF natively. Opus, WMA, AMR and APE are decoded through FFmpeg when FFmpeg is on <code>PATH</code>. Recordings up to eight hours are accepted.</p></div></details>
 <details><summary>Does it support live dictation or microphone recording?</summary><div class="faq-answer"><p>No. This build transcribes existing audio and video files; it does not capture a microphone, provide live dictation or generate live captions.</p></div></details>
-<details><summary>Does ORASCRIBE have word-level timestamps?</summary><div class="faq-answer"><p>Yes. Every runnable Whisper and TDRZ model produces token timestamps, which ORASCRIBE merges into start and end times for each word. You can click a word to seek during playback, follow along with highlighting and group the transcript by seconds, minutes, hours or word count. SRT and VTT remain phrase-grouped for editors even at word level.</p></div></details>
-<details><summary>Can ORASCRIBE label speakers?</summary><div class="faq-answer"><p>Only with the English-only TDRZ model (<code>ggml-small.en-tdrz.bin</code>), which labels alternating speakers as Speaker 1 and Speaker 2. It is two-speaker turn detection, not full diarization. Every other runnable model is single-speaker; the interface warns you before generation and writes every voice as Speaker 1.</p></div></details>
+<details><summary>Does ORASCRIBE have word-level timestamps?</summary><div class="faq-answer"><p>Yes. Every runnable Whisper and TDRZ model produces token timestamps, which ORASCRIBE merges into start and end times for each word. You can click a word to seek during playback and follow along with highlighting. Transcript detail is strict: Word-level keeps one word per cue and line, per N words keeps exactly N words per line (with a shorter final group), and per time window keeps every word that starts in each window. SRT, VTT and all twelve exports follow that choice.</p></div></details>
+<details><summary>Can ORASCRIBE label speakers?</summary><div class="faq-answer"><p>Only with the English-only TDRZ model (<code>ggml-small.en-tdrz.bin</code>), which labels alternating speakers as Speaker 1 and Speaker 2. It is two-speaker turn detection, not full diarization, and it does not separate overlapping voices. Every other runnable model is single-speaker; the interface warns you before generation and writes every voice as Speaker 1. Non-English language selections exclude TDRZ and therefore have no speaker-turn option.</p></div></details>
+<details><summary>Which languages are supported?</summary><div class="faq-answer"><p>Auto-detect is the default, and the Language section lets you choose any of 100 Whisper languages. English-only <code>.en</code>, Distil-Whisper and TDRZ models support English only; Whisper Tiny through Medium, Large v1/v2 and their Faster Whisper builds support 99 languages; Whisper Large v3, Large v3 Turbo and their Faster Whisper builds support 100 languages including Cantonese (<code>yue</code>). Choosing a language filters Smart Check and the side callout to compatible models. If the current model cannot transcribe the chosen language, the app warns and suggests compatible models instead of silently resetting the language, and generation waits until the project is set to Auto or a compatible model is selected.</p></div></details>
+<details><summary>How does Smart Check choose a model?</summary><div class="faq-answer"><p>When ORASCRIBE starts with no runnable model installed, and again on the first model download, it scans CPU, RAM and GPU and recommends three tiers filtered to the selected language (or all runnable models when set to Auto-detect): the heaviest, most capable model the system can run reliably, the best-balanced model and the fastest runnable model. The user picks one of the three or the model they opened. The GPU reading only informs recommendations; inference is CPU-only.</p></div></details>
 <details><summary>What export formats are available?</summary><div class="faq-answer"><p>Twelve: Markdown, SRT, VTT, DOCX, DOC, TXT, JSON, CSV, TSV, HTML, LRC and RTF. All are generated from the same transcript, so timings agree. There is no PDF export in version 1.0.0.</p></div></details>
 <details><summary>Can ORASCRIBE export subtitles for video?</summary><div class="faq-answer"><p>Yes. SRT and VTT are written as sidecar subtitle files with sequential numbering, non-overlapping monotonic cue times, one-millisecond minimum duration, media-bounded timings and word-boundary wrapping. ORASCRIBE does not burn captions into video or act as a video editor.</p></div></details>
 </div>
 <h2 id="models">Models and performance</h2>
 <div class="faq-list">
-<details><summary>How many models are included?</summary><div class="faq-answer"><p>Two models ship in both downloads: Whisper Small (<code>ggml-small.bin</code>, 465 MB) and Faster Whisper Small Q5_1 (<code>ggml-small-q5_1.bin</code>, 181 MB). The library catalogues 144 models in total: 40 are runnable in this build and 104 are preview-only.</p></div></details>
+<details><summary>How many models are available?</summary><div class="faq-answer"><p>No speech weights ship in the download. The library catalogues 144 models in total: 40 are runnable in this build and 104 are preview-only. Runnable models download on demand from Hugging Face, and Smart Check scans the PC when the app starts without a runnable model and on the first download to recommend three language-compatible tiers: highest tier, best balance and fastest.</p></div></details>
 <details><summary>What does “preview only” mean?</summary><div class="faq-answer"><p>Preview entries are real model repositories kept for discovery, but this build has no runtime for their architectures. The app labels them preview-only, and they cannot be selected, downloaded as runnable models or used to generate a transcript. Examples include ONNX or external-engine models such as Cohere Transcribe, Parakeet, PyAnnote, Nemotron and Qwen3-ASR.</p></div></details>
-<details><summary>Are extra models downloaded from the internet?</summary><div class="faq-answer"><p>Only when you choose to download one. Additional runnable GGML models come from Hugging Face through resumable HTTP and require no token, login or account. Downloaded models are saved in <code>%LOCALAPPDATA%\Orascribe\models</code>.</p></div></details>
+<details><summary>Are models downloaded from the internet?</summary><div class="faq-answer"><p>Only when you choose to download one. Runnable GGML models come from Hugging Face through resumable HTTP and require no token, login or account. Smart Check runs automatically at startup when no runnable model is installed and on the first download. Downloaded models are saved in <code>%LOCALAPPDATA%\Orascribe\models</code>.</p></div></details>
 <details><summary>Is a quantized model worse?</summary><div class="faq-answer"><p>Quantized models such as Faster Whisper Small Q5_1 use smaller weights but run through the same <code>whisper.cpp</code> path. They keep token timestamps, word-level timing, every granularity and all twelve export formats. The documented trade-offs are file size and a small accuracy difference; no feature is removed, and the model is still single-speaker.</p></div></details>
 <details><summary>Does ORASCRIBE use the GPU?</summary><div class="faq-answer"><p>No. Inference is CPU-only in version 1.0.0. Smart Check reads CPU, RAM and GPU information to recommend suitable models, but a GPU does not accelerate transcription in this build.</p></div></details>
-<details><summary>How much RAM does a model need?</summary><div class="faq-answer"><p>The catalogue lists working RAM estimates, not hard limits: 1 GB for the bundled Q5_1 model, 2 GB for bundled Whisper Small, 2–4 GB for Medium and Turbo entries, and up to 6 GB for the largest Whisper models. Smart Check recommends models based on the machine it detects.</p></div></details>
+<details><summary>How much RAM does a model need?</summary><div class="faq-answer"><p>The catalogue lists working RAM estimates, not hard limits: 1 GB for the smallest models such as Faster Whisper Small Q5_1, 2 GB for Whisper Small, 2-4 GB for Medium and Turbo entries, and up to 6 GB for the largest Whisper models. Smart Check recommends three language-compatible tiers based on the machine it detects.</p></div></details>
 </div>
 <h2 id="install">Privacy, install and project data</h2>
 <div class="faq-list">
@@ -393,7 +411,7 @@
       <section class="page-cta" aria-label="Download ORASCRIBE">
       <div>
         <h2>Still deciding?</h2>
-        <p>The 1.0.0 installer and portable ZIP are both on GitHub Releases, with checksums and two bundled models.</p>
+        <p>The 1.0.0 installer and portable ZIP are both on GitHub Releases, with checksums, on-demand models, language selection and three-tier Smart Check.</p>
       </div>
       <div class="page-actions" style="margin-top:0">
         <a class="btn btn--paper" href="/#download"><span>Download ORASCRIBE 1.0.0</span></a>
@@ -409,7 +427,7 @@
       <a href="/models/">
         <span class="mono">Guide</span>
         <strong>Whisper models and RAM</strong>
-        <span>Runnable versus preview, bundled models and quantization.</span>
+        <span>Runnable versus preview, on-demand models and quantization.</span>
       </a>
       <a href="/privacy/">
         <span class="mono">Privacy</span>

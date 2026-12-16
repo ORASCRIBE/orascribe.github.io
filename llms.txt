@@ -2,22 +2,27 @@
 
 > ORASCRIBE is local transcription software for Windows 10 and 11 (64-bit). It transcribes audio and video offline on the user's CPU with Whisper models, produces word-level timestamps and exports 12 transcript formats. No account, API key, audio upload or telemetry.
 
-ORASCRIBE is a native Rust desktop application (`egui`/`eframe` over `whisper.cpp`). Version 1.0.0 was released on 2026-12-16 under the MIT license. Both downloads include two single-speaker models: Whisper Small (`ggml-small.bin`, 465 MB) and Faster Whisper Small Q5_1 (`ggml-small-q5_1.bin`, 181 MB).
+ORASCRIBE is a native Rust desktop application (`egui`/`eframe` over `whisper.cpp`). Version 1.0.0 was released on 2026-12-16 under the MIT license. The installer and portable ZIP (9.5 MB each) do not bundle speech weights; runnable models download on demand from Hugging Face. Smart Check scans the PC when the app starts without a runnable model and on the first model download, recommending three tiers filtered to the selected language: highest tier, best balance and fastest.
 
 Key facts:
 - Platform: Windows 10 or 11, x64; CPU with AVX2 and FMA (Intel Haswell 2013+ or AMD Excavator 2015+); CPU-only inference.
 - Privacy: audio is decoded and transcribed locally; the app uses the network only for model downloads the user explicitly starts from Hugging Face; no telemetry, account or API key.
-- Models: 144 catalogued, 40 runnable in this build, 104 preview-only (cannot be selected, downloaded as runnable models or used for generation).
-- Speaker labels: the English-only TDRZ model (`ggml-small.en-tdrz.bin`) marks alternating Speaker 1 / Speaker 2 turns; it is not full diarization. All other runnable models are single-speaker and say so before generation.
+- Models: 144 catalogued, 40 runnable in this build, 104 preview-only (cannot be selected, downloaded as runnable models or used for generation). Speech models are not bundled.
+- Smart Check: runs automatically at startup when no runnable model is installed and on the first model download; it probes CPU and RAM and recommends three language-compatible picks: the heaviest/most capable the PC can run reliably, the best balance of accuracy and speed, and the fastest runnable model.
+- Language selection: Auto-detect (default) or any of 100 Whisper languages from an embedded dataset. Choosing a language triggers Smart Check and filters the recommendations and Language-section callout to models that support it. If the current model cannot transcribe the chosen language, a warning and compatible alternatives appear; the language is never silently reset and generation stops with an explanation.
+- Language support: English-only builds (`.en`, Distil-Whisper, TDRZ) support English; Whisper Tiny/Base/Small/Medium, Large v1/v2 and Faster Whisper builds support 99 languages; Whisper Large v3, Large v3 Turbo and their Faster Whisper builds support 100 languages including Cantonese (`yue`).
+- Speaker labels: the English-only TDRZ model (`ggml-small.en-tdrz.bin`) marks alternating Speaker 1 / Speaker 2 turns; it is not full diarization and does not separate overlapping voices. All other runnable models are single-speaker and say so before generation; non-English language picks exclude TDRZ and are therefore single-speaker.
+- Transcript detail: word-level (one word per line/cue), per N words (exactly N words per line/cue, shorter final group) or per time window. The cue list and every export follow the selection strictly.
 - Exports: Markdown, SRT, VTT, DOCX, DOC, TXT, JSON, CSV, TSV, HTML, LRC, RTF. No PDF export.
+- Workflow: transcription runs in the background; switching projects or returning to the launcher does not cancel it, and closing the app unloads models and playback.
 - Limits: no live dictation or microphone recording, no GPU inference, no translation interface, Windows x64 only.
 
 ## Pages
 
 - [Home](https://orascribe.github.io/): product overview, launch film and downloads.
-- [Features](https://orascribe.github.io/features/): word-level timing, model library, speaker turns, 12 exports, projects and honest limits.
+- [Features](https://orascribe.github.io/features/): strict transcript detail, on-demand model library, background transcription, speaker turns, 12 exports, projects and honest limits.
 - [Offline transcription for Windows](https://orascribe.github.io/offline-transcription-windows/): what offline means here, the four-step workflow, supported audio/video formats and Windows requirements.
-- [Model guide](https://orascribe.github.io/models/): bundled models, runnable versus preview, quantization, RAM guidance and TDRZ speaker turns.
+- [Model guide](https://orascribe.github.io/models/): on-demand model downloads, language-aware three-tier Smart Check, runnable versus preview, quantization, RAM guidance, language support and TDRZ speaker turns.
 - [Audio and video to SRT](https://orascribe.github.io/audio-to-srt/): local SRT/VTT subtitle workflow, cue normalization, input formats and export comparison.
 - [Install and verify](https://orascribe.github.io/install/): installer and portable ZIP, requirements, SmartScreen, SHA-256 checksums and data locations.
 - [FAQ](https://orascribe.github.io/faq/): answers on offline behavior, formats, timestamps, speakers, models, exports, privacy and installation.
@@ -29,10 +34,10 @@ Key facts:
 
 - [GitHub Releases](https://github.com/ORASCRIBE/orascribe.github.io/releases/latest): latest release, notes and all assets.
 - [Windows installer](https://github.com/ORASCRIBE/orascribe.github.io/releases/latest/download/Orascribe-1.0.0-Setup.exe): per-user install to `%LOCALAPPDATA%\Programs\Orascribe`, no administrator rights.
-- [Portable ZIP](https://github.com/ORASCRIBE/orascribe.github.io/releases/latest/download/orascribe-1.0.0-windows-x64.zip): unzip and run `Orascribe.exe` with the `models` folder beside it.
+- [Portable ZIP](https://github.com/ORASCRIBE/orascribe.github.io/releases/latest/download/orascribe-1.0.0-windows-x64.zip): unzip and run `Orascribe.exe`; models are downloaded on demand inside the app.
 - [SHA256SUMS.txt](https://github.com/ORASCRIBE/orascribe.github.io/releases/latest/download/SHA256SUMS.txt): release checksums. Builds are unsigned, so Windows SmartScreen may warn.
-  - Installer SHA-256: `c01f899932f7e5fbf2c85f00e240478df0b4633e635ec91edd1e932ccadf5820`
-  - Portable ZIP SHA-256: `d54f34260e3dc2628543303ee83ac7047e79b5168b33ce3805b3f299c542c194`
+  - Installer SHA-256: `5ad35d868d5a75bf0d36dfe7ff63ffc6474f17bca9fdb21fb4898b5e51053efe`
+  - Portable ZIP SHA-256: `82b9c94abb2f57b78ef42697319a4222bd1a095f02b52f97ae66a09ced08b399`
 
 ## Project
 

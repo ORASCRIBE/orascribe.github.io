@@ -19,33 +19,33 @@ This file expands on https://orascribe.github.io/llms.txt for AI assistants and 
 
 ORASCRIBE is a native Windows desktop application built in Rust with an `egui`/`eframe` interface over `whisper.cpp` (through `whisper-rs`). It transcribes existing audio and video files into timed transcripts on the local CPU. The workspace combines a launcher, project workspace, transcript and cue views, native playback with speed presets, click-to-seek word highlighting, model management and export settings in one window. It is not a browser wrapper, cloud service or video editor.
 
-There is no account, sign-in, API key or upload. Once installed with its two bundled models, transcription works without a network connection. The app uses the network only when the user explicitly starts an additional model download from Hugging Face.
+There is no account, sign-in, API key or upload. Speech models are not bundled with the app; choose a model inside the app on first use. Once a model is downloaded, transcription works without a network connection. The app uses the network only when the user explicitly starts a model download from Hugging Face.
 
 ## Requirements
 
 - Operating system: Windows 10 or Windows 11, 64-bit (x64). No macOS, Linux, ARM or 32-bit build exists in version 1.0.0.
 - CPU: AVX2 and FMA required — Intel Haswell (2013+) or AMD Excavator (2015+). Release builds check for these and explain the problem on unsupported CPUs.
 - Inference: CPU-only in version 1.0.0. There is no CUDA, DirectML or other GPU acceleration.
-- Memory: catalogue RAM guidance is 1 GB for bundled Faster Whisper Small Q5_1, 2 GB for bundled Whisper Small, 2–4 GB for Medium and Turbo entries and up to 6 GB for the largest Whisper models. These are working estimates, not hard limits.
-- Disk: the installer writes about 665 MB with the two bundled models, most of it the models.
-- Install: per-user installer requiring no administrator rights, or a portable ZIP.
-- Network: needed to download the release and optional extra models; not needed to transcribe with bundled models.
+- Memory: catalogue RAM guidance starts at 1 GB for the smallest models such as Faster Whisper Small Q5_1, 2 GB for Whisper Small, 2–4 GB for Medium and Turbo entries and up to 6 GB for the largest Whisper models. These are working estimates, not hard limits.
+- Disk: the app is about 19 MB installed; downloaded models add 31 MB to about 3 GB each depending on the model chosen.
+- Install: per-user installer requiring no administrator rights, or a portable ZIP. Neither includes speech models.
+- Network: needed to download the release and the models the user chooses; transcription works offline after a model is downloaded.
 
 ## Downloads and verification
 
 Latest release page: https://github.com/ORASCRIBE/orascribe.github.io/releases/latest
 
-- Windows installer: `Orascribe-1.0.0-Setup.exe`, 624,620,095 bytes (shown as 596 MB).
+- Windows installer: `Orascribe-1.0.0-Setup.exe`, 9,926,668 bytes (shown as 9.5 MB).
   - URL: https://github.com/ORASCRIBE/orascribe.github.io/releases/latest/download/Orascribe-1.0.0-Setup.exe
-  - SHA-256: `c01f899932f7e5fbf2c85f00e240478df0b4633e635ec91edd1e932ccadf5820`
-  - Installs for the current user to `%LOCALAPPDATA%\Programs\Orascribe`; adds a Start menu entry, optional desktop shortcut and an uninstall entry in Settings > Apps. No administrator prompt.
-- Portable ZIP: `orascribe-1.0.0-windows-x64.zip`, 641,019,674 bytes (shown as 611 MB).
+  - SHA-256: `5ad35d868d5a75bf0d36dfe7ff63ffc6474f17bca9fdb21fb4898b5e51053efe`
+  - Installs for the current user to `%LOCALAPPDATA%\Programs\Orascribe`; adds a Start menu entry, optional desktop shortcut and an uninstall entry in Settings > Apps. No administrator prompt. Upgrading from an older build removes the old bundled `models` folder.
+- Portable ZIP: `orascribe-1.0.0-windows-x64.zip`, 9,988,490 bytes (shown as 9.5 MB).
   - URL: https://github.com/ORASCRIBE/orascribe.github.io/releases/latest/download/orascribe-1.0.0-windows-x64.zip
-  - SHA-256: `d54f34260e3dc2628543303ee83ac7047e79b5168b33ce3805b3f299c542c194`
-  - Unzip anywhere and run `Orascribe.exe`; keep the `models` folder beside it. No install, registry entries or uninstaller; delete the folder to remove the app.
+  - SHA-256: `82b9c94abb2f57b78ef42697319a4222bd1a095f02b52f97ae66a09ced08b399`
+  - Unzip anywhere and run `Orascribe.exe`. No install, registry entries or uninstaller; delete the folder to remove the app.
 - Checksums file: https://github.com/ORASCRIBE/orascribe.github.io/releases/latest/download/SHA256SUMS.txt
 
-Both downloads contain the same application and the same two bundled models. Builds are unsigned, so Windows SmartScreen may show a warning. Verify with PowerShell:
+Both downloads contain the same application, documentation and branding, without speech weights. Builds are unsigned, so Windows SmartScreen may show a warning. Verify with PowerShell:
 
 ```
 Get-FileHash .\Orascribe-1.0.0-Setup.exe -Algorithm SHA256
@@ -69,14 +69,23 @@ Decoded natively: WAV, MP3, FLAC, OGG Vorbis, M4A/AAC/ALAC, MP4, MOV, WebM, MKV,
 
 ## Models
 
-The catalogue contains 144 entries. Forty are runnable in this build; 104 are preview-only.
+The catalogue contains 144 entries. Forty are runnable in this build; 104 are preview-only. No speech weights are bundled with the installer or portable ZIP.
 
-### Bundled models
+### Models download on demand
 
-| File | Model | Size | Languages | Speakers | Word timestamps | RAM guidance |
-| --- | --- | --- | --- | --- | --- | --- |
-| `ggml-small.bin` | Whisper Small | 465 MB | 99 | Single | Yes | 2 GB |
-| `ggml-small-q5_1.bin` | Faster Whisper Small (Q5_1) | 181 MB | 99 | Single | Yes | 1 GB |
+Runnable models download from Hugging Face through resumable HTTP with no token, login or account. Transfers start only on explicit user action and are saved to `%LOCALAPPDATA%\Orascribe\models`. Once downloaded, a model works offline.
+
+Smart Check runs automatically when the app starts with no runnable model installed and on the first model download: it probes CPU, RAM and GPU and recommends exactly three categories filtered to the active language (or all runnable models when set to Auto-detect) - the heaviest, most capable model the system can run reliably and that supports the language, the best-balanced model, and the fastest runnable model that supports the language. The user can pick one of the three or the model they opened. If a language has few supporting checkpoints (for example Cantonese, limited to the Large v3 family), picks still support that language and any pick above detected RAM is flagged "needs more RAM" instead of being replaced by an incompatible model. The GPU reading informs recommendations only and does not accelerate inference; inference is CPU-only in this build.
+
+### Language selection and support
+
+The Language section offers Auto-detect (the default) or any of 100 Whisper languages from an embedded dataset (`assets/languages.txt`). Choosing a language persists it and starts Smart Check if it has not run yet, filtering the three recommendations and the Language-section callout to models that support that language.
+
+- English-only builds: `.en` Whisper models, Distil-Whisper models and TDRZ support English only.
+- 99 languages: Whisper Tiny, Base, Small and Medium, Large v1/v2 and their Faster Whisper builds.
+- 100 languages: Whisper Large v3, Large v3 Turbo and their Faster Whisper builds, adding Cantonese (`yue`).
+
+A saved or chosen language is never silently reset. If the current model cannot transcribe it, the Language section shows a warning and a side callout with compatible models, Smart Check explains the mismatch, and generation stops with an explanation until the project is set to Auto or a compatible model is selected. Because TDRZ is English-only, a non-English language selection excludes it and every compatible model is single-speaker; the interface states this limit.
 
 ### Runnable versus preview
 
@@ -86,30 +95,26 @@ The 104 preview entries are real repositories kept for discovery, grouped by the
 
 ### Quantization
 
-Quantized models such as Faster Whisper Small Q5_1 use smaller weights and the same `whisper.cpp` path as full-precision files. They retain token timestamps, word-level timing, every grouping option and all 12 export formats. The documented trade-offs are download size and a small accuracy difference; no feature is removed. They remain single-speaker.
+Quantized models such as Faster Whisper Small Q5_1 use smaller weights and the same `whisper.cpp` path as full-precision files. They retain token timestamps, word-level timing, every transcript detail option and all 12 export formats. The documented trade-offs are download size and a small accuracy difference; no feature is removed. They remain single-speaker.
 
 ### Speaker turns
 
-The English-only TDRZ model `ggml-small.en-tdrz.bin` (465 MB, 2 GB RAM guidance) labels alternating speakers Speaker 1 and Speaker 2. It is two-speaker turn detection for English audio, not full diarization. Every other runnable model is single-speaker; the interface states before generation that every voice becomes Speaker 1.
-
-### Model downloads
-
-Additional runnable models download from Hugging Face through resumable HTTP with no token, login or account. Transfers start only on explicit user action and are saved to `%LOCALAPPDATA%\Orascribe\models`. Smart Check probes CPU, RAM and GPU to recommend models; the GPU reading informs recommendations only and does not accelerate inference.
+The English-only TDRZ model `ggml-small.en-tdrz.bin` (465 MB, 2 GB RAM guidance) labels alternating speakers Speaker 1 and Speaker 2. It is two-speaker turn detection for English audio, not full diarization, and it does not separate overlapping voices. Every other runnable model is single-speaker; the interface states before generation that every voice becomes Speaker 1. A non-English language selection never offers TDRZ and therefore has no speaker-turn option.
 
 ## Transcription, playback and exports
 
 - Token timestamps are merged into per-word start and end times.
 - Click a word to seek in native playback; the active word highlights during follow-along playback; speed presets are available.
-- Group the transcript by seconds, minutes, hours or word count.
-- SRT and VTT remain phrase-grouped even when word-level timing is selected.
-- SRT/VTT normalization: sequential numbering, non-overlapping monotonic times, one-millisecond minimum duration, media-bounded timings, CRLF for SRT, collapsed whitespace, escaped VTT markup and word-boundary wrapping.
+- Transcript detail controls the cue list and every export strictly: Word-level = one word per line/cue; per N words = exactly N words per line/cue (shorter final group); per time = all words whose start falls in each time window (empty windows skipped).
+- Background transcription: switching projects or returning to the launcher does not cancel a running job; a second job waits as Queued until the active model finishes and unloads. Closing the app unloads the resident model and releases playback.
+- SRT/VTT normalization: sequential numbering, non-overlapping monotonic times, one-millisecond minimum duration, media-bounded timings, CRLF for SRT, collapsed whitespace, escaped VTT markup and word-boundary wrapping. Cue contents follow the selected detail.
 - Twelve export formats: Markdown, SRT, VTT, DOCX, DOC, TXT, JSON, CSV, TSV, HTML, LRC, RTF.
-  - Markdown at word level: one row per word (`Start | Word | End`).
-  - DOCX at word level: a one-row-per-word table, adding Speaker when diarized. DOC uses per-word spans.
-  - CSV/TSV at word level: per-word rows with `start_ms`, `end_ms` and `word` columns.
-  - JSON: structured transcript, per-word timings when word level is selected.
-  - SRT: SubRip subtitle cues. VTT: WebVTT cues.
-  - TXT/HTML/LRC/RTF: plain, timed or rich transcript as appropriate.
+  - Markdown at word level: one row per word (`Start | Word | End`); other detail: timed blocks.
+  - DOCX at word level: a one-row-per-word table, adding Speaker when diarized; DOC uses per-word spans. Other detail: one timed paragraph/block per cue.
+  - CSV/TSV at word level: per-word rows with `start_ms`, `end_ms` and `word` columns; other detail: one row per cue.
+  - JSON: structured transcript with the full per-word array plus cues built from the selected detail.
+  - SRT: SubRip cues; VTT: WebVTT cues, both one cue per selected word, N-word group or time window.
+  - TXT/HTML/LRC/RTF: one timed entry per cue; HTML uses per-word spans at word level.
 - No PDF export in version 1.0.0.
 - ORASCRIBE writes sidecar subtitle files; it does not burn captions into video or act as a video editor.
 - No translation interface is exposed.
@@ -139,16 +144,20 @@ First public release: Windows x64 desktop build with CPU inference.
 
 - Native `egui`/`eframe` studio with launcher, workspace, transcript and cue views, live word highlighting and native playback with speed presets.
 - Local `whisper.cpp` transcription with per-word start and end times.
-- Two bundled models: Whisper Small and Faster Whisper Small Q5_1.
+- No bundled speech models: runnable models download on demand into `%LOCALAPPDATA%\Orascribe\models` and work offline after download.
 - Model library: 144 catalogued, 40 runnable, 104 previews, resumable Hugging Face downloads without a token or account.
-- Smart Check hardware probing and model recommendations.
-- Word-level and custom grouping by seconds, minutes, hours or words.
+- Smart Check hardware probing with three language-aware recommendation tiers (Highest tier, Best balance, Fastest), run automatically at startup when no runnable model is installed and on the first model download.
+- Language selector with Auto-detect default and any of 100 Whisper languages from an embedded dataset; choosing a language filters Smart Check and Language-section recommendations to supporting models, and a model/language mismatch shows a warning with compatible alternatives instead of silently resetting the language.
+- Accurate model language metadata: English-only `.en`, Distil-Whisper and TDRZ builds; 99-language Whisper families; 100-language Large v3 / v3 Turbo builds including Cantonese (`yue`); single-speaker notes and English-only TDRZ alternating-turn notes.
+- Strict transcript detail: Word-level (one word per cue/line), per N words (exactly N words per line/cue, shorter final group) and per time window (all words whose start falls in each window); cues and every export follow it.
+- Background transcription: switching projects or returning to the launcher leaves the job running; a second job queues until the active model unloads; closing the app unloads models and playback.
 - Twelve exports: Markdown, SRT, VTT, DOCX, DOC, TXT, JSON, CSV, TSV, HTML, LRC and RTF.
-- Two-speaker alternating turns through the English-only TDRZ model.
+- Two-speaker alternating turns through the English-only TDRZ model (not full diarization).
 - Headless `--selftest` that decodes audio, transcribes, validates expected words and writes every export format.
-- Portable ZIP with bundled models, documentation and icon assets.
-- Per-user Inno Setup installer writing to `%LOCALAPPDATA%\Programs\Orascribe`, requiring no administrator rights, with Start menu entries and an uninstaller.
-- Fixes shipped in 1.0.0: synchronized audio selection; stale transcript cleared when replacing audio; literal per-word Markdown matching the "1 word" grouping; one-row-per-word DOCX tables; natural granularity labels; normalized SRT/VTT cue timings and wrapping; per-model capability gating and saved-project repair; blocked preview models; explanatory single-speaker warnings; AVX2/FMA runtime guard.
+- Portable ZIP (about 9.5 MB) with the app, documentation and icon assets; no models included.
+- Per-user Inno Setup installer (about 9.5 MB) writing to `%LOCALAPPDATA%\Programs\Orascribe`, requiring no administrator rights, with Start menu entries and an uninstaller. Upgrading removes the old bundled `models` folder.
+- SRT/VTT normalization: sequential numbering, non-overlapping monotonic cue times, one-millisecond minimum duration, media-bounded timings, CRLF for SRT, collapsed whitespace, escaped VTT markup and word-boundary wrapping, with cue contents following the selected detail.
+- Per-model capability gating and saved-project repair; preview models blocked; explanatory single-speaker warnings; AVX2/FMA runtime guard.
 
 ## Frequently asked questions
 
@@ -156,7 +165,7 @@ First public release: Windows x64 desktop build with CPU inference.
 Local transcription software for Windows 10 and 11 (64-bit): a native Rust desktop app that runs Whisper models on the local CPU, produces word-level timestamps and exports 12 transcript formats without an account, API key or upload.
 
 **Is ORASCRIBE really offline?**
-Transcription is. Both bundled models work without a network after install. The app uses the network only when you explicitly download an additional model from Hugging Face; it does not upload audio, call an API, send telemetry or check for updates in 1.0.0.
+Transcription is, once a model is downloaded. Speech models are not bundled; Smart Check runs when the app starts without a runnable model and recommends three tiers for your language. The app uses the network only when you explicitly download a model from Hugging Face; it does not upload audio, call an API, send telemetry or check for updates in 1.0.0.
 
 **Does ORASCRIBE upload my audio?**
 No. Files are decoded and transcribed locally; the original is never modified. Projects, models and settings stay under `%LOCALAPPDATA%\Orascribe`.
@@ -168,22 +177,28 @@ WAV, MP3, FLAC, OGG Vorbis, M4A/AAC/ALAC, MP4, MOV, WebM, MKV, AIFF and CAF nati
 No. It transcribes existing audio and video files and does not capture a microphone or provide live captions.
 
 **Does it have word-level timestamps?**
-Yes. Every runnable model produces token timestamps merged into per-word start and end times, with click-to-seek playback, follow-along highlighting and grouping by seconds, minutes, hours or words.
+Yes. Every runnable model produces token timestamps merged into per-word start and end times, with click-to-seek playback, follow-along highlighting and strict transcript detail: word-level, exactly N words per line/cue or per time window, applied to the cue list and all twelve exports.
+
+**How does Smart Check choose a model?**
+When ORASCRIBE starts with no runnable model installed, and again on the first model download, it scans CPU, RAM and GPU and recommends three tiers filtered to the selected language (or all runnable models when set to Auto-detect): the heaviest, most capable model the system can run reliably, the best-balanced model and the fastest runnable model. The user picks one of the three or the model they opened. The GPU reading only informs recommendations; inference is CPU-only.
+
+**Which languages are supported?**
+Auto-detect is the default, and the Language section lets you pick any of 100 Whisper languages. English-only `.en`, Distil-Whisper and TDRZ models support English only; Whisper Tiny through Medium, Large v1/v2 and their Faster Whisper builds support 99 languages; Whisper Large v3, Large v3 Turbo and their Faster Whisper builds support 100 languages including Cantonese (`yue`). Choosing a language filters Smart Check and the Language-section side callout to compatible models. If the current model cannot transcribe the chosen language, the app warns and suggests compatible models instead of silently resetting the language, and generation waits until the project is set to Auto or a compatible model is selected.
 
 **Can it label speakers?**
-Only the English-only TDRZ model labels alternating Speaker 1 / Speaker 2 turns. Other runnable models are single-speaker, warn before generation and write every voice as Speaker 1.
+Only the English-only TDRZ model labels alternating Speaker 1 / Speaker 2 turns, and it is not full diarization or overlapping-voice separation. Other runnable models are single-speaker, warn before generation and write every voice as Speaker 1. Non-English language selections have no speaker-turn model because TDRZ is English-only.
 
 **How many models are included?**
-Two bundled: Whisper Small (465 MB) and Faster Whisper Small Q5_1 (181 MB). The catalogue lists 144, with 40 runnable and 104 preview-only.
+No speech weights are bundled. The catalogue lists 144, with 40 runnable and 104 preview-only; runnable models download on demand from Hugging Face (for example Whisper Small, 465 MB, or Faster Whisper Small Q5_1, 181 MB).
 
 **What does preview-only mean?**
-The entry is catalogued for discovery but has no bundled runtime, so it cannot be selected, downloaded as a runnable model or used for generation.
+The entry is catalogued for discovery but has no runtime in this build, so it cannot be selected, downloaded as a runnable model or used for generation.
 
 **What export formats are available?**
 Markdown, SRT, VTT, DOCX, DOC, TXT, JSON, CSV, TSV, HTML, LRC and RTF. There is no PDF export.
 
 **Can it export subtitles for video?**
-Yes: sidecar SRT and VTT with normalized, non-overlapping phrase cues. It does not burn captions into video.
+Yes: sidecar SRT and VTT with normalized, non-overlapping cues that follow the selected transcript detail (one word per cue, exactly N words per cue, or all words per time window). It does not burn captions into video.
 
 **Is ORASCRIBE free or open source?**
 ORASCRIBE is MIT licensed and the 1.0.0 release is freely downloadable from GitHub. The website source is public; the desktop application is distributed as Windows binaries and its application source is not in the website repository.
@@ -202,7 +217,7 @@ Open an issue at https://github.com/ORASCRIBE/orascribe.github.io/issues with ve
 - https://orascribe.github.io/ — overview, demo film, feature highlights, download cards and requirements.
 - https://orascribe.github.io/features/ — detailed capabilities, export table and limitations.
 - https://orascribe.github.io/offline-transcription-windows/ — what offline means, four-step workflow, supported files, requirements.
-- https://orascribe.github.io/models/ — bundled models, runnable versus preview, quantization, RAM guidance, TDRZ.
+- https://orascribe.github.io/models/ - on-demand model downloads, language-aware three-tier Smart Check, runnable versus preview, quantization, RAM guidance, language support, TDRZ.
 - https://orascribe.github.io/audio-to-srt/ — local subtitle workflow, cue normalization, export comparison and honest comparison with subtitle editors.
 - https://orascribe.github.io/install/ — installer and portable steps, requirements, SmartScreen, SHA-256, data locations, uninstall.
 - https://orascribe.github.io/faq/ — expanded FAQ.

@@ -155,10 +155,10 @@
       </nav>
       <p class="kicker"><span class="dot"></span>Download and installation</p>
       <h1 class="page-title">Install on Windows.<br><span class="accent">Keep it local.</span></h1>
-      <p class="page-lede">ORASCRIBE 1.0.0 is published as a per-user Windows installer and a portable ZIP. Both include the same app and the two bundled Whisper Small models.</p>
+      <p class="page-lede">ORASCRIBE 1.0.0 is published as a per-user Windows installer and a portable ZIP. Both contain the same app, docs and branding; speech models are downloaded on demand inside the app.</p>
       <div class="page-actions">
-        <a class="btn btn--forest" href="https://github.com/ORASCRIBE/orascribe.github.io/releases/latest/download/Orascribe-1.0.0-Setup.exe" rel="noopener"><span>Download installer (596 MB)</span></a>
-        <a class="btn btn--ghost" href="https://github.com/ORASCRIBE/orascribe.github.io/releases/latest/download/orascribe-1.0.0-windows-x64.zip" rel="noopener"><span>Download portable ZIP (611 MB)</span></a>
+        <a class="btn btn--forest" href="https://github.com/ORASCRIBE/orascribe.github.io/releases/latest/download/Orascribe-1.0.0-Setup.exe" rel="noopener"><span>Download installer (9.5 MB)</span></a>
+        <a class="btn btn--ghost" href="https://github.com/ORASCRIBE/orascribe.github.io/releases/latest/download/orascribe-1.0.0-windows-x64.zip" rel="noopener"><span>Download portable ZIP (9.5 MB)</span></a>
       </div>
       <div class="page-meta" aria-label="Page facts">
         <span>Version 1.0.0</span>
@@ -175,8 +175,8 @@
         <article class="prose">
       <div class="fact-grid" aria-label="Download facts">
         <div class="fact"><span class="fact-num">1.0.0</span><span class="fact-label">current release</span></div>
-        <div class="fact"><span class="fact-num">~665 MB</span><span class="fact-label">installed with models</span></div>
-        <div class="fact"><span class="fact-num">2</span><span class="fact-label">bundled Whisper models</span></div>
+        <div class="fact"><span class="fact-num">~19 MB</span><span class="fact-label">installed app size</span></div>
+        <div class="fact"><span class="fact-num">3</span><span class="fact-label">Smart Check tiers</span></div>
         <div class="fact"><span class="fact-num">0</span><span class="fact-label">admin rights required</span></div>
       </div>
 
@@ -185,12 +185,12 @@
         <table class="data">
           <thead><tr><th>Build</th><th>File</th><th>Best for</th><th>What it does</th></tr></thead>
           <tbody>
-            <tr><td>Windows installer</td><td><code>Orascribe-1.0.0-Setup.exe</code><br>596 MB</td><td>Most users</td><td>Installs for your Windows user to <code>%LOCALAPPDATA%\Programs\Orascribe</code>, adds a Start menu entry, optional desktop shortcut and an uninstall entry. No administrator prompt.</td></tr>
-            <tr><td>Portable ZIP</td><td><code>orascribe-1.0.0-windows-x64.zip</code><br>611 MB</td><td>USB drives, clean folders, no installer</td><td>Unzip and run <code>Orascribe.exe</code> with the <code>models</code> folder beside it. No install, no registry entries, no uninstaller; delete the folder to remove the app.</td></tr>
+            <tr><td>Windows installer</td><td><code>Orascribe-1.0.0-Setup.exe</code><br>9.5 MB</td><td>Most users</td><td>Installs for your Windows user to <code>%LOCALAPPDATA%\Programs\Orascribe</code>, adds a Start menu entry, optional desktop shortcut and an uninstall entry. No administrator prompt.</td></tr>
+            <tr><td>Portable ZIP</td><td><code>orascribe-1.0.0-windows-x64.zip</code><br>9.5 MB</td><td>USB drives, clean folders, no installer</td><td>Unzip and run <code>Orascribe.exe</code>. No install, no registry entries, no uninstaller; delete the folder to remove the app.</td></tr>
           </tbody>
         </table>
       </div>
-      <p>Both builds contain the same application and the same two bundled models: Whisper Small (<code>ggml-small.bin</code>, 465 MB) and Faster Whisper Small Q5_1 (<code>ggml-small-q5_1.bin</code>, 181 MB). No account is needed to download or run either one.</p>
+      <p>Both builds contain the same application, docs and branding. Speech weights are not included: Smart Check runs when the app starts without a runnable model and recommends three tiers that support your chosen language. Pick a model inside the app on first use; the download resumes if interrupted and is saved to <code>%LOCALAPPDATA%\Orascribe\models</code>. No account is needed to download or run anything. Upgrading from an older build removes its bundled <code>models</code> folder.</p>
 
       <h2 id="requirements">System requirements</h2>
       <div class="table-wrap">
@@ -200,9 +200,9 @@
             <tr><td>Windows</td><td>Windows 10 or Windows 11, 64-bit</td></tr>
             <tr><td>CPU</td><td>AVX2 and FMA (Intel Haswell 2013+ or AMD Excavator 2015+). ORASCRIBE checks this and explains the problem on unsupported CPUs.</td></tr>
             <tr><td>Inference</td><td>CPU-only in version 1.0.0; no GPU acceleration</td></tr>
-            <tr><td>Memory</td><td>Catalogue guidance: 1 GB for bundled Q5_1, 2 GB for bundled Whisper Small; larger models list up to 6 GB</td></tr>
-            <tr><td>Disk</td><td>About 665 MB installed with bundled models, plus space for projects, exports and any extra models</td></tr>
-            <tr><td>Network</td><td>Only needed to download the release and any optional extra model; bundled transcription works offline</td></tr>
+            <tr><td>Memory</td><td>Catalogue guidance ranges from 1 GB for the smallest models to 6 GB for the largest Whisper models; Smart Check recommends three tiers within your hardware that support your chosen language</td></tr>
+            <tr><td>Disk</td><td>About 19 MB for the installed app, plus the models you choose (31 MB to about 3 GB each) and space for projects and exports</td></tr>
+            <tr><td>Network</td><td>Needed to download the release and the models you choose; transcription works offline after a model is downloaded</td></tr>
           </tbody>
         </table>
       </div>
@@ -211,15 +211,15 @@
       <ol>
         <li>Download <a href="https://github.com/ORASCRIBE/orascribe.github.io/releases/latest/download/Orascribe-1.0.0-Setup.exe" rel="noopener"><code>Orascribe-1.0.0-Setup.exe</code></a>.</li>
         <li>Run the installer. No administrator rights are needed. The wizard shows the real destination before writing files: <code>%LOCALAPPDATA%\Programs\Orascribe</code>.</li>
-        <li>Let setup place the app, Start menu entry, optional desktop shortcut and uninstall entry. It writes about 665 MB, mostly the two bundled models.</li>
-        <li>Launch ORASCRIBE from the Start menu, create a project, add a recording and generate with a bundled model.</li>
+        <li>Let setup place the app, Start menu entry, optional desktop shortcut and uninstall entry. It writes about 19 MB.</li>
+        <li>Launch ORASCRIBE from the Start menu, create a project, add a recording and pick a language and model. Smart Check scans the PC at startup when no runnable model is installed and shows three language-compatible tiers; the model downloads once and works offline after that.</li>
       </ol>
 
       <h2 id="portable">Run the portable ZIP</h2>
       <ol>
         <li>Download <a href="https://github.com/ORASCRIBE/orascribe.github.io/releases/latest/download/orascribe-1.0.0-windows-x64.zip" rel="noopener"><code>orascribe-1.0.0-windows-x64.zip</code></a>.</li>
-        <li>Unzip it anywhere, including a USB drive. Keep <code>Orascribe.exe</code> and the <code>models</code> folder together.</li>
-        <li>Run <code>Orascribe.exe</code>. To remove the app, delete the folder; your projects and settings remain in <code>%LOCALAPPDATA%\Orascribe</code>.</li>
+        <li>Unzip it anywhere, including a USB drive and run <code>Orascribe.exe</code>. There is no <code>models</code> folder to move; choose a model inside the app on first use.</li>
+        <li>To remove the app, delete the folder; your projects, settings and downloaded models remain in <code>%LOCALAPPDATA%\Orascribe</code>.</li>
       </ol>
 
       <h2 id="verify">SmartScreen and SHA-256 verification</h2>
@@ -231,12 +231,12 @@ Get-FileHash .\orascribe-1.0.0-windows-x64.zip -Algorithm SHA256</code></pre>
         <table class="data">
           <thead><tr><th>Release file</th><th>Size</th><th>SHA-256</th></tr></thead>
           <tbody>
-            <tr><td>Orascribe-1.0.0-Setup.exe</td><td>624,620,095 bytes</td><td><code>c01f899932f7e5fbf2c85f00e240478df0b4633e635ec91edd1e932ccadf5820</code></td></tr>
-            <tr><td>orascribe-1.0.0-windows-x64.zip</td><td>641,019,674 bytes</td><td><code>d54f34260e3dc2628543303ee83ac7047e79b5168b33ce3805b3f299c542c194</code></td></tr>
+            <tr><td>Orascribe-1.0.0-Setup.exe</td><td>9,926,668 bytes</td><td><code>5ad35d868d5a75bf0d36dfe7ff63ffc6474f17bca9fdb21fb4898b5e51053efe</code></td></tr>
+            <tr><td>orascribe-1.0.0-windows-x64.zip</td><td>9,988,490 bytes</td><td><code>82b9c94abb2f57b78ef42697319a4222bd1a095f02b52f97ae66a09ced08b399</code></td></tr>
           </tbody>
         </table>
       </div>
-      <p>The same values are in <a href="https://github.com/ORASCRIBE/orascribe.github.io/releases/latest/download/SHA256SUMS.txt" rel="noopener"><code>SHA256SUMS.txt</code></a> on the release page. The hashes shown here were checked against the published release assets on 2026-12-16.</p>
+      <p>The same values are in <a href="https://github.com/ORASCRIBE/orascribe.github.io/releases/latest/download/SHA256SUMS.txt" rel="noopener"><code>SHA256SUMS.txt</code></a> on the release page. Verify the hash after downloading and before running the file.</p>
 
       <h2 id="data">Where files and data live</h2>
       <div class="table-wrap">

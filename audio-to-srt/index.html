@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Audio to SRT Offline — Video Subtitle Export | ORASCRIBE</title>
-<meta name="description" content="Turn audio or video into SRT or VTT subtitles offline on Windows with ORASCRIBE. Word-level timing, phrase-grouped cues and 12 local export formats.">
+<meta name="description" content="Turn audio or video into SRT or VTT subtitles offline on Windows with ORASCRIBE. Word-level timing, strict word-count or time-window cues and 12 local export formats.">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="theme-color" content="#f8faf7">
 <meta name="color-scheme" content="light">
@@ -12,7 +12,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ORASCRIBE">
 <meta property="og:title" content="Audio to SRT Offline — Video Subtitle Export | ORASCRIBE">
-<meta property="og:description" content="Turn audio or video into SRT or VTT subtitles offline on Windows with ORASCRIBE. Word-level timing, phrase-grouped cues and 12 local export formats.">
+<meta property="og:description" content="Turn audio or video into SRT or VTT subtitles offline on Windows with ORASCRIBE. Word-level timing, strict word-count or time-window cues and 12 local export formats.">
 <meta property="og:url" content="https://orascribe.github.io/audio-to-srt/">
 <meta property="og:image" content="https://orascribe.github.io/assets/img/og.png">
 <meta property="og:image:width" content="1200">
@@ -20,7 +20,7 @@
 <meta property="og:image:alt" content="ORASCRIBE — Every word, kept.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Audio to SRT Offline — Video Subtitle Export | ORASCRIBE">
-<meta name="twitter:description" content="Turn audio or video into SRT or VTT subtitles offline on Windows with ORASCRIBE. Word-level timing, phrase-grouped cues and 12 local export formats.">
+<meta name="twitter:description" content="Turn audio or video into SRT or VTT subtitles offline on Windows with ORASCRIBE. Word-level timing, strict word-count or time-window cues and 12 local export formats.">
 <meta name="twitter:image" content="https://orascribe.github.io/assets/img/og.png">
 <link rel="icon" href="/assets/img/orascribe-icon-256.png" type="image/png">
 <link rel="apple-touch-icon" href="/assets/img/orascribe-icon-256.png">
@@ -64,7 +64,7 @@
       "@id": "https://orascribe.github.io/audio-to-srt/#webpage",
       "url": "https://orascribe.github.io/audio-to-srt/",
       "name": "Audio to SRT Offline — Video Subtitle Export | ORASCRIBE",
-      "description": "Turn audio or video into SRT or VTT subtitles offline on Windows with ORASCRIBE. Word-level timing, phrase-grouped cues and 12 local export formats.",
+      "description": "Turn audio or video into SRT or VTT subtitles offline on Windows with ORASCRIBE. Word-level timing, strict word-count or time-window cues and 12 local export formats.",
       "isPartOf": {
         "@id": "https://orascribe.github.io/#website"
       },
@@ -181,11 +181,11 @@
 
       <h2 id="steps">Make an SRT file locally</h2>
       <ol>
-        <li><strong>Install ORASCRIBE.</strong> Use the per-user installer or unzip the portable build; both include Whisper Small and Faster Whisper Small Q5_1. See the <a href="/install/">install guide</a>.</li>
+        <li><strong>Install ORASCRIBE.</strong> Use the per-user installer or unzip the portable build; both contain the app and download models on demand inside the app. See the <a href="/install/">install guide</a>.</li>
         <li><strong>Create a project and add the audio or video file.</strong> ORASCRIBE decodes it locally and leaves the original untouched.</li>
-        <li><strong>Choose a runnable model.</strong> The bundled models support word-level timing and every export format. For two-speaker English recordings, the optional TDRZ model adds Speaker 1 / Speaker 2 turns.</li>
+        <li><strong>Choose a runnable model.</strong> Smart Check runs at startup when no runnable model is installed and on your first download, recommending three tiers that support your chosen language. Every runnable model supports word-level timing and every export format. For two-speaker English recordings, the optional TDRZ model adds Speaker 1 / Speaker 2 turns; it is English-only and not full diarization.</li>
         <li><strong>Transcribe on the CPU.</strong> Play back the result, click any word to seek and check the passages you care about.</li>
-        <li><strong>Export SRT or VTT.</strong> Both are generated from the same transcript and stay phrase-grouped for editors even when word-level timing is enabled.</li>
+        <li><strong>Export SRT or VTT.</strong> Both are generated from the same transcript and follow the selected detail: one word per cue, exactly N words per cue, or every word in each time window.</li>
       </ol>
       <figure class="screenshot">
         <img src="/assets/img/workspace-ready.webp" width="1440" height="920" alt="The ORASCRIBE workspace with a loaded recording, selected model and export format panel." loading="lazy" decoding="async">
@@ -193,7 +193,7 @@
       </figure>
 
       <h2 id="cues">How SRT and VTT cues are built</h2>
-      <p>Whisper produces token timestamps; ORASCRIBE merges those into per-word start and end times and builds subtitle cues from phrases. Exported SRT and VTT files are normalized for editors and players:</p>
+      <p>Whisper produces token timestamps; ORASCRIBE merges those into per-word start and end times, and the transcript detail setting decides how words become subtitle cues. Word-level puts one word per cue; grouped by N words puts exactly N words per cue, with only the final group shorter; a time window puts every word whose start falls in that window into one cue and skips empty windows. Exported SRT and VTT files are normalized for editors and players:</p>
       <ul>
         <li>Sequential cue numbering.</li>
         <li>Non-overlapping, monotonic cue times with a minimum one-millisecond duration.</li>
@@ -201,7 +201,7 @@
         <li>CRLF line endings for SRT, collapsed whitespace and escaped VTT markup.</li>
         <li>Word-boundary line wrapping, and no overlap when a word crosses a time-window boundary.</li>
       </ul>
-      <p>Those rules matter when a file is opened in a subtitle editor or uploaded to a video platform: the cue sheet is clean before any manual timing pass. If you need per-word data instead of subtitle phrases, Markdown, CSV, TSV, DOCX, DOC and HTML can write one row per word.</p>
+      <p>Those rules matter when a file is opened in a subtitle editor or uploaded to a video platform: the cue sheet is clean before any manual timing pass. Choose Word-level (or Per 1 word) when you need one numbered cue per word; Markdown and DOCX tables and CSV/TSV rows also list one word per line. JSON always includes the full per-word array plus cues built from the selected detail.</p>
 
       <h2 id="inputs">Input formats for subtitle work</h2>
       <p>ORASCRIBE decodes WAV, MP3, FLAC, OGG Vorbis, M4A/AAC/ALAC, MP4, MOV, WebM, MKV, AIFF and CAF natively. Opus, WMA, AMR and APE work through FFmpeg when it is on <code>PATH</code>. That covers common video containers such as MP4, MOV, WebM and MKV for their audio track.</p>
@@ -212,12 +212,12 @@
         <table class="data">
           <thead><tr><th>Format</th><th>Best for</th><th>Shape</th></tr></thead>
           <tbody>
-            <tr><td>SRT</td><td>Editors, players, YouTube and most subtitle tools</td><td>Phrase-grouped SubRip cues with CRLF line endings</td></tr>
-            <tr><td>VTT</td><td>HTML5 video and web players</td><td>Phrase-grouped WebVTT cues with escaped markup</td></tr>
-            <tr><td>Markdown</td><td>Review, notes and documentation</td><td>One row per word at word level: Start | Word | End</td></tr>
-            <tr><td>DOCX / DOC</td><td>Word processors and client delivery</td><td>Per-word rows or timed paragraphs; DOCX adds Speaker when available</td></tr>
-            <tr><td>CSV / TSV / JSON</td><td>Spreadsheets, scripts and structured data</td><td>Per-word timings at word level</td></tr>
-            <tr><td>TXT / HTML / LRC / RTF</td><td>Plain text, web pages, lyrics and rich text</td><td>Timed or plain transcript</td></tr>
+            <tr><td>SRT</td><td>Editors, players, YouTube and most subtitle tools</td><td>One SubRip cue per selected word, N-word group or time window, with CRLF line endings and normalized timings</td></tr>
+            <tr><td>VTT</td><td>HTML5 video and web players</td><td>WebVTT cues with the same detail, escaped markup and normalized timings</td></tr>
+            <tr><td>Markdown</td><td>Review, notes and documentation</td><td>Word-level: one row per word (Start | Word | End); other detail: timed blocks</td></tr>
+            <tr><td>DOCX / DOC</td><td>Word processors and client delivery</td><td>Word-level: per-word table (DOCX) or word spans (DOC); other detail: one timed paragraph or block per cue; DOCX adds Speaker when available</td></tr>
+            <tr><td>CSV / TSV / JSON</td><td>Spreadsheets, scripts and structured data</td><td>CSV and TSV list per-word rows at word level and one row per cue otherwise; JSON carries the full word array plus selected cues</td></tr>
+            <tr><td>TXT / HTML / LRC / RTF</td><td>Plain text, web pages, lyrics and rich text</td><td>One timed entry per cue; HTML uses per-word spans at word level</td></tr>
           </tbody>
         </table>
       </div>
@@ -260,7 +260,7 @@
       <a href="/models/">
         <span class="mono">Guide</span>
         <strong>Choose a local Whisper model</strong>
-        <span>Bundled models, quantization and TDRZ speaker turns.</span>
+        <span>On-demand downloads, quantization and TDRZ speaker turns.</span>
       </a>
       <a href="/install/">
         <span class="mono">Install</span>

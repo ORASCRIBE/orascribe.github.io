@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Whisper Models for Windows — Local Model Guide | ORASCRIBE</title>
-<meta name="description" content="How ORASCRIBE's local model library works on Windows: 144 catalogued Whisper and preview models, 40 runnable, bundled models, quantization and CPU RAM guidance.">
+<meta name="description" content="How ORASCRIBE's local model library works on Windows: 144 catalogued Whisper and preview models, 40 runnable, on-demand downloads, quantization and CPU RAM guidance.">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="theme-color" content="#f8faf7">
 <meta name="color-scheme" content="light">
@@ -12,7 +12,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ORASCRIBE">
 <meta property="og:title" content="Whisper Models for Windows — Local Model Guide | ORASCRIBE">
-<meta property="og:description" content="How ORASCRIBE's local model library works on Windows: 144 catalogued Whisper and preview models, 40 runnable, bundled models, quantization and CPU RAM guidance.">
+<meta property="og:description" content="How ORASCRIBE's local model library works on Windows: 144 catalogued Whisper and preview models, 40 runnable, on-demand downloads, quantization and CPU RAM guidance.">
 <meta property="og:url" content="https://orascribe.github.io/models/">
 <meta property="og:image" content="https://orascribe.github.io/assets/img/og.png">
 <meta property="og:image:width" content="1200">
@@ -20,7 +20,7 @@
 <meta property="og:image:alt" content="ORASCRIBE — Every word, kept.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Whisper Models for Windows — Local Model Guide | ORASCRIBE">
-<meta name="twitter:description" content="How ORASCRIBE's local model library works on Windows: 144 catalogued Whisper and preview models, 40 runnable, bundled models, quantization and CPU RAM guidance.">
+<meta name="twitter:description" content="How ORASCRIBE's local model library works on Windows: 144 catalogued Whisper and preview models, 40 runnable, on-demand downloads, quantization and CPU RAM guidance.">
 <meta name="twitter:image" content="https://orascribe.github.io/assets/img/og.png">
 <link rel="icon" href="/assets/img/orascribe-icon-256.png" type="image/png">
 <link rel="apple-touch-icon" href="/assets/img/orascribe-icon-256.png">
@@ -64,7 +64,7 @@
       "@id": "https://orascribe.github.io/models/#webpage",
       "url": "https://orascribe.github.io/models/",
       "name": "Whisper Models for Windows — Local Model Guide | ORASCRIBE",
-      "description": "How ORASCRIBE's local model library works on Windows: 144 catalogued Whisper and preview models, 40 runnable, bundled models, quantization and CPU RAM guidance.",
+      "description": "How ORASCRIBE's local model library works on Windows: 144 catalogued Whisper and preview models, 40 runnable, on-demand downloads, quantization and CPU RAM guidance.",
       "isPartOf": {
         "@id": "https://orascribe.github.io/#website"
       },
@@ -157,7 +157,7 @@
       <h1 class="page-title">144 models in the<br><span class="accent">catalogue.</span></h1>
       <p class="page-lede">ORASCRIBE runs Whisper on the CPU through whisper.cpp and keeps a wider catalogue for discovery. The library separates what can transcribe today from what is only a preview — and tells you before a job starts.</p>
       <div class="page-actions">
-        <a class="btn btn--forest" href="/#download"><span>Download with models included</span></a>
+        <a class="btn btn--forest" href="/#download"><span>Download for Windows</span></a>
         <a class="btn btn--ghost" href="/faq/"><span>Read the FAQ</span></a>
       </div>
       <div class="page-meta" aria-label="Page facts">
@@ -176,28 +176,24 @@
         <div class="fact"><span class="fact-num">144</span><span class="fact-label">catalogued repositories</span></div>
         <div class="fact"><span class="fact-num">40</span><span class="fact-label">runnable in this build</span></div>
         <div class="fact"><span class="fact-num">104</span><span class="fact-label">preview-only entries</span></div>
-        <div class="fact"><span class="fact-num">2</span><span class="fact-label">bundled with the app</span></div>
+        <div class="fact"><span class="fact-num">3</span><span class="fact-label">Smart Check tiers</span></div>
       </div>
 
-      <h2 id="bundled">What ships in the download</h2>
-      <p>Both the installer and the portable ZIP include two runnable models, so you can transcribe immediately after installation without another download.</p>
-      <div class="table-wrap">
-        <table class="data">
-          <thead><tr><th>File</th><th>Model</th><th>Download size</th><th>Languages</th><th>Speakers</th><th>Word timing</th><th>RAM guidance</th></tr></thead>
-          <tbody>
-            <tr><td><code>ggml-small.bin</code></td><td>Whisper Small</td><td>465 MB</td><td>99</td><td>Single</td><td>Yes</td><td>2 GB</td></tr>
-            <tr><td><code>ggml-small-q5_1.bin</code></td><td>Faster Whisper Small (Q5_1)</td><td>181 MB</td><td>99</td><td>Single</td><td>Yes</td><td>1 GB</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <p>Both support word-level start and end timestamps, every grouping option and all twelve export formats. RAM figures are the catalogue's working estimates, not hard limits; larger models list 2–6 GB.</p>
+      <h2 id="on-demand">Models are downloaded on demand</h2>
+      <p>Neither the installer nor the portable ZIP includes speech weights, so the download stays small. Smart Check scans the CPU and RAM at startup when no runnable model is installed and the first time you pick a model, showing three language-compatible recommendations alongside it:</p>
+      <ul>
+        <li><strong>Highest tier</strong> - the heaviest, most capable model that supports the chosen language and that the machine can run reliably.</li>
+        <li><strong>Best balance</strong> - the best accuracy-to-speed trade-off among models that support the chosen language.</li>
+        <li><strong>Fastest</strong> - the quickest runnable model that supports the chosen language.</li>
+      </ul>
+      <p>Picks follow the selected language (or all runnable models when set to Auto-detect). If a language has only a few supporting checkpoints, such as Cantonese, every pick still supports that language and any pick beyond detected RAM is flagged as needing more RAM rather than replaced by an incompatible model. Choose one of the three or the model you opened. Downloads come from Hugging Face with no token or account, resume after interruption and are saved to <code>%LOCALAPPDATA%\Orascribe\models</code>. Once downloaded, transcription works offline. Every runnable model supports word-level start and end timestamps, every transcript detail option and all twelve export formats; RAM figures are the catalogue's working estimates, not hard limits.</p>
 
       <h2 id="runnable">Runnable versus preview</h2>
       <p>ORASCRIBE ships one inference runtime: <code>whisper.cpp</code> through <code>whisper-rs</code>. A model is runnable only when its weights are GGML/GGUF and the runtime can load them. That covers 40 catalogue entries: full-precision Whisper models, Faster Whisper quantizations, Distil models, Large v3 Turbo and the English-only TDRZ checkpoint.</p>
-      <p>The other 104 entries are real repositories kept for discovery, grouped by the adapter they would need — for example ONNX or external engines such as Cohere Transcribe, Parakeet, PyAnnote, Nemotron and Qwen3-ASR. Because no runtime for them is bundled, the app labels them <strong>“Preview only - cannot transcribe in this build.”</strong> They cannot be selected, downloaded as runnable models or used for generation.</p>
+      <p>The other 104 entries are real repositories kept for discovery, grouped by the adapter they would need — for example ONNX or external engines such as Cohere Transcribe, Parakeet, PyAnnote, Nemotron and Qwen3-ASR. Because this build has no runtime for them, the app labels them <strong>“Preview only - cannot transcribe in this build.”</strong> They cannot be selected, downloaded as runnable models or used for generation.</p>
 
       <h2 id="choosing">How to choose a model on a CPU</h2>
-      <p>Open Smart Check to let ORASCRIBE probe CPU, RAM and GPU and recommend models that fit the machine. The GPU reading informs the recommendation; inference itself is CPU-only in version 1.0.0, so a GPU does not speed up transcription here. If you would rather choose manually, the catalogue table gives download sizes and RAM guidance.</p>
+      <p>Open Smart Check to let ORASCRIBE probe CPU, RAM and GPU and recommend three language-compatible models: the heaviest, most capable model the machine can run reliably, the best balance of accuracy and speed, and the fastest runnable model. Smart Check also runs automatically when the app starts with no runnable model installed and on your first model download. Choosing a language in the Language section triggers Smart Check and filters the three picks and the side callout to models that support that language. The GPU reading informs the recommendation; inference itself is CPU-only in version 1.0.0, so a GPU does not speed up transcription here. If you would rather choose manually, the catalogue table gives download sizes and RAM guidance.</p>
       <div class="table-wrap">
         <table class="data">
           <thead><tr><th>Family</th><th>Full-precision GGML</th><th>Quantized options</th><th>Catalogue RAM guidance</th></tr></thead>
@@ -211,26 +207,35 @@
           </tbody>
         </table>
       </div>
-      <p>Bigger families generally need more memory and more CPU time. Start with a bundled model to confirm the workflow on a real recording, then move up only if the machine has headroom. Many other quantized Distil and Large entries are listed in the in-app library with their exact sizes.</p>
+      <p>Bigger families generally need more memory and more CPU time. Start with a smaller model such as Tiny, Base or Faster Whisper Small Q5_1 to confirm the workflow on a real recording, then move up only if the machine has headroom. Many other quantized Distil and Large entries are listed in the in-app library with their exact sizes.</p>
 
       <h2 id="quantized">Quantized models do not lose word timing</h2>
-      <p><code>ggml-small-q5_1.bin</code> is Whisper Small with 5-bit quantized weights, loaded through the same <code>whisper.cpp</code> path as the full-precision file. It still produces token timestamps, so word-level Markdown, per-word CSV and TSV rows, every grouping option and all twelve export formats behave the same way. Its trade-offs are weight size and a small accuracy difference; there is no feature loss, and it is still single-speaker.</p>
+      <p><code>ggml-small-q5_1.bin</code> is Whisper Small with 5-bit quantized weights, loaded through the same <code>whisper.cpp</code> path as the full-precision file. It still produces token timestamps, so word-level Markdown, per-word CSV and TSV rows, every transcript detail option and all twelve export formats behave the same way. Its trade-offs are weight size and a small accuracy difference; there is no feature loss, and it is still single-speaker.</p>
+
+      <h2 id="languages">Language selection and support</h2>
+      <p>The Language section defaults to Auto-detect and lets you choose any of 100 Whisper languages from an embedded dataset. Choosing a language persists it, starts Smart Check if it has not run yet, and filters the three recommendations and the side callout to models that support the language. Your language choice is never silently reset: if the current model cannot transcribe it, the Language section shows a warning and compatible alternatives, Smart Check explains the mismatch, and generation stops with an explanation until the project is set to Auto or a compatible model is selected.</p>
+      <ul>
+        <li><strong>English only</strong> - <code>.en</code> Whisper models, Distil-Whisper models and TDRZ.</li>
+        <li><strong>99 languages</strong> - Whisper Tiny, Base, Small and Medium, Large v1/v2 and their Faster Whisper builds.</li>
+        <li><strong>100 languages</strong> - Whisper Large v3, Large v3 Turbo and their Faster Whisper builds, adding Cantonese (<code>yue</code>).</li>
+      </ul>
 
       <h2 id="speakers">Speaker turns: TDRZ only</h2>
-      <p>The English-only TDRZ model (<code>ggml-small.en-tdrz.bin</code>, 465 MB, 2 GB RAM guidance) marks alternating speakers as Speaker 1 and Speaker 2. It is useful for two-person interviews and similar recordings, but it is not full diarization and does not claim to label more than two alternating turns.</p>
-      <p>Every other runnable model is single-speaker. ORASCRIBE shows that limit in the picker, sidebar and ready screen and writes every voice as Speaker 1 instead of inventing labels.</p>
+      <p>The English-only TDRZ model (<code>ggml-small.en-tdrz.bin</code>, 465 MB, 2 GB RAM guidance) marks alternating speakers as Speaker 1 and Speaker 2. It is useful for two-person interviews and similar recordings, but it is not full diarization, does not separate overlapping voices and does not claim to label more than two alternating turns.</p>
+      <p>Every other runnable model is single-speaker. ORASCRIBE shows that limit in the picker, sidebar and ready screen and writes every voice as Speaker 1 instead of inventing labels. Non-English language selections exclude TDRZ, so every model offered for those languages is single-speaker and the interface says so.</p>
 
       <h2 id="downloads">Where downloads come from</h2>
-      <p>Additional runnable models are downloaded from Hugging Face when you start the transfer. No token, login or account is required, and HTTP transfers resume after interruption. The network is not used for transcription, analytics or anything else. Downloads are stored in <code>%LOCALAPPDATA%\Orascribe\models</code>; see <a href="/privacy/">Privacy</a> for the data handling details.</p>
+      <p>Runnable models are downloaded from Hugging Face when you start the transfer. No token, login or account is required, and HTTP transfers resume after interruption. The network is not used for transcription, analytics or anything else. Downloads are stored in <code>%LOCALAPPDATA%\Orascribe\models</code>; see <a href="/privacy/">Privacy</a> for the data handling details.</p>
       <p>Preview architectures have no runtime in this build and no GPU inference path exists. <a href="/features/">See all features</a> or <a href="/faq/">check the FAQ</a> for the remaining limits.</p>
         </article>
         <aside class="section-toc" aria-label="On this page">
         <p class="mono">On this page</p>
         <ol>
-          <li><a href="#bundled">What ships in the download</a></li>
+          <li><a href="#on-demand">Models download on demand</a></li>
           <li><a href="#runnable">Runnable versus preview</a></li>
           <li><a href="#choosing">Choosing a model</a></li>
           <li><a href="#quantized">Quantized models</a></li>
+          <li><a href="#languages">Language selection</a></li>
           <li><a href="#speakers">TDRZ and speakers</a></li>
           <li><a href="#downloads">Where downloads come from</a></li>
         </ol>
@@ -238,8 +243,8 @@
       </div>
       <section class="page-cta" aria-label="Download ORASCRIBE">
       <div>
-        <h2>Two models are already in the box.</h2>
-        <p>Whisper Small and Faster Whisper Small Q5_1 ship with the Windows download, ready for offline transcription.</p>
+        <h2>Pick the model that fits your PC.</h2>
+        <p>Smart Check recommends three tiers for your language at startup and on your first download. Weights download once into <code>%LOCALAPPDATA%\\Orascribe</code> and work offline after that.</p>
       </div>
       <div class="page-actions" style="margin-top:0">
         <a class="btn btn--paper" href="/#download"><span>Download ORASCRIBE 1.0.0</span></a>

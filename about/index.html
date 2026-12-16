@@ -179,7 +179,7 @@
       <h2 id="built">How it is built</h2>
       <p>ORASCRIBE is written in Rust. The interface uses <code>egui</code>/<code>eframe</code>; transcription runs through <code>whisper.cpp</code> via <code>whisper-rs</code>; audio decoding uses Symphonia with an FFmpeg fallback for containers it does not cover. There is no Electron shell and no embedded browser runtime.</p>
       <ul>
-        <li><strong>Local models.</strong> Two Whisper Small models ship with the app; 40 catalogue entries are runnable in version 1.0.0.</li>
+        <li><strong>Local models.</strong> Speech weights are downloaded on demand; 40 catalogue entries are runnable in version 1.0.0, with 104 preview-only. Smart Check recommends three language-compatible tiers when the app starts without a runnable model and on the first download.</li>
         <li><strong>CPU inference.</strong> Release builds require AVX2 and FMA and perform all inference on the CPU.</li>
         <li><strong>Word timing.</strong> Token timestamps become per-word start and end times that drive click-to-seek playback and export rows.</li>
         <li><strong>Honest labels.</strong> Preview models cannot be selected, single-speaker models warn before generation and TDRZ is described as two-speaker turn detection, not full diarization.</li>
@@ -187,10 +187,10 @@
 
       <h2 id="public">What is public</h2>
       <p>The website source, including this page, the launch film and the downloadable builds' documentation, is public in the <a href="https://github.com/ORASCRIBE/orascribe.github.io" rel="noopener">ORASCRIBE/orascribe.github.io</a> repository under the MIT license. Release binaries are published on the repository's <a href="https://github.com/ORASCRIBE/orascribe.github.io/releases" rel="noopener">GitHub Releases</a> page, also under the MIT license.</p>
-      <p>The desktop application is distributed as Windows release binaries. Its application source code is not part of the public website repository. In short: the site is open source, and the app is MIT-licensed freeware distributed through releases.</p>
+      <p>The desktop application is distributed as Windows release binaries under the MIT license and is free to download and use. Its application source is maintained separately from the public website repository.</p>
 
       <h2 id="release">Release 1.0.0</h2>
-      <p>The first public release was published on 16 December 2026 for Windows 10 and 11 x64. It introduced the native studio, two bundled models, word-level timing, Smart Check, the 144-entry model catalogue, twelve export formats, two-speaker TDRZ turns, a per-user installer and a portable ZIP. Read the <a href="/changelog/">1.0.0 changelog</a> for the full release summary and known limits.</p>
+      <p>The first public release was published on 16 December 2026 for Windows 10 and 11 x64. The current 1.0.0 build includes the native studio, on-demand model downloads with language-aware three-tier Smart Check, a 100-language selector with honest language and speaker support metadata, strict word-level and grouped transcript detail, background transcription, the 144-entry model catalogue, twelve export formats, two-speaker English TDRZ turns, a per-user installer and a portable ZIP. Read the <a href="/changelog/">1.0.0 changelog</a> for the release summary and known limits.</p>
 
       <h2 id="maintainer">Maintainer and contact</h2>
       <p>ORASCRIBE is published under the <a href="https://github.com/ORASCRIBE" rel="noopener">ORASCRIBE GitHub organization</a>. The maintainer profile linked in the footer is <a href="https://github.com/ohidurORA" rel="noopener">ohidurORA</a>. There is no hosted support portal or account system; bug reports and feature requests go through the <a href="https://github.com/ORASCRIBE/orascribe.github.io/issues" rel="noopener">public issue tracker</a>.</p>
@@ -210,7 +210,7 @@
       <section class="page-cta" aria-label="Download ORASCRIBE">
       <div>
         <h2>Try the local route.</h2>
-        <p>Download ORASCRIBE 1.0.0 for Windows, with both bundled models and no account required.</p>
+        <p>Download ORASCRIBE 1.0.0 for Windows, with Smart Check model recommendations and no account required.</p>
       </div>
       <div class="page-actions" style="margin-top:0">
         <a class="btn btn--paper" href="/#download"><span>Download ORASCRIBE 1.0.0</span></a>
@@ -221,7 +221,7 @@
       <a href="/changelog/">
         <span class="mono">Changelog</span>
         <strong>Release 1.0.0 notes</strong>
-        <span>What shipped in the first public build.</span>
+        <span>What shipped in the 1.0.0 build.</span>
       </a>
       <a href="/privacy/">
         <span class="mono">Privacy</span>

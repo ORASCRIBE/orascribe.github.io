@@ -155,7 +155,7 @@
       </nav>
       <p class="kicker"><span class="dot"></span>Changelog</p>
       <h1 class="page-title">Release notes.<br><span class="accent">Version 1.0.0.</span></h1>
-      <p class="page-lede">The first public ORASCRIBE release was published on 16 December 2026. Here is what shipped in 1.0.0, kept in step with the desktop app's changelog.</p>
+      <p class="page-lede">The first public ORASCRIBE release was published on 16 December 2026. Here is what the current 1.0.0 build includes, kept in step with the desktop app's changelog.</p>
       <div class="page-actions">
         <a class="btn btn--forest" href="/#download"><span>Download 1.0.0</span></a>
         <a class="btn btn--ghost" href="https://github.com/ORASCRIBE/orascribe.github.io/releases/tag/v1.0.0" rel="noopener"><span>GitHub release</span></a>
@@ -173,40 +173,43 @@
       <div class="page-layout">
         <article class="prose">
       <h2 id="application">1.0.0 — 16 December 2026</h2>
-      <p>First public release: a Windows x64 desktop build with CPU inference, two bundled speech models and a local project workflow.</p>
+      <p>First public release: a Windows x64 desktop build with CPU inference, on-demand speech models and a local project workflow.</p>
       <h3>Application</h3>
       <ul>
         <li><strong>Native desktop studio.</strong> An <code>egui</code>/<code>eframe</code> application with launcher, project workspace, transcript and cue views, live word highlighting and native playback with speed presets.</li>
         <li><strong>Local Whisper transcription.</strong> <code>whisper.cpp</code> through <code>whisper-rs</code>, with the token stream merged into per-word start and end times.</li>
-        <li><strong>Two bundled models.</strong> Whisper Small (<code>ggml-small.bin</code>) and Faster Whisper Small Q5_1 (<code>ggml-small-q5_1.bin</code>).</li>
+        <li><strong>Models downloaded on demand.</strong> No speech weights ship with the app. Choose a model inside the app on first use; it downloads once into <code>%LOCALAPPDATA%\Orascribe\models</code> and works offline after that.</li>
         <li><strong>Model library.</strong> 144 catalogued repositories, 40 runnable in this build, resumable Hugging Face downloads without a token or account.</li>
-        <li><strong>Smart Check.</strong> CPU, RAM and GPU probing with hardware-aware model recommendations; inference remains CPU-only.</li>
-        <li><strong>Granularity.</strong> Word-level timing and grouping by seconds, minutes, hours or word count.</li>
+        <li><strong>Smart Check.</strong> CPU, RAM and GPU probing with three language-compatible recommendations: the heaviest, most capable model the machine can run reliably, best balance of accuracy and speed, and fastest runnable model. The scan runs automatically at startup when no runnable model is installed and on the first model download; inference remains CPU-only.</li>
+        <li><strong>Language selection.</strong> Auto-detect is the default, and the Language section offers any of 100 Whisper languages from an embedded dataset. Choosing a language filters Smart Check and the side callout to supporting models; a model/language mismatch shows a warning and compatible alternatives instead of silently resetting the language, and generation waits until the project is set to Auto or a compatible model is selected.</li>
+        <li><strong>Strict transcript detail.</strong> Word-level keeps one word per cue and export line, grouped by N words keeps exactly N words per line (shorter final group), and time windows keep all words whose start falls in each window. Cues and every export follow the selection.</li>
+        <li><strong>Background transcription.</strong> Switching projects or returning to the launcher does not cancel a running transcript; a second job queues until the active model unloads. Closing the window unloads models and playback.</li>
         <li><strong>Twelve exports.</strong> Markdown, SRT, VTT, DOCX, DOC, TXT, JSON, CSV, TSV, HTML, LRC and RTF.</li>
-        <li><strong>Speaker turns.</strong> Two-speaker alternating turns through the English-only TDRZ model.</li>
+        <li><strong>Speaker turns.</strong> Two-speaker alternating turns through the English-only TDRZ model; not full diarization.</li>
         <li><strong>Headless self-test.</strong> <code>--selftest</code> decodes audio, transcribes, validates expected words and writes every export format.</li>
         <li><strong>Branding.</strong> The Windows executable embeds the ORASCRIBE icon plus product, version and copyright metadata.</li>
       </ul>
 
       <h2 id="packaging">Packaging and installer</h2>
       <ul>
-        <li><strong>Portable build.</strong> A ZIP containing the app, both bundled models, documentation and the icon assets.</li>
-        <li><strong>Per-user installer.</strong> Built with Inno Setup; writes to <code>%LOCALAPPDATA%\Programs\Orascribe</code>, needs no administrator rights, creates Start menu entries and registers an uninstaller in Settings &gt; Apps.</li>
+        <li><strong>Portable build.</strong> A compact ZIP (about 9.5 MB) containing the app, documentation and icon assets; speech models are not included.</li>
+        <li><strong>Per-user installer.</strong> Built with Inno Setup; writes to <code>%LOCALAPPDATA%\Programs\Orascribe</code>, needs no administrator rights, creates Start menu entries and registers an uninstaller in Settings &gt; Apps. Upgrading removes the old bundled <code>models</code> folder.</li>
         <li><strong>Separate user data.</strong> Projects, downloaded models and settings live in <code>%LOCALAPPDATA%\Orascribe</code>, outside the install folder, so upgrades and uninstalls do not remove transcripts.</li>
       </ul>
 
-      <h2 id="fixed">Fixes included in 1.0.0</h2>
+      <h2 id="fixed">Fixes and updates in this build</h2>
       <ul>
-        <li>Audio selection is shared between the sidebar card and main canvas, and the canvas distinguishes no audio, decoding and audio-ready states.</li>
-        <li>Replacing audio in a draft or cancelled project clears the stale transcript instead of showing old text over new audio.</li>
-        <li>Word-level Markdown writes one row per word (<code>Start | Word | End</code>) and agrees with the grouped “1 word” option; CSV, TSV, DOCX, HTML and DOC use the same per-word decision.</li>
-        <li>DOCX word-level export writes a one-row-per-word table and includes Speaker when the transcript is diarized.</li>
-        <li>Granularity labels read naturally, such as <code>Per 1 word</code>, <code>Per 5 words</code> and <code>Per 5 seconds</code>.</li>
-        <li>SRT and VTT output is normalized for editors: sequential numbering, non-overlapping monotonic times, one-millisecond minimum duration, media-bounded timings, CRLF for SRT, collapsed whitespace, escaped VTT markup and word-boundary line wrapping.</li>
-        <li>Time-window grouping prevents a word crossing a boundary from overlapping the next cue.</li>
-        <li>Model capabilities are explicit: word detail, language hints and speaker promises are gated per model, and saved projects are repaired on open with an explanation.</li>
-        <li>Preview architectures cannot be selected, downloaded as runnable models or used for generation.</li>
-        <li>Single-speaker warnings explain that every voice becomes Speaker 1.</li>
+        <li>Transcript detail is strict across the cue list and every export: one word per cue and line at word level, exactly N words per line for grouped word counts, and all words per time window for grouped intervals, skipping empty windows.</li>
+        <li>SRT and VTT cues remain normalized for editors: sequential numbering, non-overlapping monotonic times, one-millisecond minimum duration, media-bounded timings, CRLF for SRT, collapsed whitespace, escaped VTT markup and word-boundary line wrapping.</li>
+        <li>Transcription continues in the background when switching projects or returning to the launcher; a second job waits as Queued until the active model finishes and unloads.</li>
+        <li>Only one speech model stays resident at a time, and closing the app cancels and joins jobs, drops model weights and releases playback.</li>
+        <li>Speech models are no longer bundled; packaging strips stale model folders and the installer removes the old bundled models folder on upgrade.</li>
+        <li>Smart Check returns three distinct runnable models in the Highest tier, Best balance and Fastest categories, filtered to the active language, and runs automatically at startup when no runnable model is installed and on the first model download. Picks that exceed detected RAM for a language with few supporting checkpoints are flagged as needing more RAM.</li>
+        <li>Model language metadata is accurate: English-only <code>.en</code>, Distil-Whisper and TDRZ builds; 99-language Whisper families; 100-language Large v3 and v3 Turbo builds including Cantonese (<code>yue</code>). Choosing a language no longer silently falls back to English when the selected or saved model does not support it; the mismatch is explained and compatible models are suggested. TDRZ is described as English-only alternating Speaker 1 / Speaker 2 turns, not full diarization.</li>
+        <li>The Windows installer sets <code>RedirectionGuard=no</code> for Inno Setup 6.7+, so creating the desktop shortcut on junctioned or redirected Desktop folders no longer fails with <code>0x800701C0</code> ("untrusted mount point").</li>
+        <li>Audio selection is shared between the sidebar card and main canvas, replacing audio clears stale transcripts, and model capabilities are gated per model with saved projects repaired on open.</li>
+        <li>DOCX word-level export writes a one-row-per-word table and includes Speaker when the transcript is diarized; Markdown, CSV, TSV, DOC and HTML follow the selected detail.</li>
+        <li>Preview architectures cannot be selected, downloaded as runnable models or used for generation; single-speaker warnings explain that every voice becomes Speaker 1.</li>
         <li>Release builds enable AVX2 and FMA, with a runtime guard that explains unsupported CPUs instead of crashing.</li>
       </ul>
 
@@ -214,6 +217,7 @@
       <ul>
         <li>Windows 10 and 11 x64 only; no macOS, Linux or ARM build.</li>
         <li>CPU-only inference; no GPU acceleration.</li>
+        <li>Speech models are not bundled; first use needs a network connection to download the model you choose.</li>
         <li>No live dictation or microphone recording.</li>
         <li>Speaker labels are limited to the English-only TDRZ model's alternating Speaker 1 / Speaker 2 turns; not full diarization.</li>
         <li>104 catalogue entries are preview-only and cannot run in this build.</li>
@@ -238,7 +242,7 @@
       <section class="page-cta" aria-label="Download ORASCRIBE">
       <div>
         <h2>Install version 1.0.0.</h2>
-        <p>Windows 10 or 11, 64-bit. Both bundled models, word-level timing and twelve exports are included.</p>
+        <p>Windows 10 or 11, 64-bit. On-demand models, strict word-level timing and twelve exports are included.</p>
       </div>
       <div class="page-actions" style="margin-top:0">
         <a class="btn btn--paper" href="/#download"><span>Download ORASCRIBE 1.0.0</span></a>

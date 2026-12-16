@@ -188,8 +188,8 @@
       <ul>
         <li><strong>Click-to-seek playback.</strong> Click a word to jump the native player to it; the active word highlights as playback follows along.</li>
         <li><strong>Speed presets.</strong> Slow a passage down or move through it faster without leaving the project.</li>
-        <li><strong>Custom grouping.</strong> Group the transcript by seconds, minutes, hours or word count when a different reading shape is needed.</li>
-        <li><strong>Editor-friendly subtitles.</strong> SRT and VTT remain phrase-grouped even when the transcript is displayed at word level.</li>
+        <li><strong>Strict transcript detail.</strong> Choose one word per line, exactly N words per line or all words in each time window. The cue list and every export follow that choice without hidden regrouping.</li>
+        <li><strong>Editor-friendly subtitles.</strong> SRT and VTT use the same word-level, word-count or time-window detail, with sequential numbering and normalized, non-overlapping timings.</li>
       </ul>
       <figure class="screenshot">
         <img src="/assets/img/cues.webp" width="1440" height="920" alt="The ORASCRIBE transcript view with word-level timestamps, an active cue and the export panel." loading="lazy" decoding="async">
@@ -197,46 +197,48 @@
       </figure>
 
       <h2 id="models">A model library that tells the truth</h2>
-      <p>The library catalogues 144 models. Forty are runnable in this build as GGML weights loaded by <code>whisper.cpp</code>; the other 104 are catalogued previews without a bundled runtime. Preview models cannot be selected for transcription, downloaded as runnable models or promised features they cannot produce.</p>
+      <p>The library catalogues 144 models. Forty are runnable in this build as GGML weights loaded by <code>whisper.cpp</code>; the other 104 are catalogued previews with no runtime in this build. Preview models cannot be selected for transcription, downloaded as runnable models or promised features they cannot produce.</p>
       <ul>
-        <li><strong>Two bundled models.</strong> Whisper Small and Faster Whisper Small Q5_1 ship with both downloads, so the first transcription needs no extra download.</li>
-        <li><strong>Resumable downloads.</strong> Additional runnable GGML weights download from Hugging Face only when you ask, with no token or account.</li>
-        <li><strong>Smart Check.</strong> ORASCRIBE reads CPU, RAM and GPU, then recommends models sized for the machine. GPU detection informs the recommendation; inference remains CPU-only in this build.</li>
+        <li><strong>Models on demand.</strong> Speech weights are not bundled with the installer or portable ZIP. Choose a model inside the app on first use and it downloads once, then works offline.</li>
+        <li><strong>Resumable downloads.</strong> All runnable GGML weights download from Hugging Face only when you ask, with no token or account.</li>
+        <li><strong>Language selection.</strong> Auto-detect is the default, and you can choose any of 100 Whisper languages from the Language section. Choosing a language persists it, triggers Smart Check and filters the three recommendations and side callout to models that support it. If the current model cannot transcribe the chosen language, the app warns and suggests compatible models instead of silently resetting your choice; generation waits until the project is set to Auto or a compatible model is selected.</li>
+        <li><strong>Accurate language and speaker support.</strong> English-only <code>.en</code>, Distil-Whisper and TDRZ models are marked English only; Whisper Tiny through Medium, Large v1/v2 and their Faster Whisper builds support 99 languages; Whisper Large v3, Large v3 Turbo and their Faster Whisper builds support 100 languages including Cantonese (<code>yue</code>).</li>
+        <li><strong>Smart Check.</strong> ORASCRIBE reads CPU, RAM and GPU and recommends three tiers filtered to the active language: the heaviest, most capable model the machine can run reliably, the best balance of accuracy and speed, and the fastest runnable model. The scan runs automatically when the app starts without a runnable model and on your first model download. GPU detection informs the recommendation; inference remains CPU-only in this build.</li>
       </ul>
-      <p><a href="/models/">Read the model guide</a> for bundled sizes, quantization and RAM estimates.</p>
+      <p><a href="/models/">Read the model guide</a> for download sizes, quantization and RAM estimates.</p>
 
       <h2 id="speakers">Speaker turns, with a clear limit</h2>
-      <p>The English-only TDRZ model (<code>ggml-small.en-tdrz.bin</code>) labels alternating speakers as Speaker 1 and Speaker 2. That is useful for two-person interviews and similar recordings, and it is deliberately described as two-speaker turn detection rather than full diarization.</p>
+      <p>The English-only TDRZ model (<code>ggml-small.en-tdrz.bin</code>) labels alternating speakers as Speaker 1 and Speaker 2. That is useful for two-person interviews and similar recordings, and it is deliberately described as two-speaker turn detection rather than full diarization; it does not separate overlapping voices. Because TDRZ is English-only, a non-English language selection never offers it and every compatible model is single-speaker.</p>
       <div class="callout">
         <p><strong>Every other runnable model is single-speaker.</strong> The picker, sidebar and ready screen say so before generation; the transcript writes every voice as Speaker 1. ORASCRIBE does not guess additional speakers.</p>
       </div>
 
       <h2 id="exports">Twelve export formats from one transcript</h2>
-      <p>Every format is generated from the same transcript, so timings agree between them. There is no PDF export in this build.</p>
+      <p>Every format is generated from the same transcript, so timings agree between them. The transcript detail you select drives the cue list and every export. There is no PDF export in this build.</p>
       <div class="table-wrap">
         <table class="data">
-          <thead><tr><th>Format</th><th>Best for</th><th>Behaviour at word level</th></tr></thead>
+          <thead><tr><th>Format</th><th>Best for</th><th>How it follows the selected detail</th></tr></thead>
           <tbody>
-            <tr><td>Markdown</td><td>Notes, documentation, review</td><td>One row per word: Start | Word | End</td></tr>
-            <tr><td>SRT / VTT</td><td>Editors, players, web video</td><td>Phrase-grouped cues with normalized, non-overlapping timings</td></tr>
-            <tr><td>DOCX / DOC</td><td>Word processors</td><td>One row per word; DOCX uses a table and adds Speaker when diarized</td></tr>
-            <tr><td>JSON</td><td>Scripts and structured data</td><td>Per-word timings when word level is selected</td></tr>
-            <tr><td>CSV / TSV</td><td>Spreadsheets and data tools</td><td>Per-word rows with start_ms, end_ms and word columns</td></tr>
-            <tr><td>TXT / HTML / LRC / RTF</td><td>Plain text, web pages, lyrics and rich text</td><td>Timed or plain transcript as appropriate to the format</td></tr>
+            <tr><td>Markdown</td><td>Notes, documentation, review</td><td>Word-level: one row per word (Start | Word | End) plus plain text; other detail: timed blocks</td></tr>
+            <tr><td>SRT / VTT</td><td>Editors, players, web video</td><td>One numbered cue per selected word, N-word group or time window, with normalized, non-overlapping timings</td></tr>
+            <tr><td>DOCX / DOC</td><td>Word processors</td><td>Word-level: one per-word table (DOCX) or word spans (DOC); other detail: one timed paragraph or block per cue</td></tr>
+            <tr><td>JSON</td><td>Scripts and structured data</td><td>Full word array plus a cues array built from the selected detail</td></tr>
+            <tr><td>CSV / TSV</td><td>Spreadsheets and data tools</td><td>Word-level: per-word rows with start_ms, end_ms and word columns; other detail: one row per cue</td></tr>
+            <tr><td>TXT / HTML / LRC / RTF</td><td>Plain text, web pages, lyrics and rich text</td><td>One timed entry per cue; HTML uses per-word spans at word level</td></tr>
           </tbody>
         </table>
       </div>
       <p><a href="/audio-to-srt/">See the audio and video to SRT guide</a> for subtitle-specific detail.</p>
 
       <h2 id="projects">Projects and playback</h2>
-      <p>Each project keeps its audio, model choice, transcript and export setting together under <code>%LOCALAPPDATA%\Orascribe\projects</code>. Recent sessions reopen with their audio and timing intact. Settings live in <code>%LOCALAPPDATA%\Orascribe\settings.json</code>, and downloaded models live in <code>%LOCALAPPDATA%\Orascribe\models</code>.</p>
+      <p>Each project keeps its audio, model choice, transcript and export setting together under <code>%LOCALAPPDATA%\Orascribe\projects</code>. Recent sessions reopen with their audio and timing intact. Settings live in <code>%LOCALAPPDATA%\Orascribe\settings.json</code>, and downloaded models live in <code>%LOCALAPPDATA%\Orascribe\models</code>. Transcription runs in the background against its project, so switching projects or returning to the launcher does not cancel it; a second job waits as Queued until the active model unloads.</p>
       <p>ORASCRIBE decodes WAV, MP3, FLAC, OGG, M4A, MP4, MOV, WebM, MKV, AIFF and CAF natively, with an FFmpeg fallback for formats such as Opus, WMA, AMR and APE. Recordings up to eight hours are accepted and converted to a 16 kHz mono working copy; the original file is never modified.</p>
 
       <h2 id="limits">What ORASCRIBE does not do</h2>
       <ul>
         <li><strong>No live dictation.</strong> This build transcribes existing audio and video files; it does not capture a microphone or produce live captions.</li>
         <li><strong>No GPU inference.</strong> Whisper runs on the CPU and requires AVX2 and FMA. The GPU is read for Smart Check recommendations only.</li>
-        <li><strong>No full diarization.</strong> Speaker labels come from the TDRZ model's alternating Speaker 1 / Speaker 2 turns, English only.</li>
+        <li><strong>No full diarization.</strong> Speaker labels come from the TDRZ model's alternating Speaker 1 / Speaker 2 turns, English only; overlapping voices are not separated and non-English selections have no speaker-turn model.</li>
         <li><strong>No PDF export.</strong> The twelve formats above are the complete list.</li>
         <li><strong>No translation interface.</strong> The UI exposes transcription and language selection, not translation.</li>
         <li><strong>No Windows ARM or 32-bit build.</strong> Release 1.0.0 targets Windows 10 and 11 on x64.</li>
@@ -257,7 +259,7 @@
       <section class="page-cta" aria-label="Download ORASCRIBE">
       <div>
         <h2>Put the studio on your Windows PC.</h2>
-        <p>Windows 10 or 11, 64-bit. Per-user installer or portable ZIP, with both bundled models included.</p>
+        <p>Windows 10 or 11, 64-bit. Per-user installer or portable ZIP, with models downloaded on demand inside the app.</p>
       </div>
       <div class="page-actions" style="margin-top:0">
         <a class="btn btn--paper" href="/#download"><span>Download ORASCRIBE 1.0.0</span></a>
@@ -273,7 +275,7 @@
       <a href="/models/">
         <span class="mono">Guide</span>
         <strong>Whisper models and RAM</strong>
-        <span>Bundled models, quantization, runnable versus preview.</span>
+        <span>Download sizes, quantization, runnable versus preview.</span>
       </a>
       <a href="/install/">
         <span class="mono">Download</span>

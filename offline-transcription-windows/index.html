@@ -180,14 +180,14 @@
       </div>
 
       <h2 id="meaning">What offline transcription means here</h2>
-      <p>Offline transcription software should do the speech-to-text work on the computer in front of you, not on a server behind a login. ORASCRIBE is built that way: it is a native Windows executable, not a website in a desktop shell. Once installed with its two bundled models, it can transcribe without a network connection.</p>
-      <p>The app uses the network in one place only: when you explicitly download an additional model from Hugging Face. There is no account, API key, upload, telemetry or update check in version 1.0.0. Read the <a href="/privacy/">privacy details</a> for the full breakdown.</p>
+      <p>Offline transcription software should do the speech-to-text work on the computer in front of you, not on a server behind a login. ORASCRIBE is built that way: it is a native Windows executable, not a website in a desktop shell. Speech models are not bundled with the download; once you download a model inside the app, it can transcribe without a network connection.</p>
+      <p>The app uses the network in one place only: when you explicitly download a model from Hugging Face. There is no account, API key, upload, telemetry or update check in version 1.0.0. Read the <a href="/privacy/">privacy details</a> for the full breakdown.</p>
 
       <h2 id="workflow">The four-step workflow</h2>
       <div class="step-list">
         <div class="step-item"><span class="step-badge">01</span><div><h3>Create a project</h3><p>Name the session. ORASCRIBE keeps the audio, chosen model, transcript and export setting together so recent work reopens where you left it.</p></div></div>
         <div class="step-item"><span class="step-badge">02</span><div><h3>Add a recording</h3><p>Drop in an audio or video file. ORASCRIBE decodes it locally and builds a 16 kHz mono working copy for the model; the original file is never modified.</p></div></div>
-        <div class="step-item"><span class="step-badge">03</span><div><h3>Choose a local model</h3><p>Start with bundled Whisper Small or Faster Whisper Small Q5_1, or use Smart Check to pick another runnable model that fits the CPU and memory you have.</p></div></div>
+        <div class="step-item"><span class="step-badge">03</span><div><h3>Choose a local model</h3><p>Smart Check runs at startup when no runnable model is installed and on your first download, scanning the CPU and memory and recommending three tiers filtered to your chosen language: highest tier, best balance and fastest. You can also browse all 40 runnable models in the library; the download resumes if interrupted.</p></div></div>
         <div class="step-item"><span class="step-badge">04</span><div><h3>Read, play and export</h3><p>Click words to seek during playback, then export Markdown, SRT, VTT, Word, JSON, CSV or any of the other formats from the same transcript.</p></div></div>
       </div>
 
@@ -199,7 +199,7 @@
       <ul>
         <li><strong>Your recordings and working copies.</strong> Decoding and inference happen locally; audio is not sent to a service.</li>
         <li><strong>Projects.</strong> Saved under <code>%LOCALAPPDATA%\Orascribe\projects</code>.</li>
-        <li><strong>Downloaded models.</strong> Saved under <code>%LOCALAPPDATA%\Orascribe\models</code>; the two bundled models live with the installed app.</li>
+        <li><strong>Downloaded models.</strong> Saved under <code>%LOCALAPPDATA%\Orascribe\models</code>; speech weights are not bundled and download only when you choose them.</li>
         <li><strong>Settings.</strong> Saved in <code>%LOCALAPPDATA%\Orascribe\settings.json</code>.</li>
         <li><strong>Exports.</strong> Written wherever you choose, defaulting to the Downloads folder.</li>
       </ul>
@@ -213,10 +213,10 @@
             <tr><td>Operating system</td><td>Windows 10 or Windows 11, 64-bit</td></tr>
             <tr><td>CPU</td><td>AVX2 and FMA support: Intel Haswell (2013+) or AMD Excavator (2015+)</td></tr>
             <tr><td>Inference</td><td>CPU-only in version 1.0.0; no CUDA, DirectML or GPU acceleration</td></tr>
-            <tr><td>Memory</td><td>Catalogue estimates: 1 GB for bundled Q5_1, 2 GB for bundled Whisper Small; larger models list 2–6 GB</td></tr>
-            <tr><td>Disk</td><td>About 665 MB installed with the two bundled models; more for additional models and projects</td></tr>
-            <tr><td>Install</td><td>Per-user setup with no administrator rights, or a portable ZIP</td></tr>
-            <tr><td>Network</td><td>Needed for download and optional model downloads; not needed to transcribe with bundled models</td></tr>
+            <tr><td>Memory</td><td>Catalogue estimates range from 1 GB for the smallest models to 6 GB for the largest Whisper models; Smart Check recommends three tiers that fit your hardware and chosen language</td></tr>
+            <tr><td>Disk</td><td>About 19 MB for the app, plus the models you choose (31 MB to about 3 GB each) and space for projects and exports</td></tr>
+            <tr><td>Install</td><td>Per-user setup with no administrator rights, or a portable ZIP with no bundled models folder</td></tr>
+            <tr><td>Network</td><td>Needed to download the app and the models you choose; transcription works offline after a model is downloaded</td></tr>
           </tbody>
         </table>
       </div>
@@ -241,7 +241,7 @@
       <section class="page-cta" aria-label="Download ORASCRIBE">
       <div>
         <h2>Transcribe the next recording locally.</h2>
-        <p>Two bundled Whisper Small models, word-level timing and twelve exports — on Windows 10 or 11.</p>
+        <p>On-demand Whisper models, word-level timing and twelve exports — on Windows 10 or 11.</p>
       </div>
       <div class="page-actions" style="margin-top:0">
         <a class="btn btn--paper" href="/#download"><span>Download ORASCRIBE 1.0.0</span></a>
@@ -257,7 +257,7 @@
       <a href="/audio-to-srt/">
         <span class="mono">Subtitles</span>
         <strong>Audio and video to SRT</strong>
-        <span>Phrase-grouped SRT and VTT from local transcription.</span>
+        <span>Word-level, count or time-window SRT and VTT from local transcription.</span>
       </a>
       <a href="/install/">
         <span class="mono">Install</span>

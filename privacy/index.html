@@ -197,14 +197,14 @@
       <p>Uninstalling the app does not remove projects, downloaded models or settings. That protects your transcripts during an upgrade or reinstall, but it also means those files stay on disk until you delete <code>%LOCALAPPDATA%\Orascribe</code> yourself.</p>
 
       <h2 id="network">When the app uses the network</h2>
-      <p>Version 1.0.0 uses the network for one purpose: downloading additional speech models from Hugging Face when you start a download in the model library. Those requests use resumable HTTP and need no token, login or account. Downloaded weights are stored locally in <code>%LOCALAPPDATA%\Orascribe\models</code>.</p>
-      <p>The bundled Whisper Small and Faster Whisper Small Q5_1 models are already in the download, so a first transcription needs no network. The desktop app does not upload audio, send analytics or telemetry, load remote fonts, or check for updates in this version.</p>
+      <p>Version 1.0.0 uses the network for one purpose: downloading speech models from Hugging Face when you start a download in the model library. Those requests use resumable HTTP and need no token, login or account. Downloaded weights are stored locally in <code>%LOCALAPPDATA%\Orascribe\models</code>.</p>
+      <p>Speech models are not bundled with the download, so the first transcription needs a network connection unless a model is already present; after that, transcription works offline. The desktop app does not upload audio, send analytics or telemetry, load remote fonts, or check for updates in this version.</p>
 
       <h2 id="audio">What happens to your audio</h2>
       <p>When you add a recording, ORASCRIBE decodes it locally and creates a 16 kHz mono working copy for the speech model. Playback, word timing and export all happen on your machine. The original audio or video file is never modified. Projects reference your local files and are stored under <code>%LOCALAPPDATA%\Orascribe\projects</code>.</p>
 
       <h2 id="website">What this website collects</h2>
-      <p>This is a static website hosted on GitHub Pages. ORASCRIBE does not set cookies, run analytics, show ads, load third-party fonts or include third-party embeds. Fonts, styles, scripts, images and the launch film are served from this site. The site's own scripts do not track visitors.</p>
+      <p>This is a static website hosted on GitHub Pages. ORASCRIBE sets no cookies, runs no analytics, shows no ads and loads no third-party fonts or embeds; the fonts, styles, scripts, images and launch film are all served from this site itself. Nothing on the site tracks visitors.</p>
       <p>As the hosting provider, GitHub may process standard technical request data under its own policies. See the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">GitHub General Privacy Statement</a> for details. Links to GitHub, Hugging Face or other external sites take you to services with their own privacy policies.</p>
 
       <h2 id="downloads">Releases and downloads</h2>
@@ -234,7 +234,7 @@
       <section class="page-cta" aria-label="Download ORASCRIBE">
       <div>
         <h2>Local by design.</h2>
-        <p>Transcribe on your Windows PC with two bundled models and no account, upload or telemetry.</p>
+        <p>Transcribe on your Windows PC with on-demand models and no account, upload or telemetry.</p>
       </div>
       <div class="page-actions" style="margin-top:0">
         <a class="btn btn--paper" href="/#download"><span>Download ORASCRIBE 1.0.0</span></a>
