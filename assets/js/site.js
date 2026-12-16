@@ -1,4 +1,4 @@
-/* ORASCRIBE — site behaviour. No dependencies, no tracking. */
+/* Aura Scribe — site behaviour. No dependencies, no tracking. */
 (function () {
   "use strict";
 
@@ -167,7 +167,7 @@
     var params = "autoplay=1&rel=0&modestbranding=1&playsinline=1";
     if (start) params += "&start=" + Math.floor(start);
     iframe.src = "https://www.youtube-nocookie.com/embed/" + youtubeId + "?" + params;
-    iframe.title = "ORASCRIBE product demo";
+    iframe.title = "Aura Scribe product demo";
     iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
     iframe.allowFullscreen = true;
     iframe.setAttribute("loading", "eager");
@@ -175,7 +175,7 @@
     film.appendChild(iframe);
     film.classList.add("is-playing");
     clearActiveChapter();
-    setNote("Playing the ORASCRIBE launch film.");
+    setNote("Playing the Aura Scribe launch film.");
   }
 
   function mountLocal(start) {
@@ -190,7 +190,7 @@
     video.playsInline = true;
     video.preload = "auto";
     video.poster = film.getAttribute("data-poster") || "";
-    video.setAttribute("aria-label", "ORASCRIBE launch film");
+    video.setAttribute("aria-label", "Aura Scribe launch film");
     video.addEventListener("loadedmetadata", function () {
       if (start) {
         try { video.currentTime = start; } catch (err) { /* metadata race */ }
@@ -209,7 +209,7 @@
         var poster = document.createElement("img");
         poster.className = "film-poster";
         poster.src = film.getAttribute("data-poster");
-        poster.alt = "The ORASCRIBE transcript view.";
+        poster.alt = "The Aura Scribe transcript view.";
         film.appendChild(poster);
       }
     });
@@ -217,7 +217,7 @@
     film.appendChild(video);
     film.classList.add("is-playing");
     localVideo = video;
-    setNote("Playing the ORASCRIBE launch film.");
+    setNote("Playing the Aura Scribe launch film.");
     video.focus({ preventScroll: true });
   }
 
