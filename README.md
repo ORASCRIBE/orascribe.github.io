@@ -148,6 +148,7 @@ assets/js/site.js     navigation, reveals, counters and the film player
 assets/fonts/         self-hosted Alata, Instrument Sans and Spline Sans Mono
 assets/img/           screenshots, logo, icon and social card
 assets/video/         the 61-second launch film, self-hosted
+favicon.ico favicon.png ORASCRIBE app-icon favicons for browser tabs and search results
 404.html              not-found page
 robots.txt            crawl rules and sitemap location
 sitemap.xml           sitemap for all public pages
