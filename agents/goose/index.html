@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Goose — ORASCRIBE MCP Setup</title>
+<meta name="description" content="Connect Goose to ORASCRIBE, a local transcription MCP server. Manual configuration guide for Goose.">
+<meta name="theme-color" content="#f8faf7">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://orascribe.github.io/agents/goose/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ORASCRIBE">
+<meta property="og:title" content="Goose — ORASCRIBE MCP Setup">
+<meta property="og:description" content="Connect Goose to ORASCRIBE, a local transcription MCP server.">
+<meta property="og:url" content="https://orascribe.github.io/agents/goose/">
+<meta property="og:image" content="https://orascribe.github.io/assets/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Goose — ORASCRIBE MCP Setup">
+<meta name="twitter:description" content="Connect Goose to ORASCRIBE, a local transcription MCP server.">
+<meta name="twitter:image" content="https://orascribe.github.io/assets/img/og.png">
+<link rel="icon" href="../../assets/img/orascribe-icon-256.png" type="image/png">
+<link rel="apple-touch-icon" href="../../assets/img/orascribe-icon-256.png">
+<link rel="preload" href="../../assets/fonts/Alata-Regular.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="../../assets/fonts/InstrumentSans.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="../../assets/css/site.css">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header" data-header>
+  <div class="wrap header-inner">
+    <a class="brand" href="../../" aria-label="ORASCRIBE home">
+      <img class="brand-mark" src="../../assets/img/orascribe-logo.svg" alt="" width="34" height="34">
+      <span class="brand-type"><span class="brand-name">ORASCRIBE</span><span class="brand-sub">Local transcription studio</span></span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="../../#features">Features</a>
+      <a href="../../#workflow">Workflow</a>
+      <a href="../../#demo">Launch film</a>
+      <a href="../../#download">Download</a>
+      <a href="../index.html">AI Agents</a>
+    </nav>
+    <div class="header-actions">
+      <a class="btn btn--forest btn--small" href="../../#download"><span>Download</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v7.2M4.9 6.8 8 9.9l3.1-3.1M3 12.8h10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" data-menu-toggle><span class="sr-only">Menu</span><span></span><span></span></button>
+    </div>
+  </div>
+  <div class="mobile-nav" id="mobile-nav" data-mobile-nav hidden>
+    <a href="../../#features">Features</a>
+    <a href="../../#workflow">Workflow</a>
+    <a href="../../#demo">Launch film</a>
+    <a href="../../#download">Download</a>
+    <a href="../index.html">AI Agents</a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="wrap hero-inner">
+      <p class="kicker hero-kicker"><span class="dot"></span> Goose · MCP setup guide</p>
+      <h1 class="hero-title"><span class="line"><span>Goose</span></span><span class="line line--accent"><span>+ ORASCRIBE</span></span></h1>
+      <div class="hero-intro">
+        <p class="lede">Connect Goose to ORASCRIBE, a local transcription MCP server. Goose can discover models, download them, transcribe audio files, and export transcripts — all running on your machine.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="automatic" class="features">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker" data-reveal><span class="dot"></span> A. Automatic installation</p>
+        <div class="section-head-row">
+          <h2 class="h2" data-reveal style="--i:1">Automatic setup not<br>available for Goose.</h2>
+          <p class="section-aside" data-reveal style="--i:2">Goose's MCP configuration format has not been independently verified. Use manual configuration below.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="manual" class="features">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker" data-reveal><span class="dot"></span> B. Manual installation</p>
+        <div class="section-head-row">
+          <h2 class="h2" data-reveal style="--i:1">Configure Goose manually.</h2>
+          <p class="section-aside" data-reveal style="--i:2">Goose may use YAML configuration at <code>%USERPROFILE%\.goose\config.yaml</code>. Add the ORASCRIBE MCP server entry if supported.</p>
+        </div>
+      </div>
+      <div class="dl-card" data-reveal>
+        <h3>Configuration approach</h3>
+        <p>If Goose supports MCP, add the ORASCRIBE entry using stdio transport:</p>
+        <div class="copy-block">
+          <pre><code id="cfg-goose">mcp_servers:
+  orascribe:
+    command: "C:\\Users\\&lt;YOUR_USERNAME&gt;\\AppData\\Local\\Programs\\Orascribe\\Orascribe.exe"
+    args: ["--mcp-server"]</code></code>
+          <button class="btn btn--ghost copy-btn" data-copy="cfg-goose" data-copied="Copied!">Copy</button>
+        </div>
+        <p class="dl-fine">Goose's MCP support has not been independently verified. If Goose does not support MCP, it cannot connect to ORASCRIBE's MCP server.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="agent-prompt" class="features">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker" data-reveal><span class="dot"></span> D. Let my AI agent configure itself</p>
+        <div class="section-head-row">
+          <h2 class="h2" data-reveal style="--i:1">Copy this prompt<br>into Goose.</h2>
+          <p class="section-aside" data-reveal style="--i:2">Paste this into your Goose chat to have it configure ORASCRIBE for you automatically.</p>
+        </div>
+      </div>
+      <div class="dl-card" data-reveal>
+        <div class="copy-block">
+          <pre><code id="prompt-goose">You are being asked to connect to ORASCRIBE, a local transcription MCP server. Read the official setup documentation at https://orascribe.github.io/agents/goose/ and follow its instructions. Inspect the existing configuration before modifying it. Back up existing settings, preserve unrelated MCP servers, install or locate the ORASCRIBE MCP server, add the correct configuration for this client, restart or reload the MCP connection, and verify the connection by performing MCP initialization and listing the available ORASCRIBE tools. Do not claim success unless the tools are actually discovered. Report the configuration file changed, backup location, test results, and any remaining errors.</code></code>
+          <button class="btn btn--ghost copy-btn" data-copy="prompt-goose" data-copied="Copied!">Copy</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="verify" class="features">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker" data-reveal><span class="dot"></span> E. Verify connection</p>
+        <div class="section-head-row">
+          <h2 class="h2" data-reveal style="--i:1">Confirm it works.</h2>
+          <p class="section-aside" data-reveal style="--i:2">Verify each step of the MCP connection chain.</p>
+        </div>
+      </div>
+      <ol class="steps" data-reveal>
+        <li class="step"><span class="step-num mono">01</span><span class="step-dot" aria-hidden="true"></span><h3>Server process startup</h3><p>Goose launches <code>Orascribe.exe --mcp-server</code> as a stdio subprocess.</p></li>
+        <li class="step" style="--i:1"><span class="step-num mono">02</span><span class="step-dot" aria-hidden="true"></span><h3>MCP initialization</h3><p>Goose sends <code>initialize</code> and receives server capabilities.</p></li>
+        <li class="step" style="--i:2"><span class="step-num mono">03</span><span class="step-dot" aria-hidden="true"></span><h3>Tool discovery</h3><p>Request <code>tools/list</code> — should return 11 ORASCRIBE tools.</p></li>
+        <li class="step" style="--i:3"><span class="step-num mono">04</span><span class="step-dot" aria-hidden="true"></span><h3>Real transcription test</h3><p>Call <code>orascribe_transcribe_file</code> with a local audio file path.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="troubleshooting" class="features">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker" data-reveal><span class="dot"></span> F. Troubleshooting</p>
+        <div class="section-head-row">
+          <h2 class="h2" data-reveal style="--i:1">Common issues<br>and fixes.</h2>
+          <p class="section-aside" data-reveal style="--i:2">Real errors and solutions.</p>
+        </div>
+      </div>
+      <div class="bento" data-reveal>
+        <article class="card">
+          <div class="card-copy">
+            <h3 class="card-title">MCP not supported</h3>
+            <p class="card-body">If Goose does not support MCP, it cannot connect to ORASCRIBE's MCP server. Check Goose's documentation for MCP support status.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="requirements" class="features">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker" data-reveal><span class="dot"></span> G. Requirements and limitations</p>
+        <div class="section-head-row">
+          <h2 class="h2" data-reveal style="--i:1">Supported platforms<br>and constraints.</h2>
+          <p class="section-aside" data-reveal style="--i:2">What you need and what to expect.</p>
+        </div>
+      </div>
+      <div class="dl-grid" data-reveal>
+        <div class="dl-card"><h3>Operating system</h3><p>Windows 10 or 11, 64-bit.</p></div>
+        <div class="dl-card"><h3>Transport</h3><p>stdio (local subprocess).</p></div>
+        <div class="dl-card"><h3>MCP support</h3><p>Unknown — not independently verified.</p></div>
+        <div class="dl-card"><h3>Test status</h3><p>Configuration documented; not independently tested.</p></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-main">
+    <div class="footer-brand"><a class="brand" href="../../" aria-label="ORASCRIBE home"><img class="brand-mark" src="../../assets/img/orascribe-logo.svg" alt="" width="34" height="34"><span class="brand-type"><span class="brand-name">ORASCRIBE</span><span class="brand-sub">Local transcription studio</span></span></a><p>Every word, kept — on the machine it was spoken on.</p></div>
+    <div class="footer-cols"><div class="footer-col"><p class="mono">Product</p><a href="../../#features">Features</a><a href="../../#workflow">Workflow</a><a href="../../#download">Download</a><a href="../index.html">AI Agents</a></div><div class="footer-col"><p class="mono">MCP</p><a href="../../mcp/">MCP Reference</a></div><div class="footer-col"><p class="mono">Project</p><a href="https://github.com/ORASCRIBE" rel="noopener">GitHub <span aria-hidden="true">↗</span></a></div></div>
+  </div>
+  <div class="wrap footer-base"><span>© 2026 ORASCRIBE</span><a href="#top">Back to top ↑</a></div>
+</footer>
+
+<script src="../../assets/js/config.js"></script>
+<script src="../../assets/js/site.js"></script>
+<script>
+(function() {
+  var buttons = document.querySelectorAll('.copy-btn');
+  buttons.forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      var target = document.getElementById(btn.getAttribute('data-copy'));
+      if (!target) return;
+      navigator.clipboard.writeText(target.textContent).then(function() {
+        var original = btn.textContent;
+        btn.textContent = btn.getAttribute('data-copied');
+        setTimeout(function() { btn.textContent = original; }, 2000);
+      });
+    });
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,491 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Agents — ORASCRIBE MCP Integration</title>
+<meta name="description" content="Connect your AI agent to ORASCRIBE, a local transcription MCP server. Individual setup guides for Claude Code, OpenCode, Codex, Continue, Zed, and 16 more clients.">
+<meta name="theme-color" content="#f8faf7">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://orascribe.github.io/agents/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ORASCRIBE">
+<meta property="og:title" content="AI Agents — ORASCRIBE MCP Integration">
+<meta property="og:description" content="Connect your AI agent to ORASCRIBE, a local transcription MCP server.">
+<meta property="og:url" content="https://orascribe.github.io/agents/">
+<meta property="og:image" content="https://orascribe.github.io/assets/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AI Agents — ORASCRIBE MCP Integration">
+<meta name="twitter:description" content="Connect your AI agent to ORASCRIBE, a local transcription MCP server.">
+<meta name="twitter:image" content="https://orascribe.github.io/assets/img/og.png">
+<link rel="icon" href="../assets/img/orascribe-icon-256.png" type="image/png">
+<link rel="apple-touch-icon" href="../assets/img/orascribe-icon-256.png">
+<link rel="preload" href="../assets/fonts/Alata-Regular.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="../assets/fonts/InstrumentSans.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="../assets/css/site.css">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header" data-header>
+  <div class="wrap header-inner">
+    <a class="brand" href="../" aria-label="ORASCRIBE home">
+      <img class="brand-mark" src="../assets/img/orascribe-logo.svg" alt="" width="34" height="34">
+      <span class="brand-type">
+        <span class="brand-name">ORASCRIBE</span>
+        <span class="brand-sub">Local transcription studio</span>
+      </span>
+    </a>
+
+    <nav class="nav" aria-label="Primary">
+      <a href="../#features">Features</a>
+      <a href="../#workflow">Workflow</a>
+      <a href="../#demo">Launch film</a>
+      <a href="../#download">Download</a>
+      <a href="index.html" aria-current="page">AI Agents</a>
+    </nav>
+
+    <div class="header-actions">
+      <a class="btn btn--forest btn--small" href="../#download">
+        <span>Download</span>
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v7.2M4.9 6.8 8 9.9l3.1-3.1M3 12.8h10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" data-menu-toggle>
+        <span class="sr-only">Menu</span>
+        <span></span><span></span>
+      </button>
+    </div>
+  </div>
+  <div class="mobile-nav" id="mobile-nav" data-mobile-nav hidden>
+    <a href="../#features">Features</a>
+    <a href="../#workflow">Workflow</a>
+    <a href="../#demo">Launch film</a>
+    <a href="../#download">Download</a>
+    <a href="index.html">AI Agents</a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="wrap hero-inner">
+      <p class="kicker hero-kicker"><span class="dot"></span> Model Context Protocol · Local transcription</p>
+      <h1 class="hero-title">
+        <span class="line"><span>Connect your</span></span>
+        <span class="line line--accent"><span>AI agent.</span></span>
+      </h1>
+      <div class="hero-intro">
+        <p class="lede">ORASCRIBE exposes its transcription engine as an MCP server. Your AI agent can discover models, download them, transcribe audio, and export results — all running locally on your machine.</p>
+        <div class="hero-actions">
+          <a class="btn btn--forest" href="#how-it-works">
+            <span>Get started</span>
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v7.2M4.9 6.8 8 9.9l3.1-3.1M3 12.8h10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a class="btn btn--ghost" href="#clients">
+            <span class="play-dot" aria-hidden="true"></span>
+            <span>Choose your agent</span>
+          </a>
+        </div>
+        <p class="hero-note">No account. No API key. No audio leaves the computer.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="how-it-works" class="proof">
+    <div class="wrap proof-grid">
+      <div class="stat" data-reveal style="--i:0">
+        <span class="stat-num" data-count="11">11</span>
+        <span class="stat-label">MCP tools<br>for transcription</span>
+      </div>
+      <div class="stat" data-reveal style="--i:1">
+        <span class="stat-num" data-count="144">144</span>
+        <span class="stat-label">models in the<br>catalogue</span>
+      </div>
+      <div class="stat" data-reveal style="--i:2">
+        <span class="stat-num" data-count="21">21</span>
+        <span class="stat-label">AI agent setup<br>guides</span>
+      </div>
+      <div class="stat" data-reveal style="--i:3">
+        <span class="stat-num" data-count="0">0</span>
+        <span class="stat-label">bytes of audio<br>uploaded</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="what-mcp" class="features">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker" data-reveal><span class="dot"></span> What is MCP?</p>
+        <div class="section-head-row">
+          <h2 class="h2" data-reveal style="--i:1">Model Context Protocol,<br>explained briefly.</h2>
+          <p class="section-aside" data-reveal style="--i:2">MCP is an open standard that lets AI agents connect to local tools and services. ORASCRIBE implements an MCP server so your agent can transcribe audio without leaving its chat window.</p>
+        </div>
+      </div>
+      <div class="bento">
+        <article class="card card--wide" data-reveal>
+          <div class="card-copy">
+            <h3 class="card-title">Local transcription,<br>agent-accessible.</h3>
+            <p class="card-body">ORASCRIBE runs whisper.cpp models on your machine. The MCP server exposes transcription as tools your agent can call — no cloud API, no uploads, no account required.</p>
+          </div>
+        </article>
+        <article class="card card--tall" data-reveal style="--i:1">
+          <div class="card-copy">
+            <h3 class="card-title">Job-based workflow.</h3>
+            <p class="card-body">Long-running operations (model download, transcription) return a job ID. Your agent polls for progress and retrieves the result when ready — no blocking, no timeouts.</p>
+          </div>
+        </article>
+        <article class="card card--third" data-reveal>
+          <div class="card-copy">
+            <h3 class="card-title">Twelve export formats.</h3>
+            <p class="card-body">Markdown, SRT, VTT, JSON, CSV, TSV, DOC, DOCX, HTML, LRC, RTF, TXT — all from the same transcript.</p>
+          </div>
+        </article>
+        <article class="card card--third" data-reveal style="--i:1">
+          <div class="card-copy">
+            <h3 class="card-title">Privacy by design.</h3>
+            <p class="card-body">Audio and transcripts never leave your computer. The MCP server communicates over stdio — no network port, no remote endpoint.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="clients" class="workflow">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker" data-reveal><span class="dot"></span> Choose your agent</p>
+        <div class="section-head-row">
+          <h2 class="h2" data-reveal style="--i:1">Individual setup guides.</h2>
+          <p class="section-aside" data-reveal style="--i:2">Every supported AI agent has its own page with automatic installation, manual configuration, copyable commands, and verification steps.</p>
+        </div>
+      </div>
+
+      <div class="client-grid" data-reveal>
+        <a href="claude-code/" class="client-card">
+          <div class="client-info">
+            <span class="client-name">Claude Code</span>
+            <span class="client-status status-verified">Verified MCP</span>
+          </div>
+          <span class="client-arrow">→</span>
+        </a>
+        <a href="cline/" class="client-card">
+          <div class="client-info">
+            <span class="client-name">Cline</span>
+            <span class="client-status status-documented">Documented</span>
+          </div>
+          <span class="client-arrow">→</span>
+        </a>
+        <a href="opencode/" class="client-card">
+          <div class="client-info">
+            <span class="client-name">OpenCode</span>
+            <span class="client-status status-verified">Verified MCP</span>
+          </div>
+          <span class="client-arrow">→</span>
+        </a>
+        <a href="codex/" class="client-card">
+          <div class="client-info">
+            <span class="client-name">Codex CLI</span>
+            <span class="client-status status-verified">Verified MCP</span>
+          </div>
+          <span class="client-arrow">→</span>
+        </a>
+        <a href="continue/" class="client-card">
+          <div class="client-info">
+            <span class="client-name">Continue</span>
+            <span class="client-status status-verified">Verified MCP</span>
+          </div>
+          <span class="client-arrow">→</span>
+        </a>
+        <a href="aider/" class="client-card">
+          <div class="client-info">
+            <span class="client-name">Aider</span>
+            <span class="client-status status-documented">Documented</span>
+          </div>
+          <span class="client-arrow">→</span>
+        </a>
+        <a href="goose/" class="client-card">
+          <div class="client-info">
+            <span class="client-name">Goose</span>
+            <span class="client-status status-documented">Documented</span>
+          </div>
+          <span class="client-arrow">→</span>
+        </a>
+        <a href="kimi-code/" class="client-card">
+          <div class="client-info">
+            <span class="client-name">Kimi Code</span>
+            <span class="client-status status-documented">Documented</span>
+          </div>
+          <span class="client-arrow">→</span>
+        </a>
+        <a href="roo-code/" class="client-card">
+          <div class="client-info">
+            <span class="client-name">Roo Code</span>
+            <span class="client-status status-documented">Documented</span>
+          </div>
+          <span class="client-arrow">→</span>
+        </a>
+        <a href="kilo-code/" class="client-card">
+          <div class="client-info">
+            <span class="client-name">Kilo Code</span>
+            <span class="client-status status-unknown">Not verified</span>
+          </div>
+          <span class="client-arrow">→</span>
+        </a>
+        <a href="atom-code/" class="client-card">
+          <div class="client-info">
+            <span class="client-name">Atom Code</span>
+            <span class="client-status status-unknown">Not verified</span>
+          </div>
+          <span class="client-arrow">→</span>
+        </a>
+        <a href="openclaw/" class="client-card">
+          <div class="client-info">
+            <span class="client-name">OpenClaw</span>
+            <span class="client-status status-unknown">Not verified</span>
+          </div>
+          <span class="client-arrow">→</span>
+        </a>
+        <a href="hermes-agent/" class="client-card">
+          <div class="client-info">
+            <span class="client-name">Hermes Agent</span>
+            <span class="client-status status-unknown">Not verified</span>
+          </div>
+          <span class="client-arrow">→</span>
+        </a>
+        <a href="praisonai/" class="client-card">
+          <div class="client-info">
+            <span class="client-name">PraisonAI</span>
+            <span class="client-status status-unknown">Not verified</span>
+          </div>
+          <span class="client-arrow">→</span>
+        </a>
+        <a href="zed/" class="client-card">
+          <div class="client-info">
+            <span class="client-name">Zed</span>
+            <span class="client-status status-verified">Verified MCP</span>
+          </div>
+          <span class="client-arrow">→</span>
+        </a>
+        <a href="code-zero/" class="client-card">
+          <div class="client-info">
+            <span class="client-name">Code Zero</span>
+            <span class="client-status status-unknown">Not verified</span>
+          </div>
+          <span class="client-arrow">→</span>
+        </a>
+        <a href="dyad/" class="client-card">
+          <div class="client-info">
+            <span class="client-name">Dyad</span>
+            <span class="client-status status-unknown">Not verified</span>
+          </div>
+          <span class="client-arrow">→</span>
+        </a>
+        <a href="mimo-code/" class="client-card">
+          <div class="client-info">
+            <span class="client-name">Mimo Code</span>
+            <span class="client-status status-unknown">Not verified</span>
+          </div>
+          <span class="client-arrow">→</span>
+        </a>
+        <a href="deepseek-r1/" class="client-card">
+          <div class="client-info">
+            <span class="client-name">DeepSeek R1</span>
+            <span class="client-status status-n-a">Model, not client</span>
+          </div>
+          <span class="client-arrow">→</span>
+        </a>
+        <a href="other-mcp-clients/" class="client-card">
+          <div class="client-info">
+            <span class="client-name">Other MCP clients</span>
+            <span class="client-status status-generic">Generic</span>
+          </div>
+          <span class="client-arrow">→</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="install" class="download">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker kicker--light" data-reveal><span class="dot dot--orchid"></span> Automatic installation</p>
+        <div class="section-head-row">
+          <h2 class="h2 h2--light" data-reveal style="--i:1">One command.<br>Any agent.</h2>
+          <p class="section-aside section-aside--light" data-reveal style="--i:2">The @orascribe/cli package detects your OS, locates your agent's config file, backs it up, and adds ORASCRIBE — preserving every unrelated MCP server.</p>
+        </div>
+      </div>
+      <div class="dl-grid" data-reveal>
+        <div class="dl-card">
+          <h3>OpenCode</h3>
+          <pre><code>npx -y @orascribe/cli setup --client opencode</code></pre>
+        </div>
+        <div class="dl-card">
+          <h3>Claude Code</h3>
+          <pre><code>npx -y @orascribe/cli setup --client claude-code</code></pre>
+        </div>
+        <div class="dl-card">
+          <h3>Codex CLI</h3>
+          <pre><code>npx -y @orascribe/cli setup --client codex</code></pre>
+        </div>
+        <div class="dl-card">
+          <h3>Continue</h3>
+          <pre><code>npx -y @orascribe/cli setup --client continue</code></pre>
+        </div>
+        <div class="dl-card">
+          <h3>Zed</h3>
+          <pre><code>npx -y @orascribe/cli setup --client zed</code></pre>
+        </div>
+        <div class="dl-card">
+          <h3>Doctor</h3>
+          <pre><code>npx -y @orascribe/cli doctor</code></pre>
+        </div>
+      </div>
+      <p class="dl-fine" data-reveal>Note: @orascribe/cli is implemented locally and ready for publication. Public npm installation will be available once publishing credentials are configured.</p>
+    </div>
+  </section>
+
+  <section class="mcp-tools">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker" data-reveal><span class="dot"></span> MCP tool reference</p>
+        <div class="section-head-row">
+          <h2 class="h2" data-reveal style="--i:1">Eleven tools,<br>one local server.</h2>
+          <p class="section-aside" data-reveal style="--i:2">Every ORASCRIBE MCP tool returns concise structured results. Long-running operations return a job ID for progress polling.</p>
+        </div>
+      </div>
+      <div class="tools-list" data-reveal>
+        <div class="tool-row">
+          <code class="tool-name">orascribe_get_capabilities</code>
+          <span class="tool-desc">App version, model counts, transport info</span>
+        </div>
+        <div class="tool-row">
+          <code class="tool-name">orascribe_list_models</code>
+          <span class="tool-desc">Catalog models with filter and pagination</span>
+        </div>
+        <div class="tool-row">
+          <code class="tool-name">orascribe_get_model_status</code>
+          <span class="tool-desc">Check if a model is installed/downloadable</span>
+        </div>
+        <div class="tool-row">
+          <code class="tool-name">orascribe_download_model</code>
+          <span class="tool-desc">Download a model (returns job ID)</span>
+        </div>
+        <div class="tool-row">
+          <code class="tool-name">orascribe_get_download_status</code>
+          <span class="tool-desc">Poll download progress</span>
+        </div>
+        <div class="tool-row">
+          <code class="tool-name">orascribe_transcribe_file</code>
+          <span class="tool-desc">Transcribe audio/video (returns job ID)</span>
+        </div>
+        <div class="tool-row">
+          <code class="tool-name">orascribe_get_job_status</code>
+          <span class="tool-desc">Poll any job's progress</span>
+        </div>
+        <div class="tool-row">
+          <code class="tool-name">orascribe_get_transcript</code>
+          <span class="tool-desc">Get completed transcription metadata</span>
+        </div>
+        <div class="tool-row">
+          <code class="tool-name">orascribe_export_transcript</code>
+          <span class="tool-desc">Export transcript to any format</span>
+        </div>
+        <div class="tool-row">
+          <code class="tool-name">orascribe_list_projects</code>
+          <span class="tool-desc">List ORASCRIBE projects</span>
+        </div>
+        <div class="tool-row">
+          <code class="tool-name">orascribe_get_project_info</code>
+          <span class="tool-desc">Get project details</span>
+        </div>
+      </div>
+      <a href="../mcp/" class="btn btn--outline" data-reveal>
+        <span>Full MCP reference →</span>
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 3.5 13 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </div>
+  </section>
+
+  <section class="verification">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker" data-reveal><span class="dot"></span> Verify the connection</p>
+        <div class="section-head-row">
+          <h2 class="h2" data-reveal style="--i:1">Make sure it works.</h2>
+          <p class="section-aside" data-reveal style="--i:2">After setup, verify MCP initialization, tool discovery, and a real transcription test.</p>
+        </div>
+      </div>
+      <ol class="steps" data-reveal>
+        <li class="step">
+          <span class="step-num mono">01</span>
+          <span class="step-dot" aria-hidden="true"></span>
+          <h3>Start the server</h3>
+          <p>ORASCRIBE launches `Orascribe.exe --mcp-server` as a stdio subprocess.</p>
+        </li>
+        <li class="step" style="--i:1">
+          <span class="step-num mono">02</span>
+          <span class="step-dot" aria-hidden="true"></span>
+          <h3>MCP initialize</h3>
+          <p>Your agent sends `initialize` and receives server capabilities and tool list.</p>
+        </li>
+        <li class="step" style="--i:2">
+          <span class="step-num mono">03</span>
+          <span class="step-dot" aria-hidden="true"></span>
+          <h3>Tool discovery</h3>
+          <p>`tools/list` returns all 11 ORASCRIBE tools with input schemas.</p>
+        </li>
+        <li class="step" style="--i:3">
+          <span class="step-num mono">04</span>
+          <span class="step-dot" aria-hidden="true"></span>
+          <h3>Tool invocation</h3>
+          <p>Call `orascribe_transcribe_file` with an audio path — get a job ID back.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-main">
+    <div class="footer-brand">
+      <a class="brand" href="../" aria-label="ORASCRIBE home">
+        <img class="brand-mark" src="../assets/img/orascribe-logo.svg" alt="" width="34" height="34">
+        <span class="brand-type"><span class="brand-name">ORASCRIBE</span><span class="brand-sub">Local transcription studio</span></span>
+      </a>
+      <p>Every word, kept — on the machine it was spoken on.</p>
+    </div>
+    <div class="footer-cols">
+      <div class="footer-col">
+        <p class="mono">Product</p>
+        <a href="../#features">Features</a>
+        <a href="../#workflow">Workflow</a>
+        <a href="../#demo">Launch film</a>
+        <a href="../#download">Download</a>
+        <a href="index.html">AI Agents</a>
+      </div>
+      <div class="footer-col">
+        <p class="mono">MCP</p>
+        <a href="../mcp/">MCP Reference</a>
+        <a href="../mcp/#tools">Tool Reference</a>
+        <a href="#clients">Setup Guides</a>
+      </div>
+      <div class="footer-col">
+        <p class="mono">Project</p>
+        <a href="https://github.com/ORASCRIBE" rel="noopener">GitHub organization <span aria-hidden="true">↗</span></a>
+        <a href="https://github.com/ohidurORA" rel="noopener">ohidurORA <span aria-hidden="true">↗</span></a>
+        <a href="https://github.com/ORASCRIBE/orascribe.github.io/releases/latest" rel="noopener">Releases <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </div>
+  <div class="wrap footer-base">
+    <span>© 2026 ORASCRIBE</span>
+    <span>Built in Rust. No cookies, no analytics, no third-party fonts.</span>
+    <a href="#top">Back to top ↑</a>
+  </div>
+</footer>
+
+<script src="../assets/js/config.js"></script>
+<script src="../assets/js/site.js"></script>
+</body>
+</html>

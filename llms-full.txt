@@ -1,0 +1,172 @@
+# ORASCRIBE — Full Documentation for AI Agents
+
+ORASCRIBE is a local audio transcription studio for Windows with Model Context Protocol (MCP) integration for AI agents.
+
+## Overview
+
+ORASCRIBE runs whisper.cpp models locally on your machine. The MCP server exposes transcription as tools your AI agent can call — no cloud API, no uploads, no account required. All audio and transcripts stay on your computer.
+
+## Transport
+
+- **Protocol:** Model Context Protocol (2024-11-05)
+- **Transport:** stdio (local subprocess)
+- **Server command:** `Orascribe.exe --mcp-server`
+- **Network:** No HTTP server is opened. No network port is opened.
+
+## MCP Tools Reference
+
+### 1. orascribe_get_capabilities
+**Description:** Return ORASCRIBE application capabilities, version, and MCP transport info.
+**Input:** none
+**Output:** 
+- name: "ORASCRIBE"
+- version: "1.0.0"
+- description: "Local audio transcription studio for Windows"
+- transport: "stdio"
+- models: { catalog_total: 144, runnable: 40, preview: 104 }
+- installed_models: count
+- models_dir: path
+- data_dir: path
+
+### 2. orascribe_list_models
+**Description:** List models from the ORASCRIBE catalogue with filter and pagination.
+**Input:**
+- filter: "all" | "runnable" | "installed" | "preview" (default: "all")
+- limit: integer 1-200 (default: 50)
+- offset: integer (default: 0)
+**Output:**
+- filter, total, offset, limit, returned count
+- models: array of { name, family, engine, runnable, installed, size_mb, params, languages, diarization, min_ram_gb, quality, note }
+
+### 3. orascribe_get_model_status
+**Description:** Check whether a specific model is installed and runnable.
+**Input:** model_name (string, required)
+**Output:**
+- model_name, status ("installed" | "downloadable" | "preview" | "unknown")
+- runnable (boolean), installed (boolean)
+- model_path (string or null), size_mb (number or null), engine (string or null)
+
+### 4. orascribe_download_model
+**Description:** Download a model from Hugging Face. Returns a job ID for progress polling.
+**Input:** model_name (string, required)
+**Output:**
+- job_id (string), model_name (string), status ("queued"), message
+**Next step:** Poll with orascribe_get_download_status using the job_id.
+
+### 5. orascribe_get_download_status
+**Description:** Get the progress of a model download job.
+**Input:** job_id (string, required)
+**Output:**
+- job_id, kind ("download"), status ("queued"|"running"|"completed"|"failed"|"cancelled")
+- progress (0-1), created_ms, updated_ms
+- error (string, if failed)
+- model_name, path, size_bytes (if completed)
+
+### 6. orascribe_transcribe_file
+**Description:** Submit an audio or video file for transcription. Returns a job ID for progress polling.
+**Input:**
+- file_path (string, required)
+- model_name (string, required)
+- language (string, optional ISO code, null for auto-detect)
+- threads (integer 1-16, default: 4)
+**Output:**
+- job_id (string), file_path, model_name, status ("queued"), message
+**Next step:** Poll with orascribe_get_job_status using the job_id.
+
+### 7. orascribe_get_job_status
+**Description:** Get the status and progress of any job (download, transcription, export).
+**Input:** job_id (string, required)
+**Output:**
+- job_id, kind ("download"|"transcribe"|"export")
+- status ("queued"|"running"|"completed"|"failed"|"cancelled")
+- progress (0-1), created_ms, updated_ms
+- error (string, if failed)
+
+### 8. orascribe_get_transcript
+**Description:** Retrieve the transcript for a completed transcription job.
+**Input:** job_id (string, required)
+**Output:**
+- job_id, status ("completed"), word_count, segment_count, duration_ms, language
+
+### 9. orascribe_export_transcript
+**Description:** Export a completed transcription to a supported format.
+**Input:**
+- job_id (string, required)
+- format: "md"|"srt"|"docx"|"doc"|"txt"|"vtt"|"json"|"csv"|"tsv"|"html"|"lrc"|"rtf" (default: "md")
+- output_path (string, optional)
+**Output:**
+- job_id, format, output_path, status ("queued"), message
+**Next step:** Poll with orascribe_get_job_status using the job_id.
+
+### 10. orascribe_list_projects
+**Description:** List all ORASCRIBE projects.
+**Input:** none
+**Output:**
+- total (number), projects: array of { id, title, created_ms, modified_ms, format_id, audio_path }
+
+### 11. orascribe_get_project_info
+**Description:** Get detailed information about a specific project.
+**Input:** project_id (string, required)
+**Output:**
+- id, title, created_ms, updated_ms, format_id, audio_path, model_name
+
+## Typical Agent Workflow
+
+1. Call orascribe_get_capabilities to confirm ORASCRIBE is installed
+2. Call orascribe_list_models with filter: "runnable" to discover runnable models
+3. Call orascribe_get_model_status for the desired model
+4. If "downloadable", call orascribe_download_model and save the job_id
+5. Poll orascribe_get_download_status until completed
+6. Call orascribe_transcribe_file with audio file path and model name, save job_id
+7. Poll orascribe_get_job_status until completed
+8. Call orascribe_get_transcript to get transcript metadata
+9. Call orascribe_export_transcript with desired format
+
+## Security
+
+- No network exposure (stdio only)
+- No secrets or API keys required
+- Local file access only (models, projects, user-specified audio paths)
+- No arbitrary command execution
+
+## Installation CLI (@orascribe/cli)
+
+Commands:
+- `npx -y @orascribe/cli setup --client <agent>` - Install and configure ORASCRIBE for an AI agent
+- `npx -y @orascribe/cli list` - List supported AI agent clients
+- `npx -y @orascribe/cli doctor` - Check ORASCRIBE installation health
+- `npx -y @orascribe/cli remove --client <agent>` - Remove ORASCRIBE MCP configuration
+
+Supported clients: claude-code, cline, opencode, codex, continue, aider, goose, kimi-code, roo-code, zed, and others.
+
+Note: @orascribe/cli is implemented locally and ready for publication. Public npm installation will be available once publishing credentials are configured.
+
+## Agent Setup Guides
+
+Each agent has a dedicated page with automatic installation, manual configuration, copyable commands, and verification steps:
+
+- Claude Code: https://orascribe.github.io/agents/claude-code/
+- Cline: https://orascribe.github.io/agents/cline/
+- OpenCode: https://orascribe.github.io/agents/opencode/
+- Codex CLI: https://orascribe.github.io/agents/codex/
+- Continue: https://orascribe.github.io/agents/continue/
+- Aider: https://orascribe.github.io/agents/aider/
+- Goose: https://orascribe.github.io/agents/goose/
+- Kimi Code: https://orascribe.github.io/agents/kimi-code/
+- Roo Code: https://orascribe.github.io/agents/roo-code/
+- Kilo Code: https://orascribe.github.io/agents/kilo-code/
+- Atom Code: https://orascribe.github.io/agents/atom-code/
+- OpenClaw: https://orascribe.github.io/agents/openclaw/
+- Hermes Agent: https://orascribe.github.io/agents/hermes-agent/
+- PraisonAI: https://orascribe.github.io/agents/praisonai/
+- Zed: https://orascribe.github.io/agents/zed/
+- Code Zero: https://orascribe.github.io/agents/code-zero/
+- Dyad: https://orascribe.github.io/agents/dyad/
+- Mimo Code: https://orascribe.github.io/agents/mimo-code/
+- DeepSeek R1: https://orascribe.github.io/agents/deepseek-r1/ (model, not an MCP client)
+- Other MCP clients: https://orascribe.github.io/agents/other-mcp-clients/
+
+## Source Repositories
+
+- Application: https://github.com/ORASCRIBE/orascribe
+- Website: https://github.com/ORASCRIBE/orascribe.github.io

@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kilo Code — ORASCRIBE MCP Setup</title>
+<meta name="description" content="Kilo Code — ORASCRIBE MCP setup information. Product identity could not be independently verified.">
+<meta name="theme-color" content="#f8faf7">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://orascribe.github.io/agents/kilo-code/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ORASCRIBE">
+<meta property="og:title" content="Kilo Code — ORASCRIBE MCP Setup">
+<meta property="og:description" content="Kilo Code — ORASCRIBE MCP setup information.">
+<meta property="og:url" content="https://orascribe.github.io/agents/kilo-code/">
+<meta property="og:image" content="https://orascribe.github.io/assets/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Kilo Code — ORASCRIBE MCP Setup">
+<meta name="twitter:description" content="Kilo Code — ORASCRIBE MCP setup information.">
+<meta name="twitter:image" content="https://orascribe.github.io/assets/img/og.png">
+<link rel="icon" href="../../assets/img/orascribe-icon-256.png" type="image/png">
+<link rel="apple-touch-icon" href="../../assets/img/orascribe-icon-256.png">
+<link rel="preload" href="../../assets/fonts/Alata-Regular.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="../../assets/fonts/InstrumentSans.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="../../assets/css/site.css">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header" data-header>
+  <div class="wrap header-inner">
+    <a class="brand" href="../../" aria-label="ORASCRIBE home">
+      <img class="brand-mark" src="../../assets/img/orascribe-logo.svg" alt="" width="34" height="34">
+      <span class="brand-type"><span class="brand-name">ORASCRIBE</span><span class="brand-sub">Local transcription studio</span></span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="../../#features">Features</a>
+      <a href="../../#workflow">Workflow</a>
+      <a href="../../#demo">Launch film</a>
+      <a href="../../#download">Download</a>
+      <a href="../index.html">AI Agents</a>
+    </nav>
+    <div class="header-actions">
+      <a class="btn btn--forest btn--small" href="../../#download"><span>Download</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v7.2M4.9 6.8 8 9.9l3.1-3.1M3 12.8h10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" data-menu-toggle><span class="sr-only">Menu</span><span></span><span></span></button>
+    </div>
+  </div>
+  <div class="mobile-nav" id="mobile-nav" data-mobile-nav hidden>
+    <a href="../../#features">Features</a>
+    <a href="../../#workflow">Workflow</a>
+    <a href="../../#demo">Launch film</a>
+    <a href="../../#download">Download</a>
+    <a href="../index.html">AI Agents</a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="wrap hero-inner">
+      <p class="kicker hero-kicker"><span class="dot"></span> Kilo Code · MCP setup guide</p>
+      <h1 class="hero-title"><span class="line"><span>Kilo Code</span></span><span class="line line--accent"><span>+ ORASCRIBE</span></span></h1>
+      <div class="hero-intro">
+        <p class="lede">Connect Kilo Code to ORASCRIBE, a local transcription MCP server.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="features" id="unverified">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker" data-reveal><span class="dot"></span> Important notice</p>
+        <div class="section-head-row">
+          <h2 class="h2" data-reveal style="--i:1">Kilo Code product identity<br>could not be verified.</h2>
+          <p class="section-aside" data-reveal style="--i:2">No verified configuration format, file path, or MCP support status is available for Kilo Code.</p>
+        </div>
+      </div>
+      <div class="dl-card" data-reveal>
+        <h3>What this means</h3>
+        <p>Kilo Code was listed as a requested agent, but its product identity could not be independently confirmed. We cannot provide a verified setup guide until the product's MCP configuration format is known.</p>
+        <h3>What you can do</h3>
+        <p>If Kilo Code supports MCP, try adding an <code>orascribe</code> entry to its MCP server configuration using stdio transport:</p>
+        <div class="copy-block">
+          <pre><code id="cfg-kilo">{
+  "mcpServers": {
+    "orascribe": {
+      "command": "C:\\Users\\&lt;YOUR_USERNAME&gt;\\AppData\\Local\\Programs\\Orascribe\\Orascribe.exe",
+      "args": ["--mcp-server"]
+    }
+  }
+}</code></code>
+          <button class="btn btn--ghost copy-btn" data-copy="cfg-kilo" data-copied="Copied!">Copy</button>
+        </div>
+        <p class="dl-fine">Test status: Not supported — client identity could not be verified.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-main">
+    <div class="footer-brand"><a class="brand" href="../../" aria-label="ORASCRIBE home"><img class="brand-mark" src="../../assets/img/orascribe-logo.svg" alt="" width="34" height="34"><span class="brand-type"><span class="brand-name">ORASCRIBE</span><span class="brand-sub">Local transcription studio</span></span></a><p>Every word, kept — on the machine it was spoken on.</p></div>
+    <div class="footer-cols"><div class="footer-col"><p class="mono">Product</p><a href="../../#features">Features</a><a href="../../#workflow">Workflow</a><a href="../../#download">Download</a><a href="../index.html">AI Agents</a></div><div class="footer-col"><p class="mono">MCP</p><a href="../../mcp/">MCP Reference</a></div><div class="footer-col"><p class="mono">Project</p><a href="https://github.com/ORASCRIBE" rel="noopener">GitHub <span aria-hidden="true">↗</span></a></div></div>
+  </div>
+  <div class="wrap footer-base"><span>© 2026 ORASCRIBE</span><a href="#top">Back to top ↑</a></div>
+</footer>
+
+<script src="../../assets/js/config.js"></script>
+<script src="../../assets/js/site.js"></script>
+<script>
+(function() {
+  var buttons = document.querySelectorAll('.copy-btn');
+  buttons.forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      var target = document.getElementById(btn.getAttribute('data-copy'));
+      if (!target) return;
+      navigator.clipboard.writeText(target.textContent).then(function() {
+        var original = btn.textContent;
+        btn.textContent = btn.getAttribute('data-copied');
+        setTimeout(function() { btn.textContent = original; }, 2000);
+      });
+    });
+  });
+})();
+</script>
+</body>
+</html>

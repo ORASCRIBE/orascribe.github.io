@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DeepSeek R1 — ORASCRIBE Model Compatibility</title>
+<meta name="description" content="DeepSeek R1 is a language model, not an MCP client. Learn how MCP support depends on the host application that wraps DeepSeek R1.">
+<meta name="theme-color" content="#f8faf7">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://orascribe.github.io/agents/deepseek-r1/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ORASCRIBE">
+<meta property="og:title" content="DeepSeek R1 — ORASCRIBE Model Compatibility">
+<meta property="og:description" content="DeepSeek R1 is a language model, not an MCP client.">
+<meta property="og:url" content="https://orascribe.github.io/agents/deepseek-r1/">
+<meta property="og:image" content="https://orascribe.github.io/assets/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="DeepSeek R1 — ORASCRIBE Model Compatibility">
+<meta name="twitter:description" content="DeepSeek R1 is a language model, not an MCP client.">
+<meta name="twitter:image" content="https://orascribe.github.io/assets/img/og.png">
+<link rel="icon" href="../../assets/img/orascribe-icon-256.png" type="image/png">
+<link rel="apple-touch-icon" href="../../assets/img/orascribe-icon-256.png">
+<link rel="preload" href="../../assets/fonts/Alata-Regular.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="../../assets/fonts/InstrumentSans.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="../../assets/css/site.css">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header" data-header>
+  <div class="wrap header-inner">
+    <a class="brand" href="../../" aria-label="ORASCRIBE home">
+      <img class="brand-mark" src="../../assets/img/orascribe-logo.svg" alt="" width="34" height="34">
+      <span class="brand-type"><span class="brand-name">ORASCRIBE</span><span class="brand-sub">Local transcription studio</span></span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="../../#features">Features</a>
+      <a href="../../#workflow">Workflow</a>
+      <a href="../../#demo">Launch film</a>
+      <a href="../../#download">Download</a>
+      <a href="../index.html">AI Agents</a>
+    </nav>
+    <div class="header-actions">
+      <a class="btn btn--forest btn--small" href="../../#download"><span>Download</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v7.2M4.9 6.8 8 9.9l3.1-3.1M3 12.8h10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" data-menu-toggle><span class="sr-only">Menu</span><span></span><span></span></button>
+    </div>
+  </div>
+  <div class="mobile-nav" id="mobile-nav" data-mobile-nav hidden>
+    <a href="../../#features">Features</a>
+    <a href="../../#workflow">Workflow</a>
+    <a href="../../#demo">Launch film</a>
+    <a href="../../#download">Download</a>
+    <a href="../index.html">AI Agents</a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="wrap hero-inner">
+      <p class="kicker hero-kicker"><span class="dot"></span> DeepSeek R1 · Model compatibility</p>
+      <h1 class="hero-title"><span class="line"><span>DeepSeek R1</span></span><span class="line line--accent"><span>is a model, not a client</span></span></h1>
+      <div class="hero-intro">
+        <p class="lede">DeepSeek R1 is a language model, not an MCP-capable client. MCP support depends on the host application (e.g., OpenCode, Claude Code) that wraps or provides access to DeepSeek R1.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="features" id="explanation">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker" data-reveal><span class="dot"></span> Understanding the distinction</p>
+        <div class="section-head-row">
+          <h2 class="h2" data-reveal style="--i:1">Model vs. MCP client.</h2>
+          <p class="section-aside" data-reveal style="--i:2">DeepSeek R1 is a language model. It does not implement the Model Context Protocol and cannot directly connect to ORASCRIBE's MCP server.</p>
+        </div>
+      </div>
+      <div class="bento" data-reveal>
+        <article class="card">
+          <div class="card-copy">
+            <h3 class="card-title">What DeepSeek R1 is</h3>
+            <p class="card-body">A large language model trained by DeepSeek. It processes text and generates responses. It has no concept of MCP servers, tools, or stdio transport.</p>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-copy">
+            <h3 class="card-title">What an MCP client is</h3>
+            <p class="card-body">An application like Claude Code, OpenCode, or Continue that implements the MCP protocol, can spawn MCP server subprocesses, and can call MCP tools.</p>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-copy">
+            <h3 class="card-title">How they connect</h3>
+            <p class="card-body">If you access DeepSeek R1 through an MCP-capable host (e.g., OpenCode configured with DeepSeek R1 as the model), that host can connect to ORASCRIBE's MCP server. Configure the <em>host</em>, not DeepSeek R1 itself.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="features" id="configure-host">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker" data-reveal><span class="dot"></span> What to configure instead</p>
+        <div class="section-head-row">
+          <h2 class="h2" data-reveal style="--i:1">Configure your host application.</h2>
+          <p class="section-aside" data-reveal style="--i:2">If you use DeepSeek R1 through an MCP-capable client, set up ORASCRIBE on that client.</p>
+        </div>
+      </div>
+      <div class="dl-grid" data-reveal>
+        <div class="dl-card">
+          <h3>OpenCode</h3>
+          <p><code>npx -y @orascribe/cli setup --client opencode</code></p>
+        </div>
+        <div class="dl-card">
+          <h3>Claude Code</h3>
+          <p><code>npx -y @orascribe/cli setup --client claude-code</code></p>
+        </div>
+        <div class="dl-card">
+          <h3>Continue</h3>
+          <p><code>npx -y @orascribe/cli setup --client continue</code></p>
+        </div>
+        <div class="dl-card">
+          <h3>Zed</h3>
+          <p><code>npx -y @orascribe/cli setup --client zed</code></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="features" id="requirements">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker" data-reveal><span class="dot"></span> Requirements and limitations</p>
+        <div class="section-head-row">
+          <h2 class="h2" data-reveal style="--i:1">What to expect.</h2>
+          <p class="section-aside" data-reveal style="--i:2">DeepSeek R1 itself cannot be configured for MCP.</p>
+        </div>
+      </div>
+      <div class="dl-grid" data-reveal>
+        <div class="dl-card">
+          <h3>MCP support</h3>
+          <p>N/A — DeepSeek R1 is a model, not an MCP client.</p>
+        </div>
+        <div class="dl-card">
+          <h3>Automatic setup</h3>
+          <p>Not applicable.</p>
+        </div>
+        <div class="dl-card">
+          <h3>Manual setup</h3>
+          <p>Not applicable.</p>
+        </div>
+        <div class="dl-card">
+          <h3>Test status</h3>
+          <p>Not applicable — MCP support depends on the host application.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-main">
+    <div class="footer-brand"><a class="brand" href="../../" aria-label="ORASCRIBE home"><img class="brand-mark" src="../../assets/img/orascribe-logo.svg" alt="" width="34" height="34"><span class="brand-type"><span class="brand-name">ORASCRIBE</span><span class="brand-sub">Local transcription studio</span></span></a><p>Every word, kept — on the machine it was spoken on.</p></div>
+    <div class="footer-cols"><div class="footer-col"><p class="mono">Product</p><a href="../../#features">Features</a><a href="../../#workflow">Workflow</a><a href="../../#download">Download</a><a href="../index.html">AI Agents</a></div><div class="footer-col"><p class="mono">MCP</p><a href="../../mcp/">MCP Reference</a></div><div class="footer-col"><p class="mono">Project</p><a href="https://github.com/ORASCRIBE" rel="noopener">GitHub <span aria-hidden="true">↗</span></a></div></div>
+  </div>
+  <div class="wrap footer-base"><span>© 2026 ORASCRIBE</span><a href="#top">Back to top ↑</a></div>
+</footer>
+
+<script src="../../assets/js/config.js"></script>
+<script src="../../assets/js/site.js"></script>
+</body>
+</html>

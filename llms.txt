@@ -1,0 +1,65 @@
+# ORASCRIBE
+
+ORASCRIBE is a local audio transcription studio for Windows with Model Context Protocol (MCP) integration for AI agents.
+
+## MCP Integration
+
+ORASCRIBE exposes its transcription engine as an MCP server over stdio transport. AI agents can discover models, download them, transcribe audio, and export results — all running locally.
+
+### MCP Tools
+
+- `orascribe_get_capabilities` - App version, model counts, transport info
+- `orascribe_list_models` - Catalogue models with filter and pagination
+- `orascribe_get_model_status` - Check if a model is installed/downloadable
+- `orascribe_download_model` - Download a model (returns job ID)
+- `orascribe_get_download_status` - Poll download progress
+- `orascribe_transcribe_file` - Transcribe audio/video (returns job ID)
+- `orascribe_get_job_status` - Poll any job's progress
+- `orascribe_get_transcript` - Get completed transcription metadata
+- `orascribe_export_transcript` - Export transcript to any format
+- `orascribe_list_projects` - List ORASCRIBE projects
+- `orascribe_get_project_info` - Get project details
+
+## Documentation
+
+- Main site: https://orascribe.github.io/
+- MCP Reference: https://orascribe.github.io/mcp/
+- AI Agents setup: https://orascribe.github.io/agents/
+
+## Agent Setup Guides
+
+- Claude Code: https://orascribe.github.io/agents/claude-code/
+- Cline: https://orascribe.github.io/agents/cline/
+- OpenCode: https://orascribe.github.io/agents/opencode/
+- Codex CLI: https://orascribe.github.io/agents/codex/
+- Continue: https://orascribe.github.io/agents/continue/
+- Aider: https://orascribe.github.io/agents/aider/
+- Goose: https://orascribe.github.io/agents/goose/
+- Kimi Code: https://orascribe.github.io/agents/kimi-code/
+- Roo Code: https://orascribe.github.io/agents/roo-code/
+- Kilo Code: https://orascribe.github.io/agents/kilo-code/
+- Atom Code: https://orascribe.github.io/agents/atom-code/
+- OpenClaw: https://orascribe.github.io/agents/openclaw/
+- Hermes Agent: https://orascribe.github.io/agents/hermes-agent/
+- PraisonAI: https://orascribe.github.io/agents/praisonai/
+- Zed: https://orascribe.github.io/agents/zed/
+- Code Zero: https://orascribe.github.io/agents/code-zero/
+- Dyad: https://orascribe.github.io/agents/dyad/
+- Mimo Code: https://orascribe.github.io/agents/mimo-code/
+- DeepSeek R1: https://orascribe.github.io/agents/deepseek-r1/
+- Other MCP clients: https://orascribe.github.io/agents/other-mcp-clients/
+
+## CLI
+
+Installation CLI: `@orascribe/cli`
+- `npx -y @orascribe/cli setup --client <agent>`
+- `npx -y @orascribe/cli doctor`
+- `npx -y @orascribe/cli list`
+- `npx -y @orascribe/cli remove --client <agent>`
+
+Note: @orascribe/cli is implemented locally and ready for publication.
+
+## Source
+
+- Application: https://github.com/ORASCRIBE/orascribe
+- Website: https://github.com/ORASCRIBE/orascribe.github.io

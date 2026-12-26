@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MCP Reference — ORASCRIBE</title>
+<meta name="description" content="Complete MCP tool reference for ORASCRIBE. All 11 tools with schemas, descriptions, and examples.">
+<meta name="theme-color" content="#f8faf7">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://orascribe.github.io/mcp/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ORASCRIBE">
+<meta property="og:title" content="MCP Reference — ORASCRIBE">
+<meta property="og:description" content="Complete MCP tool reference for ORASCRIBE.">
+<meta property="og:url" content="https://orascribe.github.io/mcp/">
+<meta property="og:image" content="https://orascribe.github.io/assets/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="MCP Reference — ORASCRIBE">
+<meta name="twitter:description" content="Complete MCP tool reference for ORASCRIBE.">
+<meta name="twitter:image" content="https://orascribe.github.io/assets/img/og.png">
+<link rel="icon" href="../assets/img/orascribe-icon-256.png" type="image/png">
+<link rel="apple-touch-icon" href="../assets/img/orascribe-icon-256.png">
+<link rel="preload" href="../assets/fonts/Alata-Regular.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="../assets/fonts/InstrumentSans.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="../assets/css/site.css">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header" data-header>
+  <div class="wrap header-inner">
+    <a class="brand" href="../" aria-label="ORASCRIBE home">
+      <img class="brand-mark" src="../assets/img/orascribe-logo.svg" alt="" width="34" height="34">
+      <span class="brand-type">
+        <span class="brand-name">ORASCRIBE</span>
+        <span class="brand-sub">Local transcription studio</span>
+      </span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="../#features">Features</a>
+      <a href="../#workflow">Workflow</a>
+      <a href="../#demo">Launch film</a>
+      <a href="../#download">Download</a>
+      <a href="agents/index.html">AI Agents</a>
+    </nav>
+    <div class="header-actions">
+      <a class="btn btn--forest btn--small" href="../#download">
+        <span>Download</span>
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v7.2M4.9 6.8 8 9.9l3.1-3.1M3 12.8h10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" data-menu-toggle>
+        <span class="sr-only">Menu</span>
+        <span></span><span></span>
+      </button>
+    </div>
+  </div>
+  <div class="mobile-nav" id="mobile-nav" data-mobile-nav hidden>
+    <a href="../#features">Features</a>
+    <a href="../#workflow">Workflow</a>
+    <a href="../#demo">Launch film</a>
+    <a href="../#download">Download</a>
+    <a href="agents/index.html">AI Agents</a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="wrap hero-inner">
+      <p class="kicker hero-kicker"><span class="dot"></span> Model Context Protocol reference</p>
+      <h1 class="hero-title">
+        <span class="line"><span>ORASCRIBE MCP</span></span>
+        <span class="line line--accent"><span>tool reference.</span></span>
+      </h1>
+      <div class="hero-intro">
+        <p class="lede">Complete reference for all 11 ORASCRIBE MCP tools. Each tool returns concise structured results suitable for AI-agent consumption.</p>
+        <a class="btn btn--forest" href="agents/index.html">
+          <span>View setup guides</span>
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v7.2M4.9 6.8 8 9.9l3.1-3.1M3 12.8h10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="overview" class="features">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker" data-reveal><span class="dot"></span> Overview</p>
+        <div class="section-head-row">
+          <h2 class="h2" data-reveal style="--i:1">Transport and<br>capabilities.</h2>
+          <p class="section-aside" data-reveal style="--i:2">ORASCRIBE's MCP server runs over stdio as a local subprocess. No HTTP server is opened. All 11 tools are available immediately after MCP initialization.</p>
+        </div>
+      </div>
+      <div class="bento" data-reveal>
+        <article class="card">
+          <div class="card-copy">
+            <h3 class="card-title">Transport</h3>
+            <p class="card-body">stdio — the MCP server is launched as a local subprocess (`Orascribe.exe --mcp-server`). No network port is opened.</p>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-copy">
+            <h3 class="card-title">Protocol version</h3>
+            <p class="card-body">2024-11-05</p>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-copy">
+            <h3 class="card-title">Tools</h3>
+            <p class="card-body">11 tools covering model discovery, download, transcription, job management, export, and projects.</p>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-copy">
+            <h3 class="card-title">Privacy</h3>
+            <p class="card-body">No audio or transcript data leaves the computer. All processing is local.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="tools" class="features">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker" data-reveal><span class="dot"></span> Tool reference</p>
+        <div class="section-head-row">
+          <h2 class="h2" data-reveal style="--i:1">All 11 ORASCRIBE<br>MCP tools.</h2>
+          <p class="section-aside" data-reveal style="--i:2">Each tool's name, description, input schema, and response structure.</p>
+        </div>
+      </div>
+      <div class="tools-reference" data-reveal>
+        <div class="tool-entry">
+          <h3>orascribe_get_capabilities</h3>
+          <p class="tool-desc">Return ORASCRIBE application capabilities, version, and MCP transport info.</p>
+          <p class="tool-inputs"><strong>Input:</strong> none</p>
+          <p class="tool-output"><strong>Output:</strong> app name, version, transport, model counts (total/runnable/preview), installed model count, models directory path, data directory path.</p>
+        </div>
+        <div class="tool-entry">
+          <h3>orascribe_list_models</h3>
+          <p class="tool-desc">List models from the ORASCRIBE catalogue with filter and pagination.</p>
+          <p class="tool-inputs"><strong>Input:</strong> <code>filter</code> (all|runnable|installed|preview, default: all), <code>limit</code> (1-200, default: 50), <code>offset</code> (default: 0)</p>
+          <p class="tool-output"><strong>Output:</strong> paginated model list with name, family, engine, runnable status, installed status, size, params, languages, diarization, quality, note.</p>
+        </div>
+        <div class="tool-entry">
+          <h3>orascribe_get_model_status</h3>
+          <p class="tool-desc">Check whether a specific model is installed and runnable.</p>
+          <p class="tool-inputs"><strong>Input:</strong> <code>model_name</code> (required)</p>
+          <p class="tool-output"><strong>Output:</strong> status (installed|downloadable|preview|unknown), runnable flag, installed flag, model path, size, engine label.</p>
+        </div>
+        <div class="tool-entry">
+          <h3>orascribe_download_model</h3>
+          <p class="tool-desc">Download a model from Hugging Face. Returns a job ID for progress polling.</p>
+          <p class="tool-inputs"><strong>Input:</strong> <code>model_name</code> (required)</p>
+          <p class="tool-output"><strong>Output:</strong> job_id, model_name, status (queued), message. Poll with <code>orascribe_get_download_status</code>.</p>
+        </div>
+        <div class="tool-entry">
+          <h3>orascribe_get_download_status</h3>
+          <p class="tool-desc">Get the progress of a model download job.</p>
+          <p class="tool-inputs"><strong>Input:</strong> <code>job_id</code> (required)</p>
+          <p class="tool-output"><strong>Output:</strong> job_id, kind (download), status (queued|running|completed|failed|cancelled), progress (0-1), created_ms, updated_ms, error (if failed), model_name, path, size_bytes (if completed).</p>
+        </div>
+        <div class="tool-entry">
+          <h3>orascribe_transcribe_file</h3>
+          <p class="tool-desc">Submit an audio or video file for transcription. Returns a job ID for progress polling.</p>
+          <p class="tool-inputs"><strong>Input:</strong> <code>file_path</code> (required), <code>model_name</code> (required), <code>language</code> (optional ISO code), <code>threads</code> (1-16, default: 4)</p>
+          <p class="tool-output"><strong>Output:</strong> job_id, file_path, model_name, status (queued), message. Poll with <code>orascribe_get_job_status</code>.</p>
+        </div>
+        <div class="tool-entry">
+          <h3>orascribe_get_job_status</h3>
+          <p class="tool-desc">Get the status and progress of any job (download, transcription, export).</p>
+          <p class="tool-inputs"><strong>Input:</strong> <code>job_id</code> (required)</p>
+          <p class="tool-output"><strong>Output:</strong> job_id, kind, status (queued|running|completed|failed|cancelled), progress (0-1), created_ms, updated_ms, error (if failed).</p>
+        </div>
+        <div class="tool-entry">
+          <h3>orascribe_get_transcript</h3>
+          <p class="tool-desc">Retrieve the transcript for a completed transcription job.</p>
+          <p class="tool-inputs"><strong>Input:</strong> <code>job_id</code> (required)</p>
+          <p class="tool-output"><strong>Output:</strong> job_id, status (completed), word_count, segment_count, duration_ms, language.</p>
+        </div>
+        <div class="tool-entry">
+          <h3>orascribe_export_transcript</h3>
+          <p class="tool-desc">Export a completed transcription to a supported format.</p>
+          <p class="tool-inputs"><strong>Input:</strong> <code>job_id</code> (required), <code>format</code> (md|srt|docx|doc|txt|vtt|json|csv|tsv|html|lrc|rtf, default: md), <code>output_path</code> (optional)</p>
+          <p class="tool-output"><strong>Output:</strong> job_id, format, output_path, status (queued). Poll with <code>orascribe_get_job_status</code>.</p>
+        </div>
+        <div class="tool-entry">
+          <h3>orascribe_list_projects</h3>
+          <p class="tool-desc">List all ORASCRIBE projects.</p>
+          <p class="tool-inputs"><strong>Input:</strong> none</p>
+          <p class="tool-output"><strong>Output:</strong> total count, projects array with id, title, created_ms, modified_ms, format_id, audio_path.</p>
+        </div>
+        <div class="tool-entry">
+          <h3>orascribe_get_project_info</h3>
+          <p class="tool-desc">Get detailed information about a specific project.</p>
+          <p class="tool-inputs"><strong>Input:</strong> <code>project_id</code> (required)</p>
+          <p class="tool-output"><strong>Output:</strong> id, title, created_ms, updated_ms, format_id, audio_path, model_name.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="workflow" class="workflow">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker" data-reveal><span class="dot"></span> Typical agent workflow</p>
+        <div class="section-head-row">
+          <h2 class="h2" data-reveal style="--i:1">How an agent uses<br>ORASCRIBE MCP.</h2>
+          <p class="section-aside" data-reveal style="--i:2">Step-by-step flow from discovering models to exporting a transcript.</p>
+        </div>
+      </div>
+      <ol class="steps" data-reveal>
+        <li class="step">
+          <span class="step-num mono">01</span>
+          <span class="step-dot" aria-hidden="true"></span>
+          <h3>Check installation</h3>
+          <p>Call <code>orascribe_get_capabilities</code> to confirm ORASCRIBE is installed and discover model counts.</p>
+        </li>
+        <li class="step" style="--i:1">
+          <span class="step-num mono">02</span>
+          <span class="step-dot" aria-hidden="true"></span>
+          <h3>Discover models</h3>
+          <p>Call <code>orascribe_list_models</code> with <code>filter: "runnable"</code> to see models that can run on this machine.</p>
+        </li>
+        <li class="step" style="--i:2">
+          <span class="step-num mono">03</span>
+          <span class="step-dot" aria-hidden="true"></span>
+          <h3>Check model status</h3>
+          <p>Call <code>orascribe_get_model_status</code> for the desired model. If "downloadable", proceed to step 4.</p>
+        </li>
+        <li class="step" style="--i:3">
+          <span class="step-num mono">04</span>
+          <span class="step-dot" aria-hidden="true"></span>
+          <h3>Download model</h3>
+          <p>Call <code>orascribe_download_model</code> with the model name. Save the returned <code>job_id</code>.</p>
+        </li>
+        <li class="step" style="--i:4">
+          <span class="step-num mono">05</span>
+          <span class="step-dot" aria-hidden="true"></span>
+          <h3>Monitor download</h3>
+          <p>Poll <code>orascribe_get_download_status</code> with the job ID until status is "completed".</p>
+        </li>
+        <li class="step" style="--i:5">
+          <span class="step-num mono">06</span>
+          <span class="step-dot" aria-hidden="true"></span>
+          <h3>Transcribe</h3>
+          <p>Call <code>orascribe_transcribe_file</code> with the audio file path and model name. Save the returned <code>job_id</code>.</p>
+        </li>
+        <li class="step" style="--i:6">
+          <span class="step-num mono">07</span>
+          <span class="step-dot" aria-hidden="true"></span>
+          <h3>Monitor transcription</h3>
+          <p>Poll <code>orascribe_get_job_status</code> until status is "completed".</p>
+        </li>
+        <li class="step" style="--i:7">
+          <span class="step-num mono">08</span>
+          <span class="step-dot" aria-hidden="true"></span>
+          <h3>Get transcript</h3>
+          <p>Call <code>orascribe_get_transcript</code> to retrieve transcript metadata.</p>
+        </li>
+        <li class="step" style="--i:8">
+          <span class="step-num mono">09</span>
+          <span class="step-dot" aria-hidden="true"></span>
+          <h3>Export</h3>
+          <p>Call <code>orascribe_export_transcript</code> with the desired format (md, srt, json, etc.).</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="security" class="features">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker" data-reveal><span class="dot"></span> Security</p>
+        <div class="section-head-row">
+          <h2 class="h2" data-reveal style="--i:1">Security model.</h2>
+          <p class="section-aside" data-reveal style="--i:2">ORASCRIBE MCP is designed for local, private use.</p>
+        </div>
+      </div>
+      <div class="bento" data-reveal>
+        <article class="card">
+          <div class="card-copy">
+            <h3 class="card-title">No network exposure</h3>
+            <p class="card-body">The MCP server communicates over stdio only. No HTTP server is bound to any network interface.</p>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-copy">
+            <h3 class="card-title">No secrets</h3>
+            <p class="card-body">ORASCRIBE never asks for API keys, tokens, or credentials. No secrets are stored or transmitted.</p>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-copy">
+            <h3 class="card-title">Local file access only</h3>
+            <p class="card-body">File access is restricted to explicitly permitted locations (models directory, projects directory, user-specified audio paths).</p>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-copy">
+            <h3 class="card-title">No arbitrary commands</h3>
+            <p class="card-body">The MCP server never executes arbitrary commands supplied by the client.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-main">
+    <div class="footer-brand">
+      <a class="brand" href="../" aria-label="ORASCRIBE home">
+        <img class="brand-mark" src="../assets/img/orascribe-logo.svg" alt="" width="34" height="34">
+        <span class="brand-type"><span class="brand-name">ORASCRIBE</span><span class="brand-sub">Local transcription studio</span></span>
+      </a>
+      <p>Every word, kept — on the machine it was spoken on.</p>
+    </div>
+    <div class="footer-cols">
+      <div class="footer-col">
+        <p class="mono">Product</p>
+        <a href="../#features">Features</a>
+        <a href="../#workflow">Workflow</a>
+        <a href="../#demo">Launch film</a>
+        <a href="../#download">Download</a>
+        <a href="agents/index.html">AI Agents</a>
+      </div>
+      <div class="footer-col">
+        <p class="mono">MCP</p>
+        <a href="#tools">Tool Reference</a>
+        <a href="#workflow">Agent Workflow</a>
+        <a href="#security">Security</a>
+      </div>
+      <div class="footer-col">
+        <p class="mono">Project</p>
+        <a href="https://github.com/ORASCRIBE" rel="noopener">GitHub organization <span aria-hidden="true">↗</span></a>
+        <a href="https://github.com/ohidurORA" rel="noopener">ohidurORA <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </div>
+  <div class="wrap footer-base">
+    <span>© 2026 ORASCRIBE</span>
+    <span>Built in Rust. No cookies, no analytics, no third-party fonts.</span>
+    <a href="#top">Back to top ↑</a>
+  </div>
+</footer>
+
+<script src="../assets/js/config.js"></script>
+<script src="../assets/js/site.js"></script>
+</body>
+</html>
