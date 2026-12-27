@@ -175,12 +175,12 @@
     film.appendChild(iframe);
     film.classList.add("is-playing");
     clearActiveChapter();
-    setNote("Playing the YouTube demo. The embed only loads when you press play.");
+    setNote("Playing the ORASCRIBE launch film.");
   }
 
   function mountLocal(start) {
     if (!config.launchFilm) {
-      setNote("The launch film is being prepared. The interface preview above is real.");
+      setNote("The launch film is not available right now. The interface preview above is real.");
       return;
     }
     var video = document.createElement("video");
@@ -201,7 +201,7 @@
       setActiveChapter(video.currentTime);
     });
     video.addEventListener("error", function () {
-      setNote("The launch film is still being prepared. The interface preview above is real.");
+      setNote("The launch film could not be loaded. The interface preview above is real.");
       if (localVideo) {
         localVideo.remove();
         localVideo = null;
@@ -217,7 +217,7 @@
     film.appendChild(video);
     film.classList.add("is-playing");
     localVideo = video;
-    setNote("Playing the self-hosted launch film. No embed, no third-party request.");
+    setNote("Playing the ORASCRIBE launch film.");
     video.focus({ preventScroll: true });
   }
 
