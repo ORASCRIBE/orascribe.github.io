@@ -226,7 +226,7 @@
       </ol>
 
       <h2 id="verify">SmartScreen and SHA-256 verification</h2>
-      <p>Release 1.0.0 builds are <strong>unsigned</strong>, so Windows SmartScreen may show a warning the first time you run the installer or executable. Choose <strong>More info</strong> &rarr; <strong>Run anyway</strong> if you trust the download source, or verify the file first against <code>SHA256SUMS.txt</code>.</p>
+      <p>Release 1.0.0 builds are <strong>unsigned</strong>, so Windows SmartScreen may show a warning the first time you run the installer or executable. If Windows warns about the installer, stop and check the publisher’s release information before deciding how to proceed.</p>
       <p>In PowerShell, compute the hash and compare it with the published value:</p>
       <pre><code>Get-FileHash .\Orascribe-1.0.0-Setup.exe -Algorithm SHA256
 Get-FileHash .\orascribe-1.0.0-windows-x64.zip -Algorithm SHA256</code></pre>
@@ -305,8 +305,10 @@ Get-FileHash .\orascribe-1.0.0-windows-x64.zip -Algorithm SHA256</code></pre>
     <div class="wrap">
       <h2 class="h2">CLI and MCP installation</h2>
       <p>The Windows application contains the MCP server. The optional CLI launches an existing installation and helps configure client settings.</p>
-      <p>The npm package is not yet published. Download the Windows application first, then see the <a href="/agents/">AI Agents directory</a> for manual integration guidance.</p>
+      <p>The public CLI is orascrive@0.1.0. Download the Windows application first, then see the <a href="/agents/">AI Agents directory</a> for manual integration guidance.</p>
       <p>To connect manually, run the installed executable with <code>--mcp-server</code> as its argument. Verify that your client discovers the ORASCRIBE tools.</p>
+      <div class="copy-block"><pre><code id="cli-status">npx --yes orascrive@0.1.0 status</code></pre><button class="btn btn--ghost copy-btn" data-copy="cli-status" data-copied="Copied!">Copy</button></div>
+      <p>Use Node.js 22.12 or newer. If status cannot locate the application, install the Windows desktop app or set ORASCRIBE_EXE to its full executable path.</p>
       <p><a href="/mcp/">Read the MCP reference</a></p>
     </div>
   </section>

@@ -67,7 +67,7 @@
 </header>
 
 <main id="main">
-<p role="note" style="padding:1rem;margin:0;background:#fff4ce;color:#302600">The npm package is not publicly available. Automatic npm setup commands are currently unavailable. Client configurations have not been independently tested.</p>
+<p role="note" style="padding:1rem;margin:0;background:#fff4ce;color:#302600">The public CLI requires an existing Windows installation. Client setup commands and configurations have not been independently tested. For Codex, follow the connection guide.</p>
   <section class="hero" id="top">
     <div class="wrap hero-inner">
       <p class="kicker hero-kicker"><span class="dot"></span> Model Context Protocol · Local transcription</p>
@@ -165,7 +165,7 @@
         <a href="claude-code/" class="client-card">
           <div class="client-info">
             <span class="client-name">Claude Code</span>
-            <span class="client-status status-verified">Verified MCP</span>
+            <span class="client-status status-verified">Documented; untested</span>
           </div>
           <span class="client-arrow">→</span>
         </a>
@@ -179,21 +179,21 @@
         <a href="opencode/" class="client-card">
           <div class="client-info">
             <span class="client-name">OpenCode</span>
-            <span class="client-status status-verified">Verified MCP</span>
+            <span class="client-status status-verified">Documented; untested</span>
           </div>
           <span class="client-arrow">→</span>
         </a>
         <a href="codex/" class="client-card">
           <div class="client-info">
             <span class="client-name">Codex CLI</span>
-            <span class="client-status status-verified">Verified MCP</span>
+            <span class="client-status status-verified">Documented; untested</span>
           </div>
           <span class="client-arrow">→</span>
         </a>
         <a href="continue/" class="client-card">
           <div class="client-info">
             <span class="client-name">Continue</span>
-            <span class="client-status status-verified">Verified MCP</span>
+            <span class="client-status status-verified">Documented; untested</span>
           </div>
           <span class="client-arrow">→</span>
         </a>
@@ -263,7 +263,7 @@
         <a href="zed/" class="client-card">
           <div class="client-info">
             <span class="client-name">Zed</span>
-            <span class="client-status status-verified">Verified MCP</span>
+            <span class="client-status status-verified">Documented; untested</span>
           </div>
           <span class="client-arrow">→</span>
         </a>
@@ -308,40 +308,10 @@
 
   <section id="install" class="download">
     <div class="wrap">
-      <div class="section-head">
-        <p class="kicker kicker--light" data-reveal><span class="dot dot--orchid"></span> Automatic installation</p>
-        <div class="section-head-row">
-          <h2 class="h2 h2--light" data-reveal style="--i:1">One command.<br>Any agent.</h2>
-          <p class="section-aside section-aside--light" data-reveal style="--i:2">The @orascribe/cli package detects your OS, locates your agent's config file, backs it up, and adds ORASCRIBE — preserving every unrelated MCP server.</p>
-        </div>
-      </div>
-      <div class="dl-grid" data-reveal>
-        <div class="dl-card">
-          <h3>OpenCode</h3>
-          <pre><code>npx -y @orascribe/cli setup --client opencode</code></pre>
-        </div>
-        <div class="dl-card">
-          <h3>Claude Code</h3>
-          <pre><code>npx -y @orascribe/cli setup --client claude-code</code></pre>
-        </div>
-        <div class="dl-card">
-          <h3>Codex CLI</h3>
-          <pre><code>npx -y @orascribe/cli setup --client codex</code></pre>
-        </div>
-        <div class="dl-card">
-          <h3>Continue</h3>
-          <pre><code>npx -y @orascribe/cli setup --client continue</code></pre>
-        </div>
-        <div class="dl-card">
-          <h3>Zed</h3>
-          <pre><code>npx -y @orascribe/cli setup --client zed</code></pre>
-        </div>
-        <div class="dl-card">
-          <h3>Doctor</h3>
-          <pre><code>npx -y @orascribe/cli doctor</code></pre>
-        </div>
-      </div>
-      <p class="dl-fine" data-reveal>Note: @orascribe/cli is implemented locally and ready for publication. Public npm installation will be available once publishing credentials are configured.</p>
+      <h2 class="h2">Install and connect</h2>
+      <p>Install the <a href="/install/">Windows desktop application</a> first. The npm CLI launches an existing installation and does not install the application. Node.js 22.12 or newer is required.</p>
+      <div class="copy-block"><pre><code id="agent-status">npx --yes orascrive@0.1.0 status</code></pre><button class="btn btn--ghost copy-btn" data-copy="agent-status" data-copied="Copied!">Copy</button></div>
+      <p>For Codex, follow the <a href="/agents/codex/">Codex connection guide</a>. For other clients, consult their individual guides and verify tool discovery after restarting. Client configurations are documented and require independent testing.</p>
     </div>
   </section>
 
