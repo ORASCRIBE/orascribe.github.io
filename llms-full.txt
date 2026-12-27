@@ -259,3 +259,5 @@ https://orascribe.github.io/agents/other-mcp-clients/
 https://orascribe.github.io/agents/praisonai/
 https://orascribe.github.io/agents/roo-code/
 https://orascribe.github.io/agents/zed/
+
+DeepSeek Harness Web profile setup: https://orascribe.github.io/agents/deepseek-harness/
