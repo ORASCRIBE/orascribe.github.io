@@ -121,6 +121,8 @@
     </a>
 
     <nav class="nav" aria-label="Primary">
+      <a href="/agents/">AI Agents</a>
+      <a href="/mcp/">MCP</a>
       <a href="/features/">Features</a>
       <a href="/offline-transcription-windows/">Offline</a>
       <a href="/models/">Models</a>
@@ -139,6 +141,8 @@
     </div>
   </div>
   <div class="mobile-nav" id="mobile-nav" data-mobile-nav hidden>
+    <a href="/agents/">AI Agents</a>
+    <a href="/mcp/">MCP</a>
     <a href="/features/">Features</a>
     <a href="/offline-transcription-windows/">Offline transcription</a>
     <a href="/models/">Model guide</a>
@@ -184,7 +188,7 @@
 
       <h2 id="meaning">What offline transcription means here</h2>
       <p>Offline transcription software should do the speech-to-text work on the computer in front of you, not on a server behind a login. ORASCRIBE is built that way: it is a native Windows executable, not a website in a desktop shell. Speech models are not bundled with the download; once you download a model inside the app, it can transcribe without a network connection.</p>
-      <p>The app uses the network in one place only: when you explicitly download a model from Hugging Face. There is no account, API key, upload, telemetry or update check in version 1.0.0. Read the <a href="/privacy/">privacy details</a> for the full breakdown.</p>
+      <p>The app uses the network in one place only: when you explicitly download a model from Hugging Face. There is no account, API key, upload, telemetry or update check in version 1.0.6. Read the <a href="/privacy/">privacy details</a> for the full breakdown.</p>
 
       <h2 id="workflow">The four-step workflow</h2>
       <div class="step-list">
@@ -215,7 +219,7 @@
           <tbody>
             <tr><td>Operating system</td><td>Windows 10 or Windows 11, 64-bit</td></tr>
             <tr><td>CPU</td><td>AVX2 and FMA support: Intel Haswell (2013+) or AMD Excavator (2015+)</td></tr>
-            <tr><td>Inference</td><td>CPU-only in version 1.0.0; no CUDA, DirectML or GPU acceleration</td></tr>
+            <tr><td>Inference</td><td>CPU-only in version 1.0.6; no CUDA, DirectML or GPU acceleration</td></tr>
             <tr><td>Memory</td><td>Catalogue estimates range from 1 GB for the smallest models to 6 GB for the largest Whisper models; Smart Check recommends three tiers that fit your hardware and chosen language</td></tr>
             <tr><td>Disk</td><td>About 19 MB for the app, plus the models you choose (31 MB to about 3 GB each) and space for projects and exports</td></tr>
             <tr><td>Install</td><td>Per-user setup with no administrator rights, or a portable ZIP with no bundled models folder</td></tr>
@@ -247,7 +251,7 @@
         <p>On-demand Whisper models, word-level timing and twelve exports — on Windows 10 or 11.</p>
       </div>
       <div class="page-actions" style="margin-top:0">
-        <a class="btn btn--paper" href="/#download"><span>Download ORASCRIBE 1.0.0</span></a>
+        <a class="btn btn--paper" href="/#download"><span>Download ORASCRIBE 1.0.6</span></a>
         <a class="btn btn--outline" href="/models/"><span>Compare models</span></a>
       </div>
     </section>

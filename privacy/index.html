@@ -121,6 +121,8 @@
     </a>
 
     <nav class="nav" aria-label="Primary">
+      <a href="/agents/">AI Agents</a>
+      <a href="/mcp/">MCP</a>
       <a href="/features/">Features</a>
       <a href="/offline-transcription-windows/">Offline</a>
       <a href="/models/">Models</a>
@@ -139,6 +141,8 @@
     </div>
   </div>
   <div class="mobile-nav" id="mobile-nav" data-mobile-nav hidden>
+    <a href="/agents/">AI Agents</a>
+    <a href="/mcp/">MCP</a>
     <a href="/features/">Features</a>
     <a href="/offline-transcription-windows/">Offline transcription</a>
     <a href="/models/">Model guide</a>
@@ -200,7 +204,7 @@
       <p>Uninstalling the app does not remove projects, downloaded models or settings. That protects your transcripts during an upgrade or reinstall, but it also means those files stay on disk until you delete <code>%LOCALAPPDATA%\Orascribe</code> yourself.</p>
 
       <h2 id="network">When the app uses the network</h2>
-      <p>Version 1.0.0 uses the network for one purpose: downloading speech models from Hugging Face when you start a download in the model library. Those requests use resumable HTTP and need no token, login or account. Downloaded weights are stored locally in <code>%LOCALAPPDATA%\Orascribe\models</code>.</p>
+      <p>Version 1.0.6 uses the network for one purpose: downloading speech models from Hugging Face when you start a download in the model library. Those requests use resumable HTTP and need no token, login or account. Downloaded weights are stored locally in <code>%LOCALAPPDATA%\Orascribe\models</code>.</p>
       <p>Speech models are not bundled with the download, so the first transcription needs a network connection unless a model is already present; after that, transcription works offline. The desktop app does not upload audio, send analytics or telemetry, load remote fonts, or check for updates in this version.</p>
 
       <h2 id="audio">What happens to your audio</h2>
@@ -219,7 +223,7 @@
         <li>Uninstall the installer build from <strong>Settings &gt; Apps</strong> (Installed apps on Windows 11, Apps &amp; features on Windows 10), or delete the portable folder.</li>
         <li>Delete <code>%LOCALAPPDATA%\Orascribe</code> to remove projects, downloaded models and settings.</li>
       </ol>
-      <p>This page describes ORASCRIBE 1.0.0 and this website as of 2026-12-16. If a future version changes network or data behaviour, this page will be updated.</p>
+      <p>This page describes ORASCRIBE 1.0.6 and this website as of 2026-12-16. If a future version changes network or data behaviour, this page will be updated.</p>
         </article>
         <aside class="section-toc" aria-label="On this page">
         <p class="mono">On this page</p>
@@ -240,7 +244,7 @@
         <p>Transcribe on your Windows PC with on-demand models and no account, upload or telemetry.</p>
       </div>
       <div class="page-actions" style="margin-top:0">
-        <a class="btn btn--paper" href="/#download"><span>Download ORASCRIBE 1.0.0</span></a>
+        <a class="btn btn--paper" href="/#download"><span>Download ORASCRIBE 1.0.6</span></a>
         <a class="btn btn--outline" href="/faq/"><span>Read the FAQ</span></a>
       </div>
     </section>

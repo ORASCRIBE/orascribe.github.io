@@ -58,8 +58,8 @@
 <main id="main">
 <section class="hero" id="top"><div class="wrap hero-inner">
 <p class="kicker hero-kicker"><span class="dot"></span> MCP connection guide</p>
-<h1 class="h1">DeepSeek Harness</h1>
-<p class="hero-lead">Connect the Harness Web profile to your local ORASCRIBE installation.</p>
+<h1 class="hero-title">DeepSeek Harness</h1>
+<p class="lede">Connect the Harness Web profile to your local ORASCRIBE installation.</p>
 </div></section>
 <section class="features"><div class="wrap">
 <div class="section-head"><p class="kicker"><span class="dot"></span> Setup</p><h2 class="h2">Web profile configuration</h2></div>
@@ -72,7 +72,7 @@
         serverName: orascribe
         transport: stdio
         command: cmd
-        args: ['/c', npx, '--yes', 'orascrive@0.1.0', mcp]</code></pre><button class="btn btn--ghost copy-btn" data-copy="dsh-config" data-copied="Copied!">Copy</button></div>
+        args: ['/c', npx, '--yes', 'orascrive@0.1.1', mcp]</code></pre><button class="btn btn--ghost copy-btn" data-copy="dsh-config" data-copied="Copied!">Copy</button></div>
 <p>Restart the Web profile. Inspect the MCP manager and confirm that the ORASCRIBE tools appear. Invoke <code>orascribe_get_capabilities</code> through the client to confirm the connection. A saved entry alone does not establish a session.</p>
 <p>Other Harness profiles can have different configuration. Consult the <a href="https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/mcp/mcp-manager/README.md">official MCP manager reference</a> for supported fields.</p>
 </div></section></main>

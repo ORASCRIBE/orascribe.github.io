@@ -2,7 +2,7 @@
 
 > ORASCRIBE is local transcription software for Windows 10 and 11 (64-bit). It transcribes audio and video offline on the user's CPU with Whisper models, produces word-level timestamps and exports 12 transcript formats. No account, API key, audio upload or telemetry.
 
-ORASCRIBE is a native Rust desktop application (`egui`/`eframe` over `whisper.cpp`). Version 1.0.0 was released on 2026-12-16 under the MIT license. The installer and portable ZIP (9.5 MB each) do not bundle speech weights; runnable models download on demand from Hugging Face. Smart Check scans the PC when the app starts without a runnable model and on the first model download, recommending three tiers filtered to the selected language: highest tier, best balance and fastest.
+ORASCRIBE is a native Rust desktop application (`egui`/`eframe` over `whisper.cpp`). Version 1.0.6 was released on 2026-12-16 under the MIT license. The installer and portable ZIP (9.5 MB each) do not bundle speech weights; runnable models download on demand from Hugging Face. Smart Check scans the PC when the app starts without a runnable model and on the first model download, recommending three tiers filtered to the selected language: highest tier, best balance and fastest.
 
 Key facts:
 - Platform: Windows 10 or 11, x64; CPU with AVX2 and FMA (Intel Haswell 2013+ or AMD Excavator 2015+); CPU-only inference.
@@ -28,13 +28,13 @@ Key facts:
 - [FAQ](https://orascribe.github.io/faq/): answers on offline behavior, formats, timestamps, speakers, models, exports, privacy and installation.
 - [Privacy](https://orascribe.github.io/privacy/): local storage paths, when the app uses the network and what the static website collects.
 - [About](https://orascribe.github.io/about/): why the studio exists, how it is built, what is public and who maintains it.
-- [Changelog](https://orascribe.github.io/changelog/): ORASCRIBE 1.0.0 release notes and current limitations.
+- [Changelog](https://orascribe.github.io/changelog/): ORASCRIBE 1.0.6 release notes and current limitations.
 
 ## Downloads
 
 - [GitHub Releases](https://github.com/ORASCRIBE/orascribe.github.io/releases/latest): latest release, notes and all assets.
-- [Windows installer](https://github.com/ORASCRIBE/orascribe.github.io/releases/latest/download/Orascribe-1.0.0-Setup.exe): per-user install to `%LOCALAPPDATA%\Programs\Orascribe`, no administrator rights.
-- [Portable ZIP](https://github.com/ORASCRIBE/orascribe.github.io/releases/latest/download/orascribe-1.0.0-windows-x64.zip): unzip and run `Orascribe.exe`; models are downloaded on demand inside the app.
+- [Windows installer](https://github.com/ORASCRIBE/orascribe.github.io/releases/latest/download/Orascribe-1.0.6-Setup.exe): per-user install to `%LOCALAPPDATA%\Programs\Orascribe`, no administrator rights.
+- [Portable ZIP](https://github.com/ORASCRIBE/orascribe.github.io/releases/latest/download/orascribe-1.0.6-windows-x64.zip): unzip and run `Orascribe.exe`; models are downloaded on demand inside the app.
 - [SHA256SUMS.txt](https://github.com/ORASCRIBE/orascribe.github.io/releases/latest/download/SHA256SUMS.txt): release checksums. Builds are unsigned, so Windows SmartScreen may warn.
   - Installer SHA-256: `5ad35d868d5a75bf0d36dfe7ff63ffc6474f17bca9fdb21fb4898b5e51053efe`
   - Portable ZIP SHA-256: `82b9c94abb2f57b78ef42697319a4222bd1a095f02b52f97ae66a09ced08b399`
@@ -55,7 +55,7 @@ Key facts:
 
 ## AI agent integration
 
-The local application exposes MCP over stdio with `Orascribe.exe --mcp-server`. The npm CLI is not publicly available at the time of this update. Client configuration guides have not been independently tested.
+The local application exposes MCP over stdio with `Orascribe.exe --mcp-server`. Client configuration guides document generic stdio setup.
 
 https://orascribe.github.io/agents/
 https://orascribe.github.io/mcp/

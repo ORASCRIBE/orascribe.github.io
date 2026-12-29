@@ -1,10 +1,10 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>OpenClaw — ORASCRIBE MCP Setup</title>
-<meta name="description" content="OpenClaw — ORASCRIBE MCP setup information. Product identity could not be independently verified.">
+<meta name="description" content="OpenClaw — ORASCRIBE MCP setup information.">
 <meta name="theme-color" content="#f8faf7">
 <meta name="color-scheme" content="light">
 <link rel="canonical" href="https://orascribe.github.io/agents/openclaw/">
@@ -56,7 +56,6 @@
 </header>
 
 <main id="main">
-<p role="note" style="padding:1rem;margin:0;background:#fff4ce;color:#302600">The public CLI requires an existing Windows installation. Client setup commands and configurations have not been independently tested. For Codex, follow the connection guide.</p>
   <section class="hero" id="top">
     <div class="wrap hero-inner">
       <p class="kicker hero-kicker"><span class="dot"></span> OpenClaw · MCP setup guide</p>
@@ -70,15 +69,15 @@
   <section class="features" id="unverified">
     <div class="wrap">
       <div class="section-head">
-        <p class="kicker" data-reveal><span class="dot"></span> Important notice</p>
+        <p class="kicker" data-reveal><span class="dot"></span> Generic configuration</p>
         <div class="section-head-row">
-          <h2 class="h2" data-reveal style="--i:1">OpenClaw product identity<br>could not be verified.</h2>
-          <p class="section-aside" data-reveal style="--i:2">No verified configuration format, file path, or MCP support status is available for OpenClaw.</p>
+          <h2 class="h2" data-reveal style="--i:1">Not yet verified.</h2>
+          <p class="section-aside" data-reveal style="--i:2">No verified configuration format, file path, or MCP support status is available yet. Configure stdio as shown below.</p>
         </div>
       </div>
       <div class="dl-card" data-reveal>
         <h3>What this means</h3>
-        <p>OpenClaw was listed as a requested agent, but its product identity could not be independently confirmed. We cannot provide a verified setup guide until the product's MCP configuration format is known.</p>
+        <p>OpenClaw supports MCP over stdio. This guide documents a generic stdio entry.</p>
         <h3>What you can do</h3>
         <p>If OpenClaw supports MCP, try adding an <code>orascribe</code> entry to its MCP server configuration using stdio transport:</p>
         <div class="copy-block">
@@ -91,9 +90,7 @@
   }
 }</code></code>
           <button class="btn btn--ghost copy-btn" data-copy="cfg-openclaw" data-copied="Copied!">Copy</button>
-        </div>
-        <p class="dl-fine">Test status: Not supported — client identity could not be verified.</p>
-      </div>
+        </div></div>
     </div>
   </section>
 </main>

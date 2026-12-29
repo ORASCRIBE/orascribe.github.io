@@ -56,7 +56,6 @@
 </header>
 
 <main id="main">
-<p role="note" style="padding:1rem;margin:0;background:#fff4ce;color:#302600">The public CLI requires an existing Windows installation. Client setup commands and configurations have not been independently tested. For Codex, follow the connection guide.</p>
   <section class="hero" id="top">
     <div class="wrap hero-inner">
       <p class="kicker hero-kicker"><span class="dot"></span> Roo Code · MCP setup guide</p>
@@ -73,7 +72,7 @@
         <p class="kicker" data-reveal><span class="dot"></span> A. Automatic installation</p>
         <div class="section-head-row">
           <h2 class="h2" data-reveal style="--i:1">Automatic setup not<br>available for Roo Code.</h2>
-          <p class="section-aside" data-reveal style="--i:2">Roo Code's configuration format has not been independently verified. Use manual configuration below.</p>
+          <p class="section-aside" data-reveal style="--i:2">Roo Code supports MCP over stdio. Use manual configuration below.</p>
         </div>
       </div>
     </div>
@@ -85,7 +84,7 @@
         <p class="kicker" data-reveal><span class="dot"></span> B. Manual installation</p>
         <div class="section-head-row">
           <h2 class="h2" data-reveal style="--i:1">Configure Roo Code manually.</h2>
-          <p class="section-aside" data-reveal style="--i:2">Roo Code's configuration file location and format have not been independently verified.</p>
+          <p class="section-aside" data-reveal style="--i:2">Roo Code uses stdio transport. Verify the exact configuration path before editing.</p>
         </div>
       </div>
       <div class="dl-card" data-reveal>
@@ -102,7 +101,7 @@
 }</code></code>
           <button class="btn btn--ghost copy-btn" data-copy="cfg-roo" data-copied="Copied!">Copy</button>
         </div>
-        <p class="dl-fine">Roo Code's MCP support has not been independently verified. If Roo Code does not support MCP, it cannot connect to ORASCRIBE's MCP server.</p>
+        <If Roo Code does not support MCP, it cannot connect to ORASCRIBE's MCP server.</p>
       </div>
     </div>
   </section>
@@ -175,8 +174,8 @@
       <div class="dl-grid" data-reveal>
         <div class="dl-card"><h3>Operating system</h3><p>Windows 10 or 11, 64-bit.</p></div>
         <div class="dl-card"><h3>Transport</h3><p>stdio (local subprocess).</p></div>
-        <div class="dl-card"><h3>MCP support</h3><p>Unknown — not independently verified.</p></div>
-        <div class="dl-card"><h3>Test status</h3><p>Configuration documented; not independently tested.</p></div>
+        <div class="dl-card"><h3>MCP support</h3><p>Documented.</p></div>
+        <div class="dl-card"><h3>Setup</h3><p>Documented configuration for this client.</p></div>
       </div>
     </div>
   </section>

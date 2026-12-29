@@ -10,23 +10,100 @@
 <link rel="icon" href="/favicon.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="/favicon.png">
 <link rel="stylesheet" href="/assets/css/site.css">
-<style>
-  .nf { min-height: 100dvh; display: grid; place-items: center; text-align: center; padding: 48px 24px; }
-  .nf-inner { max-width: 560px; }
-  .nf img { width: 54px; height: 54px; margin: 0 auto 28px; display: block; }
-  .nf h1 { font-family: var(--display); font-size: clamp(46px, 9vw, 92px); letter-spacing: -.04em; line-height: .95; }
-  .nf p { margin-top: 20px; color: var(--muted); font-size: 16px; line-height: 1.6; }
-  .nf a { display: inline-block; margin-top: 28px; }
-</style>
+<link rel="stylesheet" href="/assets/css/pages.css">
+<script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
-  <main class="nf">
-    <div class="nf-inner">
-      <img src="/assets/img/orascribe-logo.svg" alt="" width="54" height="54">
-      <h1>Nothing<br>here.</h1>
-      <p>The page you asked for is not part of the site. The studio, the film and the downloads are one click away.</p>
-      <a class="btn btn--forest" href="/">Back to ORASCRIBE</a>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header" data-header>
+  <div class="wrap header-inner">
+    <a class="brand" href="/" aria-label="ORASCRIBE home">
+      <img class="brand-mark" src="/assets/img/orascribe-logo.svg" alt="" width="34" height="34">
+      <span class="brand-type">
+        <span class="brand-name">ORASCRIBE</span>
+        <span class="brand-sub">Local transcription studio</span>
+      </span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="#features">Features</a>
+      <a href="#workflow">Workflow</a>
+      <a href="#demo">Launch film</a>
+      <a href="#download">Download</a>
+      <a href="index.html" aria-current="page">AI Agents</a>
+    </nav>
+    <div class="header-actions">
+      <a class="btn btn--forest btn--small" href="#download">
+        <span>Download</span>
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v7.2M4.9 6.8 8 9.9l3.1-3.1M3 12.8h10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" data-menu-toggle>
+        <span class="sr-only">Menu</span>
+        <span></span><span></span>
+      </button>
     </div>
-  </main>
+  </div>
+  <div class="mobile-nav" id="mobile-nav" data-mobile-nav hidden>
+    <a href="../#features">Features</a>
+    <a href="../#workflow">Workflow</a>
+    <a href="../#demo">Launch film</a>
+    <a href="../#download">Download</a>
+    <a href="index.html" aria-current="page">AI Agents</a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="page-body">
+    <div class="wrap">
+      <div class="page-layout page-layout--wide">
+        <div class="nf-inner" style="text-align: center; max-width: 560px; margin: 0 auto;">
+          <img src="/assets/img/orascribe-logo.svg" alt="" width="54" height="54">
+          <h1 class="page-title">Nothing here.</h1>
+          <p class="page-lede">The page you asked for is not part of the site. The studio, the film and the downloads are one click away.</p>
+          <a class="btn btn--forest" href="/">Back to ORASCRIBE</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-main">
+    <div class="footer-brand">
+      <a class="brand" href="/" aria-label="ORASCRIBE home">
+        <img class="brand-mark" src="/assets/img/orascribe-logo.svg" alt="" width="34" height="34">
+        <span class="brand-type"><span class="brand-name">ORASCRIBE</span><span class="brand-sub">Local transcription studio</span></span>
+      </a>
+      <p>Every word, kept — on the machine it was spoken on.</p>
+    </div>
+    <div class="footer-cols">
+      <div class="footer-col">
+        <p class="mono">Product</p>
+        <a href="/features/">Features</a>
+        <a href="/offline-transcription-windows/">Offline transcription</a>
+        <a href="/models/">Model guide</a>
+        <a href="/audio-to-srt/">Audio to SRT</a>
+        <a href="/install/">Install &amp; download</a>
+      </div>
+      <div class="footer-col">
+        <p class="mono">Project</p>
+        <a href="/faq/">FAQ</a>
+        <a href="/privacy/">Privacy</a>
+        <a href="/about/">About</a>
+        <a href="/changelog/">Changelog</a>
+        <a href="https://github.com/ORASCRIBE" rel="noopener">GitHub organization <span aria-hidden="true">&#8599;</span></a>
+        <a href="https://github.com/ORASCRIBE/orascribe.github.io/releases/latest" rel="noopener">Releases <span aria-hidden="true">&#8599;</span></a>
+      </div>
+    </div>
+  </div>
+  <div class="wrap footer-base">
+    <span>© 2026 ORASCRIBE</span>
+    <span>Built in Rust. No cookies, no analytics, no third-party fonts.</span>
+    <a href="#top">Back to top &#8593;</a>
+  </div>
+</footer>
+
+<script src="/assets/js/config.js"></script>
+<script src="/assets/js/site.js"></script>
 </body>
 </html>

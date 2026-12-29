@@ -2,65 +2,146 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://orascribe.github.io/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-27</lastmod>
   </url>
   <url>
     <loc>https://orascribe.github.io/features/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-27</lastmod>
   </url>
   <url>
     <loc>https://orascribe.github.io/offline-transcription-windows/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-27</lastmod>
   </url>
   <url>
     <loc>https://orascribe.github.io/models/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-27</lastmod>
   </url>
   <url>
     <loc>https://orascribe.github.io/audio-to-srt/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-27</lastmod>
   </url>
   <url>
     <loc>https://orascribe.github.io/install/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-27</lastmod>
   </url>
   <url>
     <loc>https://orascribe.github.io/faq/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-27</lastmod>
   </url>
   <url>
     <loc>https://orascribe.github.io/privacy/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-27</lastmod>
   </url>
   <url>
     <loc>https://orascribe.github.io/about/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-27</lastmod>
   </url>
   <url>
     <loc>https://orascribe.github.io/changelog/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-27</lastmod>
   </url>
-  <url><loc>https://orascribe.github.io/agents/</loc></url>
-  <url><loc>https://orascribe.github.io/mcp/</loc></url>
-  <url><loc>https://orascribe.github.io/agents/aider/</loc></url>
-  <url><loc>https://orascribe.github.io/agents/atom-code/</loc></url>
-  <url><loc>https://orascribe.github.io/agents/claude-code/</loc></url>
-  <url><loc>https://orascribe.github.io/agents/cline/</loc></url>
-  <url><loc>https://orascribe.github.io/agents/code-zero/</loc></url>
-  <url><loc>https://orascribe.github.io/agents/codex/</loc></url>
-  <url><loc>https://orascribe.github.io/agents/continue/</loc></url>
-  <url><loc>https://orascribe.github.io/agents/deepseek-r1/</loc></url>
-  <url><loc>https://orascribe.github.io/agents/dyad/</loc></url>
-  <url><loc>https://orascribe.github.io/agents/goose/</loc></url>
-  <url><loc>https://orascribe.github.io/agents/hermes-agent/</loc></url>
-  <url><loc>https://orascribe.github.io/agents/kilo-code/</loc></url>
-  <url><loc>https://orascribe.github.io/agents/kimi-code/</loc></url>
-  <url><loc>https://orascribe.github.io/agents/mimo-code/</loc></url>
-  <url><loc>https://orascribe.github.io/agents/openclaw/</loc></url>
-  <url><loc>https://orascribe.github.io/agents/opencode/</loc></url>
-  <url><loc>https://orascribe.github.io/agents/other-mcp-clients/</loc></url>
-  <url><loc>https://orascribe.github.io/agents/praisonai/</loc></url>
-  <url><loc>https://orascribe.github.io/agents/roo-code/</loc></url>
-  <url><loc>https://orascribe.github.io/agents/zed/</loc></url>
-  <url><loc>https://orascribe.github.io/agents/deepseek-harness/</loc></url>
+  <url>
+    <loc>https://orascribe.github.io/agents/</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://orascribe.github.io/mcp/</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://orascribe.github.io/agents/aider/</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://orascribe.github.io/agents/atom-code/</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://orascribe.github.io/agents/claude-code/</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://orascribe.github.io/agents/cline/</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://orascribe.github.io/agents/code-zero/</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://orascribe.github.io/agents/codex/</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://orascribe.github.io/agents/continue/</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://orascribe.github.io/agents/deepseek-r1/</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://orascribe.github.io/agents/dyad/</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://orascribe.github.io/agents/goose/</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://orascribe.github.io/agents/hermes-agent/</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://orascribe.github.io/agents/kilo-code/</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://orascribe.github.io/agents/kimi-code/</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://orascribe.github.io/agents/mimo-code/</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://orascribe.github.io/agents/openclaw/</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://orascribe.github.io/agents/opencode/</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://orascribe.github.io/agents/other-mcp-clients/</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://orascribe.github.io/agents/praisonai/</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://orascribe.github.io/agents/roo-code/</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://orascribe.github.io/agents/zed/</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://orascribe.github.io/agents/deepseek-harness/</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://orascribe.github.io/404.html</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://orascribe.github.io/llms.txt</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://orascribe.github.io/llms-full.txt</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
 </urlset>

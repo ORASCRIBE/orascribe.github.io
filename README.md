@@ -66,7 +66,7 @@ It is a single native Windows application written in Rust, not a browser shell.
 | Disk | About 19 MB for the installed app, plus whichever models you download (31 MB to about 3 GB each) |
 | Network | Needed to download the release and the models you choose; transcription works offline once a model is downloaded |
 
-The 1.0.0 builds are unsigned, so Windows SmartScreen may warn on first launch. Choose
+The 1.0.6 builds are unsigned, so Windows SmartScreen may warn on first launch. Choose
 **More info** → **Run anyway**, or verify the file against `SHA256SUMS.txt` first.
 
 ## Download and install
@@ -74,8 +74,8 @@ The 1.0.0 builds are unsigned, so Windows SmartScreen may warn on first launch. 
 The recommended build is the per-user installer. It needs no administrator rights and
 installs to `%LOCALAPPDATA%\Programs\Orascribe`.
 
-1. Download `Orascribe-1.0.0-Setup.exe` from the
-   [v1.0.0 release](https://github.com/ORASCRIBE/orascribe.github.io/releases/tag/v1.0.0)
+1. Download `Orascribe-1.0.6-Setup.exe` from the
+   [v1.0.6 release](https://github.com/ORASCRIBE/orascribe.github.io/releases/tag/v1.0.6)
    or the [download section](https://orascribe.github.io/#download).
 2. Run it and follow the wizard. It creates a Start menu entry, an optional desktop
    shortcut and an uninstall entry in **Settings → Apps**.
@@ -86,7 +86,7 @@ installs to `%LOCALAPPDATA%\Programs\Orascribe`.
 Neither build bundles speech models. The installer is about 9.5 MB and the portable ZIP
 is about 9.5 MB.
 
-**Portable option:** `orascribe-1.0.0-windows-x64.zip` contains the same application,
+**Portable option:** `orascribe-1.0.6-windows-x64.zip` contains the same application,
 docs and branding. Unzip it anywhere, including a USB drive, and run `Orascribe.exe`.
 Projects, settings and downloaded models live in `%LOCALAPPDATA%\Orascribe`. To remove
 the app, delete the folder.
@@ -94,7 +94,7 @@ the app, delete the folder.
 **Verify the download.** The release publishes `SHA256SUMS.txt` beside the binaries:
 
 ```powershell
-Get-FileHash .\Orascribe-1.0.0-Setup.exe -Algorithm SHA256
+Get-FileHash .\Orascribe-1.0.6-Setup.exe -Algorithm SHA256
 ```
 
 Compare the result with the matching line in

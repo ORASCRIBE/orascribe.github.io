@@ -17,8 +17,8 @@
 param(
     [string]$Org = "ORASCRIBE",
     [string]$Repo = "orascribe.github.io",
-    [string]$Tag = "v1.0.0",
-    [string]$ReleaseName = "ORASCRIBE 1.0.0",
+    [string]$Tag = "v1.0.6",
+    [string]$ReleaseName = "ORASCRIBE 1.0.6",
     [string]$ReleaseDir = (Join-Path (Split-Path -Parent $PSScriptRoot) "cadence\release"),
     [string]$SiteUrl = "https://orascribe.github.io",
     [switch]$SkipSite,
@@ -189,7 +189,7 @@ if (-not $SkipRelease) {
         Write-Error "release folder not found: $ReleaseDir"
         exit 1
     }
-    $assets = @("Orascribe-1.0.0-Setup.exe", "orascribe-1.0.0-windows-x64.zip", "SHA256SUMS.txt")
+    $assets = @("Orascribe-1.0.6-Setup.exe", "orascribe-1.0.6-windows-x64.zip", "SHA256SUMS.txt")
     foreach ($asset in $assets) {
         if (-not (Test-Path (Join-Path $ReleaseDir $asset))) {
             Write-Error "missing release asset: $asset"
@@ -198,10 +198,10 @@ if (-not $SkipRelease) {
     }
 
     $notes = @"
-ORASCRIBE 1.0.0 for Windows x64 - the first public release.
+ORASCRIBE 1.0.6 for Windows x64 - the latest public release.
 
-- Orascribe-1.0.0-Setup.exe (about 9.5 MB): per-user installer with no administrator prompt. Installs to %LOCALAPPDATA%\Programs\Orascribe and adds a Start menu entry, optional desktop shortcut and an uninstall entry in Settings > Apps.
-- orascribe-1.0.0-windows-x64.zip (about 9.5 MB): portable folder. Unzip and run Orascribe.exe. No install, no registry entries and no uninstaller.
+- Orascribe-1.0.6-Setup.exe (about 9.5 MB): per-user installer with no administrator prompt. Installs to %LOCALAPPDATA%\Programs\Orascribe and adds a Start menu entry, optional desktop shortcut and an uninstall entry in Settings > Apps.
+- orascribe-1.0.6-windows-x64.zip (about 9.5 MB): portable folder. Unzip and run Orascribe.exe. No install, no registry entries and no uninstaller.
 - SHA256SUMS.txt: verify either download with Get-FileHash.
 
 Requirements: Windows 10 or 11, 64-bit, x64 CPU with AVX2 and FMA. Inference is CPU-only.

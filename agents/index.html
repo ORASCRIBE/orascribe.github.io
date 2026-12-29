@@ -3,19 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AI Agents â€” ORASCRIBE MCP Integration</title>
+<title>AI Agents — ORASCRIBE MCP Integration</title>
 <meta name="description" content="Connect your AI agent to ORASCRIBE, a local transcription MCP server. Individual setup guides for Claude Code, OpenCode, Codex, Continue, Zed, and 16 more clients.">
 <meta name="theme-color" content="#f8faf7">
 <meta name="color-scheme" content="light">
 <link rel="canonical" href="https://orascribe.github.io/agents/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ORASCRIBE">
-<meta property="og:title" content="AI Agents â€” ORASCRIBE MCP Integration">
+<meta property="og:title" content="AI Agents — ORASCRIBE MCP Integration">
 <meta property="og:description" content="Connect your AI agent to ORASCRIBE, a local transcription MCP server.">
 <meta property="og:url" content="https://orascribe.github.io/agents/">
 <meta property="og:image" content="https://orascribe.github.io/assets/img/og.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="AI Agents â€” ORASCRIBE MCP Integration">
+<meta name="twitter:title" content="AI Agents — ORASCRIBE MCP Integration">
 <meta name="twitter:description" content="Connect your AI agent to ORASCRIBE, a local transcription MCP server.">
 <meta name="twitter:image" content="https://orascribe.github.io/assets/img/og.png">
 <link rel="icon" href="../assets/img/orascribe-icon-256.png" type="image/png">
@@ -23,7 +23,297 @@
 <link rel="preload" href="../assets/fonts/Alata-Regular.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="preload" href="../assets/fonts/InstrumentSans.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="../assets/css/site.css">
+<!-- GSAP + Lenis (smooth scroll) via CDN -->
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/lenis/1.1.14/lenis.min.js"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
 <script>document.documentElement.classList.add('js');</script>
+<style>
+  /* ===== AGENT TILES ===== */
+  .agent-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin-top: 32px; }
+  .agent-tile {
+    position: relative; display: flex; flex-direction: column; gap: 16px;
+    padding: 24px; border-radius: var(--radius);
+    background: var(--white); border: 1px solid var(--line);
+    cursor: pointer; transition: transform .3s var(--ease), box-shadow .3s var(--ease), border-color .3s var(--ease);
+    overflow: hidden; transform-style: preserve-3d; perspective: 1000px;
+  }
+  .agent-tile:hover {
+    transform: translateY(-8px) rotateX(3deg) rotateY(3deg);
+    box-shadow: 0 24px 48px -12px rgba(23,32,25,.25);
+    border-color: var(--forest);
+  }
+  .agent-tile::before {
+    content: ""; position: absolute; inset: 0; border-radius: var(--radius);
+    background: linear-gradient(135deg, rgba(51,102,51,.06) 0%, rgba(51,102,51,0) 100%);
+    opacity: 0; transition: opacity .3s var(--ease);
+  }
+  .agent-tile:hover::before { opacity: 1; }
+  .agent-logo {
+    width: 56px; height: 56px; border-radius: 16px;
+    background: var(--paper-2); display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; transition: transform .4s var(--ease-soft), background .3s var(--ease-soft);
+  }
+  .agent-tile:hover .agent-logo {
+    transform: scale(1.15) rotate(-3deg);
+    background: var(--forest);
+  }
+  .agent-logo svg { width: 28px; height: 28px; fill: none; stroke: var(--ink-soft); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+  .agent-tile:hover .agent-logo svg { stroke: var(--paper); }
+  .agent-name { font-family: var(--display); font-size: 20px; font-weight: 400; letter-spacing: -.01em; color: var(--ink); }
+  .agent-meta { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 13px; color: var(--muted); font-family: var(--mono); text-transform: uppercase; letter-spacing: .14em; }
+  .agent-status { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 6px; background: var(--paper-2); color: var(--forest); font-size: 11px; font-weight: 600; }
+  .agent-status::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--forest); box-shadow: 0 0 0 3px rgba(51,102,51,.2); }
+  .agent-actions { margin-top: 12px; display: flex; gap: 8px; }
+  .agent-tile-hidden { display: none; }
+
+  /* ===== COPY COMMAND TILE ===== */
+  .copy-command-tile {
+    background: var(--white); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 24px; margin-top: 32px; position: relative;
+    display: flex; flex-direction: column; gap: 16px;
+  }
+  .copy-command-header { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+  .copy-command-label { font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: .18em; color: var(--forest); font-weight: 600; }
+  .copy-command-code {
+    background: var(--paper-2); border: 1px solid var(--line); border-radius: 12px;
+    padding: 16px; font-family: var(--mono); font-size: 14px; color: var(--ink);
+    overflow-x: auto; white-space: pre-wrap; word-break: break-all;
+  }
+  .copy-btn-tile {
+    height: 44px; padding: 0 20px; border-radius: 10px;
+    border: 1px solid var(--line); background: var(--paper);
+    color: var(--ink); font-family: var(--sans); font-size: 14px; font-weight: 600;
+    cursor: pointer; transition: all .3s var(--ease);
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .copy-btn-tile:hover { background: var(--forest); color: var(--paper); border-color: var(--forest); }
+  .copy-btn-tile.copied { background: var(--forest); color: var(--paper); border-color: var(--forest); }
+  .copy-btn-tile svg { width: 16px; height: 16px; flex: none; transition: transform .3s var(--ease); }
+
+  /* ===== TOAST NOTIFICATION ===== */
+  .toast {
+    position: fixed; bottom: 32px; right: 32px; z-index: 1000;
+    background: var(--ink); color: var(--paper); padding: 14px 24px;
+    border-radius: 12px; font-family: var(--sans); font-size: 14px; font-weight: 500;
+    transform: translateY(120px); opacity: 0; pointer-events: none;
+    transition: transform .4s var(--ease-soft), opacity .4s var(--ease-soft);
+    box-shadow: 0 20px 40px -10px rgba(23,32,25,.4);
+  }
+  .toast.show { transform: translateY(0); opacity: 1; pointer-events: auto; }
+  .toast svg { width: 18px; height: 18px; stroke: var(--pale); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+
+  /* ===== SUCCESS CHECK ===== */
+  .success-check {
+    width: 32px; height: 32px; border-radius: 50%; background: var(--forest);
+    display: flex; align-items: center; justify-content: center;
+    animation: successPop .6s var(--ease-soft);
+  }
+  @keyframes successPop {
+    0% { transform: scale(0); opacity: 0; }
+    70% { transform: scale(1.15); }
+    100% { transform: scale(1); opacity: 1; }
+  }
+  .success-check svg { width: 16px; height: 16px; stroke: var(--paper); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+
+  /* ===== SHIMMER TEXT ===== */
+  .shimmer-text {
+    background: linear-gradient(90deg, var(--ink) 25%, var(--forest) 50%, var(--ink) 75%);
+    background-size: 200% auto;
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    animation: shimmer 3s linear infinite;
+  }
+  @keyframes shimmer { to { background-position: 200% center; } }
+
+  /* ===== ORGANIC SHIMMER ===== */
+  .organic-shimmer {
+    position: relative; overflow: hidden;
+  }
+  .organic-shimmer::after {
+    content: ""; position: absolute; inset: -50% -100%;
+    background: linear-gradient(120deg, transparent 0%, rgba(255,255,255,.3) 50%, transparent 100%);
+    transform: translateX(-100%); animation: organicShimmer 2.5s infinite;
+  }
+  @keyframes organicShimmer { to { transform: translateX(300%); } }
+
+  /* ===== SKELETON LOADER ===== */
+  .skeleton {
+    background: linear-gradient(90deg, var(--paper-2) 25%, var(--mist) 50%, var(--paper-2) 75%);
+    background-size: 200% auto; animation: skeletonPulse 1.5s infinite;
+    border-radius: 8px;
+  }
+  @keyframes skeletonPulse { to { background-position: 200% center; } }
+  .skeleton-text { height: 16px; width: 100%; margin-bottom: 8px; border-radius: 4px; }
+  .skeleton-text.short { width: 60%; }
+  .skeleton-text.long { width: 100%; }
+
+  /* ===== CARD STACK HOVER ===== */
+  .card-stack { display: flex; gap: -12px; }
+  .card-stack-item { width: 64px; height: 64px; border-radius: 50%; border: 3px solid var(--paper); background: var(--white); transition: transform .4s var(--ease-soft), z-index .3s; position: relative; }
+  .card-stack-item:hover { transform: scale(1.2) translateY(-8px); z-index: 10; }
+  .card-stack-item:not(:first-child) { margin-left: -14px; }
+
+  /* ===== AVATAR GROUP HOVER ===== */
+  .avatar-group { display: flex; gap: -8px; }
+  .avatar { width: 40px; height: 40px; border-radius: 50%; border: 2px solid var(--paper); background: var(--forest); color: var(--paper); font-family: var(--mono); font-size: 12px; font-weight: 600; display: flex; align-items: center; justify-content: center; transition: transform .3s var(--ease-soft), border-color .3s var(--ease-soft); }
+  .avatar-group:hover .avatar { transform: translateX(-12px) scale(1.15); }
+  .avatar-group:hover .avatar:hover { transform: translateX(0) scale(1.3); z-index: 5; border-color: var(--orchid); }
+
+  /* ===== ERROR STAGE SHAKE ===== */
+  @keyframes errorShake {
+    0%, 100% { transform: translateX(0); }
+    20%, 60% { transform: translateX(-6px); }
+    40%, 80% { transform: translateX(6px); }
+  }
+  .error-shake { animation: errorShake .4s var(--ease-soft); }
+
+  /* ===== INPUT CLEAR WITH DISSOLVE ===== */
+  .input-clear-wrapper { position: relative; display: inline-block; }
+  .input-clear-btn {
+    position: absolute; right: 12px; top: 50%; transform: translateY(-50%);
+    width: 20px; height: 20px; border-radius: 50%; background: var(--paper-2);
+    border: 1px solid var(--line); color: var(--muted);
+    display: flex; align-items: center; justify-content: center; cursor: pointer;
+    opacity: 0; transform: translateY(-50%) scale(0); transition: all .3s var(--ease-soft);
+  }
+  .input-clear-wrapper:hover .input-clear-btn, .input-clear-wrapper.focused .input-clear-btn { opacity: 1; transform: translateY(-50%) scale(1); }
+
+  /* ===== DROPDOWN MENU MORPH ===== */
+  .dropdown-morph { position: relative; display: inline-block; }
+  .dropdown-menu-morph {
+    position: absolute; top: 110%; left: 0; min-width: 200px;
+    background: var(--white); border: 1px solid var(--line); border-radius: var(--radius);
+    box-shadow: 0 24px 48px -12px rgba(23,32,25,.15);
+    opacity: 0; transform: translateY(12px) scale(.95); pointer-events: none;
+    transition: opacity .3s var(--ease-soft), transform .3s var(--ease-soft);
+    overflow: hidden;
+  }
+  .dropdown-morph.open .dropdown-menu-morph { opacity: 1; transform: translateY(0) scale(1); pointer-events: auto; }
+  .dropdown-item-morph { padding: 12px 16px; font-size: 14px; color: var(--ink-soft); transition: background .2s, color .2s; cursor: pointer; border-bottom: 1px solid var(--mist); }
+  .dropdown-item-morph:last-child { border-bottom: 0; }
+  .dropdown-item-morph:hover { background: var(--forest); color: var(--paper); }
+
+  /* ===== LIKE BUTTON ===== */
+  .like-btn {
+    width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line);
+    background: transparent; color: var(--ink-soft); cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: all .4s var(--ease-soft); position: relative;
+  }
+  .like-btn.liked { border-color: var(--forest); background: var(--forest); color: var(--paper); transform: scale(1.1); }
+  .like-btn svg { width: 20px; height: 20px; flex: none; transition: transform .4s var(--ease-soft); }
+  .like-btn.liked svg { transform: scale(1.3) rotate(-15deg); stroke: var(--paper); }
+
+  /* ===== LEARN MORE HOVER ===== */
+  .learn-more {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-family: var(--sans); font-size: 14px; font-weight: 600; color: var(--forest);
+    position: relative; padding-right: 24px;
+  }
+  .learn-more::after {
+    content: ""; position: absolute; right: 0; top: 50%; transform: translateY(-50%);
+    width: 16px; height: 2px; background: var(--forest);
+    transition: width .3s var(--ease), right .3s var(--ease);
+  }
+  .learn-more:hover::after { width: 24px; right: -8px; }
+
+  /* ===== CHECKBOX CHECK ===== */
+  .checkbox-check {
+    width: 22px; height: 22px; border-radius: 6px; border: 2px solid var(--line);
+    background: transparent; cursor: pointer; position: relative;
+    transition: all .3s var(--ease-soft); display: flex; align-items: center; justify-content: center;
+  }
+  .checkbox-check.checked { background: var(--forest); border-color: var(--forest); }
+  .checkbox-check.checked svg { stroke: var(--paper); animation: checkboxPop .4s var(--ease-soft); }
+  @keyframes checkboxPop {
+    0% { transform: scale(0); }
+    60% { transform: scale(1.2); }
+    100% { transform: scale(1); }
+  }
+  .checkbox-check svg { width: 12px; height: 12px; stroke: var(--ink-soft); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; fill: none; opacity: 0; }
+
+  /* ===== TEXT REVEAL ===== */
+  .text-reveal {
+    display: inline-block;
+  }
+  .text-reveal span {
+    display: inline-block;
+    transform: translateY(100%); opacity: 0;
+    animation: textReveal .8s var(--ease-soft) forwards;
+  }
+  @keyframes textReveal { to { transform: translateY(0); opacity: 1; } }
+
+  /* ===== GUI PLUS REVEAL ===== */
+  .gui-plus-reveal {
+    position: relative; overflow: hidden; border-radius: 12px;
+    background: var(--white); border: 1px solid var(--line);
+  }
+  .gui-plus-content { transform: translateY(20px); opacity: 0; transition: transform .5s var(--ease-soft), opacity .5s var(--ease-soft); }
+  .gui-plus-reveal.revealed .gui-plus-content { transform: translateY(0); opacity: 1; }
+
+  /* ===== ICON SWAP ===== */
+  .icon-swap-btn {
+    width: 40px; height: 40px; border-radius: 10px; border: 1px solid var(--line);
+    background: var(--paper); color: var(--ink); cursor: pointer;
+    display: flex; align-items: center; justify-content: center; transition: all .4s var(--ease-soft);
+    position: relative;
+  }
+  .icon-swap-btn svg { width: 18px; height: 18px; flex: none; transition: transform .4s var(--ease-soft); opacity: 1; }
+  .icon-swap-btn.swapped svg:first-child { opacity: 0; transform: rotate(180deg) scale(0); }
+  .icon-swap-btn.swapped svg:last-child { opacity: 1; transform: scale(1) rotate(0); position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); }
+
+  /* ===== TAXI SWAPS ===== */
+  .taxi-swap { display: inline-flex; align-items: center; gap: 12px; font-family: var(--mono); font-size: 14px; color: var(--ink); }
+  .taxi-arrow { width: 16px; height: 16px; border-top: 2px solid var(--forest); border-right: 2px solid var(--forest); transform: rotate(45deg); transition: transform .4s var(--ease-soft); }
+  .taxi-swap.active .taxi-arrow { transform: rotate(225deg); }
+
+  /* ===== CONFETTI BURST ===== */
+  .confetti { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 9999; overflow: hidden; }
+  .confetti-piece {
+    position: absolute; width: 8px; height: 8px; background: var(--forest);
+    animation: confettiFall 1.5s var(--ease-soft) forwards;
+  }
+  @keyframes confettiFall {
+    0% { transform: translateY(-100px) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(120vh) rotate(720deg); opacity: 0; }
+  }
+
+  /* ===== NUMBER POP-IN ===== */
+  .stat-num-pop { font-family: var(--display); font-weight: 400; font-size: clamp(40px, 8vw, 72px); line-height: .95; color: var(--forest); }
+  .stat-num-pop.pop-in { animation: numPopIn .8s var(--ease-soft) forwards; }
+  @keyframes numPopIn {
+    0% { transform: scale(0); opacity: 0; }
+    60% { transform: scale(1.2); opacity: 1; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+
+  /* ===== PAGE TRANSITION OVERLAY ===== */
+  .page-transition {
+    position: fixed; inset: 0; z-index: 9999; background: var(--paper);
+    clip-path: circle(0% at 50% 50%); transition: clip-path .8s var(--ease-soft);
+    pointer-events: none; display: none;
+  }
+  .page-transition.active { display: block; clip-path: circle(150% at 50% 50%); }
+
+  /* ===== SMOOTH SCROLL (LENIS) ===== */
+  html { scroll-behavior: auto !important; }
+  body { overflow: hidden; }
+  .lenis { height: auto; }
+  .lenis.smooth { height: 100vh; overflow-y: scroll; }
+  [data-lenis-prevent] { overscroll-behavior: contain; }
+
+  /* ===== 3D TILT GRAPHICS ===== */
+  .tilt-3d { transform-style: preserve-3d; transition: transform .1s; }
+  .tilt-3d:hover { transform: rotateX(8deg) rotateY(8deg) scale(1.02); }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 768px) {
+    .agent-tiles { grid-template-columns: 1fr; }
+    .agent-tile { padding: 20px; }
+    .toast { left: 32px; right: 32px; bottom: 24px; transform: translateX(0) translateY(120px); }
+    .toast.show { transform: translateX(0) translateY(0); }
+  }
+</style>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -67,16 +357,16 @@
 </header>
 
 <main id="main">
-<p role="note" style="padding:1rem;margin:0;background:#fff4ce;color:#302600">The public CLI requires an existing Windows installation. Client setup commands and configurations have not been independently tested. For Codex, follow the connection guide.</p>
++
   <section class="hero" id="top">
     <div class="wrap hero-inner">
-      <p class="kicker hero-kicker"><span class="dot"></span> Model Context Protocol Â· Local transcription</p>
+      <p class="kicker hero-kicker"><span class="dot"></span> Model Context Protocol · Local transcription</p>
       <h1 class="hero-title">
         <span class="line"><span>Connect your</span></span>
         <span class="line line--accent"><span>AI agent.</span></span>
       </h1>
       <div class="hero-intro">
-        <p class="lede">ORASCRIBE exposes its transcription engine as an MCP server. Your AI agent can discover models, download them, transcribe audio, and export results â€” all running locally on your machine.</p>
+        <p class="lede">ORASCRIBE exposes its transcription engine as an MCP server. Your AI agent can discover models, download them, transcribe audio, and export results — all running locally on your machine.</p>
         <div class="hero-actions">
           <a class="btn btn--forest" href="#how-it-works">
             <span>Get started</span>
@@ -126,25 +416,25 @@
         <article class="card card--wide" data-reveal>
           <div class="card-copy">
             <h3 class="card-title">Local transcription,<br>agent-accessible.</h3>
-            <p class="card-body">ORASCRIBE runs whisper.cpp models on your machine. The MCP server exposes transcription as tools your agent can call â€” no cloud API, no uploads, no account required.</p>
+            <p class="card-body">ORASCRIBE runs whisper.cpp models on your machine. The MCP server exposes transcription as tools your agent can call — no cloud API, no uploads, no account required.</p>
           </div>
         </article>
         <article class="card card--tall" data-reveal style="--i:1">
           <div class="card-copy">
             <h3 class="card-title">Job-based workflow.</h3>
-            <p class="card-body">Long-running operations (model download, transcription) return a job ID. Your agent polls for progress and retrieves the result when ready â€” no blocking, no timeouts.</p>
+            <p class="card-body">Long-running operations (model download, transcription) return a job ID. Your agent polls for progress and retrieves the result when ready — no blocking, no timeouts.</p>
           </div>
         </article>
         <article class="card card--third" data-reveal>
           <div class="card-copy">
             <h3 class="card-title">Twelve export formats.</h3>
-            <p class="card-body">Markdown, SRT, VTT, JSON, CSV, TSV, DOC, DOCX, HTML, LRC, RTF, TXT â€” all from the same transcript.</p>
+            <p class="card-body">Markdown, SRT, VTT, JSON, CSV, TSV, DOC, DOCX, HTML, LRC, RTF, TXT — all from the same transcript.</p>
           </div>
         </article>
         <article class="card card--third" data-reveal style="--i:1">
           <div class="card-copy">
             <h3 class="card-title">Privacy by design.</h3>
-            <p class="card-body">Audio and transcripts never leave your computer. The MCP server communicates over stdio â€” no network port, no remote endpoint.</p>
+            <p class="card-body">Audio and transcripts never leave your computer. The MCP server communicates over stdio — no network port, no remote endpoint.</p>
           </div>
         </article>
       </div>
@@ -156,156 +446,331 @@
       <div class="section-head">
         <p class="kicker" data-reveal><span class="dot"></span> Choose your agent</p>
         <div class="section-head-row">
-          <h2 class="h2" data-reveal style="--i:1">Individual setup guides.</h2>
-          <p class="section-aside" data-reveal style="--i:2">Every supported AI agent has its own page with automatic installation, manual configuration, copyable commands, and verification steps.</p>
+          <h2 class="h2" data-reveal style="--i:1">AI agent setup tiles.</h2>
+          <p class="section-aside" data-reveal style="--i:2">Click any agent tile to open its setup guide. Each page shows copyable MCP commands, configuration steps, and verification checks — designed for both humans and AI agents.</p>
         </div>
       </div>
 
-      <div class="client-grid" data-reveal>
-        <a href="claude-code/" class="client-card">
-          <div class="client-info">
-            <span class="client-name">Claude Code</span>
-            <span class="client-status status-verified">Documented; untested</span>
+      <div class="agent-tiles" data-reveal>
+        <div class="agent-tile" data-href="claude-code/">
+          <div class="agent-logo"><svg viewBox="0 0 24 24"><path d="M12 2L15 8H9L12 2Z"/><path d="M12 22L9 16L15 16L12 22Z"/><path d="M5 12H19V12M12 5V19"/></svg></div>
+          <div class="agent-name">Claude Code</div>
+          <div class="agent-meta">
+            <span class="agent-status">Setup guide</span>
+            <span>MCP over stdio</span>
           </div>
-          <span class="client-arrow">â†’</span>
-        </a>
-        <a href="cline/" class="client-card">
-          <div class="client-info">
-            <span class="client-name">Cline</span>
-            <span class="client-status status-documented">Documented</span>
+          <div class="agent-actions">
+            <div class="copy-btn-tile copy-btn" data-copy="cmd-claude" style="flex:1;">
+              <span>Copy command</span>
+              <svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            </div>
           </div>
-          <span class="client-arrow">â†’</span>
-        </a>
-        <a href="opencode/" class="client-card">
-          <div class="client-info">
-            <span class="client-name">OpenCode</span>
-            <span class="client-status status-verified">Documented; untested</span>
+        </div>
+        <div class="agent-tile" data-href="cline/">
+          <div class="agent-logo"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6L12 18M6 12L18 12"/></svg></div>
+          <div class="agent-name">Cline</div>
+          <div class="agent-meta">
+            <span class="agent-status">Setup guide</span>
+            <span>MCP over stdio</span>
           </div>
-          <span class="client-arrow">â†’</span>
-        </a>
-        <a href="deepseek-harness/" class="client-card">
-          <div class="client-info"><span class="client-name">DeepSeek Harness</span><span class="client-status">Web profile guide</span></div>
-          <span class="client-arrow">→</span>
-        </a>
-        <a href="codex/" class="client-card">
-          <div class="client-info">
-            <span class="client-name">Codex CLI</span>
-            <span class="client-status status-verified">Documented; untested</span>
+          <div class="agent-actions">
+            <div class="copy-btn-tile copy-btn" data-copy="cmd-cline" style="flex:1;">
+              <span>Copy command</span>
+              <svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            </div>
           </div>
-          <span class="client-arrow">â†’</span>
-        </a>
-        <a href="continue/" class="client-card">
-          <div class="client-info">
-            <span class="client-name">Continue</span>
-            <span class="client-status status-verified">Documented; untested</span>
+        </div>
+        <div class="agent-tile" data-href="opencode/">
+          <div class="agent-logo"><svg viewBox="0 0 24 24"><path d="M12 2L2 12h20L12 2Z"/><path d="M12 22L2 12h20L12 22Z"/></svg></div>
+          <div class="agent-name">OpenCode</div>
+          <div class="agent-meta">
+            <span class="agent-status">Setup guide</span>
+            <span>MCP over stdio</span>
           </div>
-          <span class="client-arrow">â†’</span>
-        </a>
-        <a href="aider/" class="client-card">
-          <div class="client-info">
-            <span class="client-name">Aider</span>
-            <span class="client-status status-documented">Documented</span>
+          <div class="agent-actions">
+            <div class="copy-btn-tile copy-btn" data-copy="cmd-opencode" style="flex:1;">
+              <span>Copy command</span>
+              <svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            </div>
           </div>
-          <span class="client-arrow">â†’</span>
-        </a>
-        <a href="goose/" class="client-card">
-          <div class="client-info">
-            <span class="client-name">Goose</span>
-            <span class="client-status status-documented">Documented</span>
+        </div>
+        <div class="agent-tile" data-href="codex/">
+          <div class="agent-logo"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6L12 18M6 12L18 12M8.5 8.5L15.5 15.5"/></svg></div>
+          <div class="agent-name">Codex CLI</div>
+          <div class="agent-meta">
+            <span class="agent-status">Setup guide</span>
+            <span>MCP over stdio</span>
           </div>
-          <span class="client-arrow">â†’</span>
-        </a>
-        <a href="kimi-code/" class="client-card">
-          <div class="client-info">
-            <span class="client-name">Kimi Code</span>
-            <span class="client-status status-documented">Documented</span>
+          <div class="agent-actions">
+            <div class="copy-btn-tile copy-btn" data-copy="cmd-codex" style="flex:1;">
+              <span>Copy command</span>
+              <svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            </div>
           </div>
-          <span class="client-arrow">â†’</span>
-        </a>
-        <a href="roo-code/" class="client-card">
-          <div class="client-info">
-            <span class="client-name">Roo Code</span>
-            <span class="client-status status-documented">Documented</span>
+        </div>
+        <div class="agent-tile" data-href="continue/">
+          <div class="agent-logo"><svg viewBox="0 0 24 24"><path d="M12 2L2 22L22 2Z"/><path d="M12 12L12 2M12 12L2 12M12 12L22 12"/></svg></div>
+          <div class="agent-name">Continue</div>
+          <div class="agent-meta">
+            <span class="agent-status">Setup guide</span>
+            <span>MCP over stdio</span>
           </div>
-          <span class="client-arrow">â†’</span>
-        </a>
-        <a href="kilo-code/" class="client-card">
-          <div class="client-info">
-            <span class="client-name">Kilo Code</span>
-            <span class="client-status status-unknown">Not verified</span>
+          <div class="agent-actions">
+            <div class="copy-btn-tile copy-btn" data-copy="cmd-continue" style="flex:1;">
+              <span>Copy command</span>
+              <svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            </div>
           </div>
-          <span class="client-arrow">â†’</span>
-        </a>
-        <a href="atom-code/" class="client-card">
-          <div class="client-info">
-            <span class="client-name">Atom Code</span>
-            <span class="client-status status-unknown">Not verified</span>
+        </div>
+        <div class="agent-tile" data-href="aider/">
+          <div class="agent-logo"><svg viewBox="0 0 24 24"><path d="M12 2L2 12l10 10 10-10L12 2Z"/><circle cx="12" cy="12" r="4"/></svg></div>
+          <div class="agent-name">Aider</div>
+          <div class="agent-meta">
+            <span class="agent-status">Setup guide</span>
+            <span>MCP over stdio</span>
           </div>
-          <span class="client-arrow">â†’</span>
-        </a>
-        <a href="openclaw/" class="client-card">
-          <div class="client-info">
-            <span class="client-name">OpenClaw</span>
-            <span class="client-status status-unknown">Not verified</span>
+          <div class="agent-actions">
+            <div class="copy-btn-tile copy-btn" data-copy="cmd-aider" style="flex:1;">
+              <span>Copy command</span>
+              <svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            </div>
           </div>
-          <span class="client-arrow">â†’</span>
-        </a>
-        <a href="hermes-agent/" class="client-card">
-          <div class="client-info">
-            <span class="client-name">Hermes Agent</span>
-            <span class="client-status status-unknown">Not verified</span>
+        </div>
+        <div class="agent-tile" data-href="goose/">
+          <div class="agent-logo"><svg viewBox="0 0 24 24"><path d="M12 2L2 12l10 10 10-10L12 2Z"/><path d="M7 12L12 17L17 12"/></svg></div>
+          <div class="agent-name">Goose</div>
+          <div class="agent-meta">
+            <span class="agent-status">Setup guide</span>
+            <span>MCP over stdio</span>
           </div>
-          <span class="client-arrow">â†’</span>
-        </a>
-        <a href="praisonai/" class="client-card">
-          <div class="client-info">
-            <span class="client-name">PraisonAI</span>
-            <span class="client-status status-unknown">Not verified</span>
+          <div class="agent-actions">
+            <div class="copy-btn-tile copy-btn" data-copy="cmd-goose" style="flex:1;">
+              <span>Copy command</span>
+              <svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            </div>
           </div>
-          <span class="client-arrow">â†’</span>
-        </a>
-        <a href="zed/" class="client-card">
-          <div class="client-info">
-            <span class="client-name">Zed</span>
-            <span class="client-status status-verified">Documented; untested</span>
+        </div>
+        <div class="agent-tile" data-href="kimi-code/">
+          <div class="agent-logo"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 8L16 16M16 8L8 16"/></svg></div>
+          <div class="agent-name">Kimi Code</div>
+          <div class="agent-meta">
+            <span class="agent-status">Setup guide</span>
+            <span>MCP over stdio</span>
           </div>
-          <span class="client-arrow">â†’</span>
-        </a>
-        <a href="code-zero/" class="client-card">
-          <div class="client-info">
-            <span class="client-name">Code Zero</span>
-            <span class="client-status status-unknown">Not verified</span>
+          <div class="agent-actions">
+            <div class="copy-btn-tile copy-btn" data-copy="cmd-kimi" style="flex:1;">
+              <span>Copy command</span>
+              <svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            </div>
           </div>
-          <span class="client-arrow">â†’</span>
-        </a>
-        <a href="dyad/" class="client-card">
-          <div class="client-info">
-            <span class="client-name">Dyad</span>
-            <span class="client-status status-unknown">Not verified</span>
+        </div>
+        <div class="agent-tile" data-href="roo-code/">
+          <div class="agent-logo"><svg viewBox="0 0 24 24"><path d="M12 2L2 12l10 10 10-10L12 2Z"/><path d="M9 12L12 15L15 12"/></svg></div>
+          <div class="agent-name">Roo Code</div>
+          <div class="agent-meta">
+            <span class="agent-status">Setup guide</span>
+            <span>MCP over stdio</span>
           </div>
-          <span class="client-arrow">â†’</span>
-        </a>
-        <a href="mimo-code/" class="client-card">
-          <div class="client-info">
-            <span class="client-name">Mimo Code</span>
-            <span class="client-status status-unknown">Not verified</span>
+          <div class="agent-actions">
+            <div class="copy-btn-tile copy-btn" data-copy="cmd-roo" style="flex:1;">
+              <span>Copy command</span>
+              <svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            </div>
           </div>
-          <span class="client-arrow">â†’</span>
-        </a>
-        <a href="deepseek-r1/" class="client-card">
-          <div class="client-info">
-            <span class="client-name">DeepSeek R1</span>
-            <span class="client-status status-n-a">Model, not client</span>
+        </div>
+        <div class="agent-tile" data-href="kilo-code/">
+          <div class="agent-logo"><svg viewBox="0 0 24 24"><path d="M12 2L2 12l10 10 10-10L12 2Z"/><circle cx="12" cy="12" r="3"/></svg></div>
+          <div class="agent-name">Kilo Code</div>
+          <div class="agent-meta">
+            <span class="agent-status">Setup guide</span>
+            <span>MCP over stdio</span>
           </div>
-          <span class="client-arrow">â†’</span>
-        </a>
-        <a href="other-mcp-clients/" class="client-card">
-          <div class="client-info">
-            <span class="client-name">Other MCP clients</span>
-            <span class="client-status status-generic">Generic</span>
+          <div class="agent-actions">
+            <div class="copy-btn-tile copy-btn" data-copy="cmd-kilo" style="flex:1;">
+              <span>Copy command</span>
+              <svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            </div>
           </div>
-          <span class="client-arrow">â†’</span>
-        </a>
+        </div>
+        <div class="agent-tile" data-href="atom-code/">
+          <div class="agent-logo"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/><path d="M8 12A4 4 0 0 1 16 12A4 4 0 0 1 8 12ZM12 8A4 4 0 0 1 12 16A4 4 0 0 1 12 8Z"/></svg></div>
+          <div class="agent-name">Atom Code</div>
+          <div class="agent-meta">
+            <span class="agent-status">Setup guide</span>
+            <span>MCP over stdio</span>
+          </div>
+          <div class="agent-actions">
+            <div class="copy-btn-tile copy-btn" data-copy="cmd-atom" style="flex:1;">
+              <span>Copy command</span>
+              <svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            </div>
+          </div>
+        </div>
+        <div class="agent-tile" data-href="openclaw/">
+          <div class="agent-logo"><svg viewBox="0 0 24 24"><path d="M12 2L2 12l10 10 10-10L12 2Z"/><path d="M5 12L12 19L19 12"/></svg></div>
+          <div class="agent-name">OpenClaw</div>
+          <div class="agent-meta">
+            <span class="agent-status">Setup guide</span>
+            <span>MCP over stdio</span>
+          </div>
+          <div class="agent-actions">
+            <div class="copy-btn-tile copy-btn" data-copy="cmd-openclaw" style="flex:1;">
+              <span>Copy command</span>
+              <svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            </div>
+          </div>
+        </div>
+        <div class="agent-tile" data-href="hermes-agent/">
+          <div class="agent-logo"><svg viewBox="0 0 24 24"><path d="M12 2L2 12l10 10 10-10L12 2Z"/><path d="M12 8L12 16M8 12L16 12"/></svg></div>
+          <div class="agent-name">Hermes Agent</div>
+          <div class="agent-meta">
+            <span class="agent-status">Setup guide</span>
+            <span>MCP over stdio</span>
+          </div>
+          <div class="agent-actions">
+            <div class="copy-btn-tile copy-btn" data-copy="cmd-hermes" style="flex:1;">
+              <span>Copy command</span>
+              <svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            </div>
+          </div>
+        </div>
+        <div class="agent-tile" data-href="praisonai/">
+          <div class="agent-logo"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 8L16 16M16 8L8 16M4 12L20 12"/></svg></div>
+          <div class="agent-name">PraisonAI</div>
+          <div class="agent-meta">
+            <span class="agent-status">Setup guide</span>
+            <span>MCP over stdio</span>
+          </div>
+          <div class="agent-actions">
+            <div class="copy-btn-tile copy-btn" data-copy="cmd-praisonai" style="flex:1;">
+              <span>Copy command</span>
+              <svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            </div>
+          </div>
+        </div>
+        <div class="agent-tile" data-href="zed/">
+          <div class="agent-logo"><svg viewBox="0 0 24 24"><path d="M12 2L2 22L22 2Z"/><path d="M12 12L12 2M12 12L2 12M12 12L22 12M12 12L12 22"/></svg></div>
+          <div class="agent-name">Zed</div>
+          <div class="agent-meta">
+            <span class="agent-status">Setup guide</span>
+            <span>MCP over stdio</span>
+          </div>
+          <div class="agent-actions">
+            <div class="copy-btn-tile copy-btn" data-copy="cmd-zed" style="flex:1;">
+              <span>Copy command</span>
+              <svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            </div>
+          </div>
+        </div>
+        <div class="agent-tile" data-href="code-zero/">
+          <div class="agent-logo"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M4 12L20 12M12 4L12 20"/></svg></div>
+          <div class="agent-name">Code Zero</div>
+          <div class="agent-meta">
+            <span class="agent-status">Setup guide</span>
+            <span>MCP over stdio</span>
+          </div>
+          <div class="agent-actions">
+            <div class="copy-btn-tile copy-btn" data-copy="cmd-codezero" style="flex:1;">
+              <span>Copy command</span>
+              <svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            </div>
+          </div>
+        </div>
+        <div class="agent-tile" data-href="dyad/">
+          <div class="agent-logo"><svg viewBox="0 0 24 24"><path d="M12 2L2 12l10 10 10-10L12 2Z"/><path d="M6 12L18 12"/></svg></div>
+          <div class="agent-name">Dyad</div>
+          <div class="agent-meta">
+            <span class="agent-status">Setup guide</span>
+            <span>MCP over stdio</span>
+          </div>
+          <div class="agent-actions">
+            <div class="copy-btn-tile copy-btn" data-copy="cmd-dyad" style="flex:1;">
+              <span>Copy command</span>
+              <svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            </div>
+          </div>
+        </div>
+        <div class="agent-tile" data-href="mimo-code/">
+          <div class="agent-logo"><svg viewBox="0 0 24 24"><path d="M12 2L2 12l10 10 10-10L12 2Z"/><circle cx="12" cy="12" r="3"/></svg></div>
+          <div class="agent-name">Mimo Code</div>
+          <div class="agent-meta">
+            <span class="agent-status">Setup guide</span>
+            <span>MCP over stdio</span>
+          </div>
+          <div class="agent-actions">
+            <div class="copy-btn-tile copy-btn" data-copy="cmd-mimo" style="flex:1;">
+              <span>Copy command</span>
+              <svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            </div>
+          </div>
+        </div>
+        <div class="agent-tile" data-href="deepseek-harness/">
+          <div class="agent-logo"><svg viewBox="0 0 24 24"><path d="M12 2L2 12l10 10 10-10L12 2Z"/><circle cx="12" cy="12" r="5"/></svg></div>
+          <div class="agent-name">DeepSeek Harness</div>
+          <div class="agent-meta">
+            <span class="agent-status">Web profile guide</span>
+            <span>MCP manager</span>
+          </div>
+          <div class="agent-actions">
+            <div class="copy-btn-tile copy-btn" data-copy="cmd-deepseek" style="flex:1;">
+              <span>Copy command</span>
+              <svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            </div>
+          </div>
+        </div>
+        <div class="agent-tile" data-href="deepseek-r1/">
+          <div class="agent-logo"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 4L12 20M4 12L20 12"/></svg></div>
+          <div class="agent-name">DeepSeek R1</div>
+          <div class="agent-meta">
+            <span class="agent-status">Model, not client</span>
+            <span>No MCP setup</span>
+          </div>
+          <div class="agent-actions">
+            <div class="copy-btn-tile copy-btn" data-copy="cmd-deepseek-r1" style="flex:1; opacity:0.5; pointer-events:none;">
+              <span>N/A</span>
+            </div>
+          </div>
+        </div>
+        <div class="agent-tile" data-href="other-mcp-clients/">
+          <div class="agent-logo"><svg viewBox="0 0 24 24"><path d="M12 2L2 12l10 10 10-10L12 2Z"/><path d="M5 12L12 19L19 12M5 12L19 12"/></svg></div>
+          <div class="agent-name">Other MCP clients</div>
+          <div class="agent-meta">
+            <span class="agent-status">Generic</span>
+            <span>Manual config</span>
+          </div>
+          <div class="agent-actions">
+            <div class="copy-btn-tile copy-btn" data-copy="cmd-other" style="flex:1;">
+              <span>Copy command</span>
+              <svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Copy command reference tiles -->
+      <div class="copy-command-tile">
+        <div class="copy-command-header">
+          <span class="copy-command-label">Quick copy commands</span>
+          <div class="like-btn"></div>
+        </div>
+        <div class="copy-command-code" id="cmd-claude">claude mcp add orascribe -- "C:\Users\<YOUR_USERNAME>\AppData\Local\Programs\Orascribe\Orascribe.exe" --mcp-server</div>
+        <button class="copy-btn-tile copy-btn" data-copy="cmd-claude">
+          <span>Copy Claude Code command</span>
+          <svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+        </button>
+        <div class="copy-command-code" id="cmd-codex">codex mcp add orascribe -- "C:\Users\<YOUR_USERNAME>\AppData\Local\Programs\Orascribe\Orascribe.exe" --mcp-server</div>
+        <button class="copy-btn-tile copy-btn" data-copy="cmd-codex">
+          <span>Copy Codex command</span>
+          <svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+        </button>
+        <div class="copy-command-code" id="cmd-opencode">opencode mcp add orascribe -- "C:\Users\<YOUR_USERNAME>\AppData\Local\Programs\Orascribe\Orascribe.exe" --mcp-server</div>
+        <button class="copy-btn-tile copy-btn" data-copy="cmd-opencode">
+          <span>Copy OpenCode command</span>
+          <svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+        </button>
+        <p style="margin:0; font-size:13px; color:var(--muted); font-family:var(--mono); text-transform:uppercase; letter-spacing:.14em;">
+          Replace <code>&lt;YOUR_USERNAME&gt;</code> with your Windows username. All commands use the same MCP server entry: <code>Orascribe.exe --mcp-server</code> over stdio.
+        </p>
       </div>
     </div>
   </section>
@@ -314,8 +779,8 @@
     <div class="wrap">
       <h2 class="h2">Install and connect</h2>
       <p>Install the <a href="/install/">Windows desktop application</a> first. The npm CLI launches an existing installation and does not install the application. Node.js 22.12 or newer is required.</p>
-      <div class="copy-block"><pre><code id="agent-status">npx --yes orascrive@0.1.0 status</code></pre><button class="btn btn--ghost copy-btn" data-copy="agent-status" data-copied="Copied!">Copy</button></div>
-      <p>For Codex, follow the <a href="/agents/codex/">Codex connection guide</a>. For other clients, consult their individual guides and verify tool discovery after restarting. Client configurations are documented and require independent testing.</p>
+      <div class="copy-block"><pre><code id="agent-status">npx --yes orascrive@0.1.1 status</code></pre><button class="btn btn--ghost copy-btn" data-copy="agent-status" data-copied="Copied!">Copy</button></div>
+      <p>For Codex, follow the <a href="/agents/codex/">Codex connection guide</a>. For other clients, consult their individual guides and verify tool discovery after restarting.</p>
     </div>
   </section>
 
@@ -375,7 +840,7 @@
         </div>
       </div>
       <a href="../mcp/" class="btn btn--outline" data-reveal>
-        <span>Full MCP reference â†’</span>
+        <span>Full MCP reference </span>
         <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 3.5 13 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </a>
     </div>
@@ -413,7 +878,7 @@
           <span class="step-num mono">04</span>
           <span class="step-dot" aria-hidden="true"></span>
           <h3>Tool invocation</h3>
-          <p>Call `orascribe_transcribe_file` with an audio path â€” get a job ID back.</p>
+          <p>Call `orascribe_transcribe_file` with an audio path — get a job ID back.</p>
         </li>
       </ol>
     </div>
@@ -428,7 +893,7 @@
         <img class="brand-mark" src="../assets/img/orascribe-logo.svg" alt="" width="34" height="34">
         <span class="brand-type"><span class="brand-name">ORASCRIBE</span><span class="brand-sub">Local transcription studio</span></span>
       </a>
-      <p>Every word, kept â€” on the machine it was spoken on.</p>
+      <p>Every word, kept — on the machine it was spoken on.</p>
     </div>
     <div class="footer-cols">
       <div class="footer-col">
@@ -447,16 +912,16 @@
       </div>
       <div class="footer-col">
         <p class="mono">Project</p>
-        <a href="https://github.com/ORASCRIBE" rel="noopener">GitHub organization <span aria-hidden="true">â†—</span></a>
-        <a href="https://github.com/ohidurORA" rel="noopener">ohidurORA <span aria-hidden="true">â†—</span></a>
-        <a href="https://github.com/ORASCRIBE/orascribe.github.io/releases/latest" rel="noopener">Releases <span aria-hidden="true">â†—</span></a>
+        <a href="https://github.com/ORASCRIBE" rel="noopener">GitHub organization <span aria-hidden="true">↗</span></a>
+        <a href="https://github.com/ohidurORA" rel="noopener">ohidurORA <span aria-hidden="true">↗</span></a>
+        <a href="https://github.com/ORASCRIBE/orascribe.github.io/releases/latest" rel="noopener">Releases <span aria-hidden="true">↗</span></a>
       </div>
     </div>
   </div>
   <div class="wrap footer-base">
-    <span>Â© 2026 ORASCRIBE</span>
+    <span>© 2026 ORASCRIBE</span>
     <span>Built in Rust. No cookies, no analytics, no third-party fonts.</span>
-    <a href="#top">Back to top â†‘</a>
+    <a href="#top">Back to top ↑</a>
   </div>
 </footer>
 

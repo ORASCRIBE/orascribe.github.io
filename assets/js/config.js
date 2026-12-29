@@ -15,7 +15,6 @@
    --------------------------------------------------------------------------- */
 
 window.ORASCRIBE_CONFIG = {
-  youtubeUrl: "[YOUTUBE_VIDEO_URL_PLACEHOLDER]",
   launchFilm: "assets/video/orascribe-launch.mp4",
   releaseBase: "https://github.com/ORASCRIBE/orascribe.github.io/releases/latest",
   repo: "https://github.com/ORASCRIBE/orascribe.github.io"

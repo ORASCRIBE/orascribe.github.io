@@ -121,6 +121,8 @@
     </a>
 
     <nav class="nav" aria-label="Primary">
+      <a href="/agents/">AI Agents</a>
+      <a href="/mcp/">MCP</a>
       <a href="/features/">Features</a>
       <a href="/offline-transcription-windows/">Offline</a>
       <a href="/models/">Models</a>
@@ -139,6 +141,8 @@
     </div>
   </div>
   <div class="mobile-nav" id="mobile-nav" data-mobile-nav hidden>
+    <a href="/agents/">AI Agents</a>
+    <a href="/mcp/">MCP</a>
     <a href="/features/">Features</a>
     <a href="/offline-transcription-windows/">Offline transcription</a>
     <a href="/models/">Model guide</a>
@@ -196,7 +200,7 @@
       <p>The other 104 entries are real repositories kept for discovery, grouped by the adapter they would need — for example ONNX or external engines such as Cohere Transcribe, Parakeet, PyAnnote, Nemotron and Qwen3-ASR. Because this build has no runtime for them, the app labels them <strong>“Preview only - cannot transcribe in this build.”</strong> They cannot be selected, downloaded as runnable models or used for generation.</p>
 
       <h2 id="choosing">How to choose a model on a CPU</h2>
-      <p>Open Smart Check to let ORASCRIBE probe CPU, RAM and GPU and recommend three language-compatible models: the heaviest, most capable model the machine can run reliably, the best balance of accuracy and speed, and the fastest runnable model. Smart Check also runs automatically when the app starts with no runnable model installed and on your first model download. Choosing a language in the Language section triggers Smart Check and filters the three picks and the side callout to models that support that language. The GPU reading informs the recommendation; inference itself is CPU-only in version 1.0.0, so a GPU does not speed up transcription here. If you would rather choose manually, the catalogue table gives download sizes and RAM guidance.</p>
+      <p>Open Smart Check to let ORASCRIBE probe CPU, RAM and GPU and recommend three language-compatible models: the heaviest, most capable model the machine can run reliably, the best balance of accuracy and speed, and the fastest runnable model. Smart Check also runs automatically when the app starts with no runnable model installed and on your first model download. Choosing a language in the Language section triggers Smart Check and filters the three picks and the side callout to models that support that language. The GPU reading informs the recommendation; inference itself is CPU-only in version 1.0.6, so a GPU does not speed up transcription here. If you would rather choose manually, the catalogue table gives download sizes and RAM guidance.</p>
       <div class="table-wrap">
         <table class="data">
           <thead><tr><th>Family</th><th>Full-precision GGML</th><th>Quantized options</th><th>Catalogue RAM guidance</th></tr></thead>
@@ -250,7 +254,7 @@
         <p>Smart Check recommends three tiers for your language at startup and on your first download. Weights download once into <code>%LOCALAPPDATA%\\Orascribe</code> and work offline after that.</p>
       </div>
       <div class="page-actions" style="margin-top:0">
-        <a class="btn btn--paper" href="/#download"><span>Download ORASCRIBE 1.0.0</span></a>
+        <a class="btn btn--paper" href="/#download"><span>Download ORASCRIBE 1.0.6</span></a>
         <a class="btn btn--outline" href="/install/"><span>Installation guide</span></a>
       </div>
     </section>
