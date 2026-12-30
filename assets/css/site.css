@@ -177,7 +177,7 @@ section[id] { scroll-margin-top: 92px; }
 
 /* ---------- Header ---------- */
 .site-header {
-  position: fixed; inset: 0 0 auto; z-index: 100;
+  position: fixed; inset: 0 0 auto; z-index: 90;
   border-bottom: 1px solid transparent;
   transition: background .3s, border-color .3s, backdrop-filter .3s;
 }
